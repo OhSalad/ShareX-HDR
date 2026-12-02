@@ -3,6 +3,22 @@
 /*
     ShareX - A program that allows you to take screenshots and share any file type
     Copyright (c) 2007-2026 ShareX Team
+
+    This program is free software; you can redistribute it and/or
+    modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation; either version 2
+    of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
@@ -11,6 +27,7 @@
 
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Presenters;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
@@ -22,6 +39,7 @@ using ShareX.HistoryLib.Localization;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -56,6 +74,7 @@ public partial class ImageHistoryWindow : Window
     private Point _dragStart;
     private bool _dragStarted;
     private bool _suppressThumbnailClickAction;
+    private (IPointer Pointer, ScrollContentPresenter Viewport, Point Start)? _marquee;
     private bool _historyLoaded;
     private bool _windowPlacementApplied;
     private bool _virtualListLayoutRefreshPending;
@@ -71,10 +90,15 @@ public partial class ImageHistoryWindow : Window
         InitializeComponent();
         RequestedThemeVariant = ThemeManager.GetCurrentTheme();
         ThumbnailRows.ItemsSource = _rows;
-        ThumbnailRows.AddHandler(PointerWheelChangedEvent, OnThumbnailRowsPointerWheelChanged,
-            RoutingStrategies.Tunnel, true);
+        ThumbnailRows.AddHandler(KeyDownEvent, OnWindowKeyDown, RoutingStrategies.Tunnel);
+        ThumbnailRows.AddHandler(PointerPressedEvent, OnMarqueePointerPressed, RoutingStrategies.Tunnel);
+        ThumbnailRows.AddHandler(PointerMovedEvent, OnMarqueePointerMoved, RoutingStrategies.Tunnel);
+        ThumbnailRows.AddHandler(PointerReleasedEvent, OnMarqueePointerReleased, RoutingStrategies.Tunnel);
+        ThumbnailRows.PointerCaptureLost += OnMarqueePointerCaptureLost;
         _filterTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(220) };
         _filterTimer.Tick += OnFilterTimerTick;
+        _thumbnailLoader.RenderScaling = RenderScaling;
+        ScalingChanged += (_, _) => _thumbnailLoader.RenderScaling = RenderScaling;
     }
 
     public ImageHistoryWindow(HistoryManagerSQLite historyManager, ImageHistorySettings settings,
@@ -120,6 +144,7 @@ public partial class ImageHistoryWindow : Window
 
     private void OnClosed(object? sender, EventArgs e)
     {
+        CancelMarquee();
         _filterTimer.Stop();
         _filterCancellation?.Cancel();
         _filterCancellation?.Dispose();
@@ -215,7 +240,9 @@ public partial class ImageHistoryWindow : Window
         {
             List<HistoryItem> items = await _historyManager.GetHistoryItemsAsync();
             items.Reverse();
+            string[] processNames = await Task.Run(() => HistoryHelpers.GetProcessNames(items));
             _allHistoryItems = items;
+            SearchTextBox.ItemsSource = processNames;
             _historyLoaded = true;
             await ApplyFilterAsync();
         }
@@ -248,7 +275,7 @@ public partial class ImageHistoryWindow : Window
         int version = Interlocked.Increment(ref _filterVersion);
         string search = SearchTextBox.Text?.Trim() ?? string.Empty;
         bool favorites = _settings.Favorites;
-        bool imageOnly = _settings.ImageOnly;
+        bool mediaOnly = _settings.ImageOnly;
         bool filterMissing = _settings.FilterMissingFiles;
         List<HistoryItem> source = _allHistoryItems;
 
@@ -276,7 +303,7 @@ public partial class ImageHistoryWindow : Window
                     HistoryItem item = source[i];
                     if (string.IsNullOrWhiteSpace(item.FilePath)) continue;
                     if (favorites && !item.Favorite) continue;
-                    if (imageOnly && !FileHelpers.IsImageFile(item.FilePath)) continue;
+                    if (mediaOnly && !FileHelpers.IsImageFile(item.FilePath) && !FileHelpers.IsVideoFile(item.FilePath)) continue;
                     if (filterMissing && !File.Exists(item.FilePath)) continue;
                     if (regex != null && !regex.IsMatch(item.FileName ?? string.Empty) &&
                         !(item.Tags?.Values.Any(value => !string.IsNullOrEmpty(value) && regex.IsMatch(value)) == true)) continue;
@@ -302,6 +329,7 @@ public partial class ImageHistoryWindow : Window
 
     private void ResetLoadedEntries()
     {
+        CancelMarquee();
         foreach (ImageHistoryEntry entry in _loadedEntries) entry.Dispose();
         _realizedControls.Clear();
         _loadedEntries.Clear();
@@ -354,24 +382,6 @@ public partial class ImageHistoryWindow : Window
         if (!_settings.AutoLoadMoreItems || _scrollViewer == null) return;
         double remaining = _scrollViewer.Extent.Height - _scrollViewer.Viewport.Height - _scrollViewer.Offset.Y;
         if (remaining <= Math.Max(120, _settings.ThumbnailSize.Height)) LoadNextBatch();
-    }
-
-    private void OnThumbnailRowsPointerWheelChanged(object? sender, PointerWheelEventArgs e)
-    {
-        if (_scrollViewer == null || e.Delta.Y == 0) return;
-
-        int lines = System.Windows.Forms.SystemInformation.MouseWheelScrollLines;
-        if (lines == 0)
-        {
-            e.Handled = true;
-            return;
-        }
-
-        double distance = lines < 0 ? _scrollViewer.Viewport.Height : lines * 16.0;
-        double maximum = Math.Max(0, _scrollViewer.Extent.Height - _scrollViewer.Viewport.Height);
-        double offset = Math.Clamp(_scrollViewer.Offset.Y - e.Delta.Y * distance, 0, maximum);
-        _scrollViewer.Offset = new Vector(_scrollViewer.Offset.X, offset);
-        e.Handled = true;
     }
 
     private void CheckLoadMoreIfViewportNotFilled()
@@ -442,6 +452,80 @@ public partial class ImageHistoryWindow : Window
     private void DetachThumbnailControl(Control? control)
     {
         if (control != null && _realizedControls.Remove(control, out ImageHistoryEntry? entry)) entry.Unrealize();
+    }
+
+    private void OnMarqueePointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_marquee != null || _loadedEntries.Count == 0 || ModalOverlay.IsVisible ||
+            e.Pointer.Type != PointerType.Mouse || e.KeyModifiers != KeyModifiers.None ||
+            e.GetCurrentPoint(ThumbnailRows).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed ||
+            e.Source is not Visual source) return;
+
+        var ancestors = source.GetSelfAndVisualAncestors();
+        if (ancestors.OfType<Border>().Any(border => border.Classes.Contains("thumbnail-card")) ||
+            ancestors.OfType<ScrollContentPresenter>().FirstOrDefault() is not { } viewport) return;
+
+        _marquee = (e.Pointer, viewport, e.GetPosition(viewport));
+    }
+
+    private void OnMarqueePointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (_marquee is not { } marquee || e.Pointer != marquee.Pointer ||
+            !e.GetCurrentPoint(marquee.Viewport).Properties.IsLeftButtonPressed) return;
+
+        Point current = e.GetPosition(marquee.Viewport);
+        if (!MarqueeOutline.IsVisible && Math.Abs(current.X - marquee.Start.X) < 5 &&
+            Math.Abs(current.Y - marquee.Start.Y) < 5) return;
+        if (marquee.Viewport.TranslatePoint(default, MarqueeLayer) is not { } origin) return;
+
+        if (!MarqueeOutline.IsVisible) e.Pointer.Capture(ThumbnailRows);
+        Rect area = GetMarqueeArea(marquee.Start, current, marquee.Viewport);
+        Canvas.SetLeft(MarqueeOutline, origin.X + area.X);
+        Canvas.SetTop(MarqueeOutline, origin.Y + area.Y);
+        MarqueeOutline.Width = area.Width;
+        MarqueeOutline.Height = area.Height;
+        MarqueeOutline.IsVisible = true;
+        e.Handled = true;
+    }
+
+    private void OnMarqueePointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (_marquee is not { } marquee || e.Pointer != marquee.Pointer ||
+            e.GetCurrentPoint(marquee.Viewport).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonReleased) return;
+
+        if (MarqueeOutline.IsVisible)
+        {
+            Rect area = GetMarqueeArea(marquee.Start, e.GetPosition(marquee.Viewport), marquee.Viewport);
+            HashSet<ImageHistoryEntry> selected = [];
+            foreach ((Control card, ImageHistoryEntry entry) in _realizedControls)
+            {
+                if (card.TranslatePoint(default, marquee.Viewport) is { } position &&
+                    new Rect(position, card.Bounds.Size).Intersects(area)) selected.Add(entry);
+            }
+
+            foreach (ImageHistoryEntry entry in _loadedEntries) entry.IsSelected = selected.Contains(entry);
+            _selectionAnchor = _loadedEntries.FindIndex(entry => entry.IsSelected);
+            e.Handled = true;
+        }
+
+        CancelMarquee();
+    }
+
+    private static Rect GetMarqueeArea(Point start, Point end, ScrollContentPresenter viewport) =>
+        new Rect(Math.Min(start.X, end.X), Math.Min(start.Y, end.Y),
+            Math.Abs(start.X - end.X), Math.Abs(start.Y - end.Y)).Intersect(new Rect(viewport.Bounds.Size));
+
+    private void OnMarqueePointerCaptureLost(object? sender, PointerCaptureLostEventArgs e)
+    {
+        if (_marquee is { } marquee && e.Pointer == marquee.Pointer) CancelMarquee();
+    }
+
+    private void CancelMarquee()
+    {
+        IPointer? pointer = _marquee?.Pointer;
+        _marquee = null;
+        MarqueeOutline.IsVisible = false;
+        if (pointer?.Captured == ThumbnailRows) pointer.Capture(null);
     }
 
     private void OnThumbnailPointerPressed(object? sender, PointerPressedEventArgs e)
@@ -538,13 +622,27 @@ public partial class ImageHistoryWindow : Window
         bool wasDragging = _dragStarted;
         _dragPointerPressed = null;
 
-        if (wasPressed && !wasDragging && !_suppressThumbnailClickAction) ShowSelectedImage();
+        if (wasPressed && !wasDragging && !_suppressThumbnailClickAction) OpenSelectedItem();
     }
 
     private void OnThumbnailDoubleTapped(object? sender, TappedEventArgs e) => OpenSelectedItem();
 
     private HistoryItem[] GetSelectedItems() => _loadedEntries.Where(entry => entry.IsSelected).Select(entry => entry.Item).ToArray();
     private HistoryItem? GetPrimaryItem() => GetSelectedItems().FirstOrDefault();
+
+    private void OnThumbnailContextMenuOpening(object? sender, CancelEventArgs e)
+    {
+        if (sender is not ContextMenu menu) return;
+
+        HistoryItem[] selected = GetSelectedItems();
+        if (selected.Length == 0)
+        {
+            e.Cancel = true;
+            return;
+        }
+
+        HistoryContextMenuHelpers.UpdateVisibility(menu, selected, _services);
+    }
 
     private void OnFavoritesClick(object? sender, RoutedEventArgs e)
     {
@@ -771,6 +869,7 @@ public partial class ImageHistoryWindow : Window
         item.ShortenedURL = EditShortUrlTextBox.Text;
         item.Tags = ParseTags(EditTagsTextBox.Text);
         _historyManager.Edit(item);
+        SearchTextBox.ItemsSource = HistoryHelpers.GetProcessNames(_allHistoryItems);
         RefreshVisibleItem(item);
         CloseModal();
     }
@@ -849,6 +948,7 @@ public partial class ImageHistoryWindow : Window
                 _historyManager.Delete(items);
                 HashSet<long> ids = items.Select(item => item.Id).ToHashSet();
                 _allHistoryItems.RemoveAll(item => ids.Contains(item.Id));
+                SearchTextBox.ItemsSource = HistoryHelpers.GetProcessNames(_allHistoryItems);
                 await ApplyFilterAsync();
             });
     }
@@ -895,8 +995,8 @@ public partial class ImageHistoryWindow : Window
             if (ReferenceEquals(_filteredHistoryItems[i], item)) selectedIndex = files.Count;
             files.Add(path);
         }
-        if (_services.ShowImages != null) _services.ShowImages(files, selectedIndex);
-        else _services.ShowImage?.Invoke(item.FilePath);
+        if (_services.ShowImages != null) _services.ShowImages(files, selectedIndex, this);
+        else _services.ShowImage?.Invoke(item.FilePath, this);
     }
 
     private void OnOpenFileClick(object? sender, RoutedEventArgs e)
@@ -939,19 +1039,20 @@ public partial class ImageHistoryWindow : Window
     private void OnCopyFileNameWithExtensionClick(object? sender, RoutedEventArgs e) => CopyValues(item => Path.GetFileName(item.FilePath));
     private void OnCopyFolderClick(object? sender, RoutedEventArgs e) => CopyValues(item => Path.GetDirectoryName(item.FilePath));
     private void OnCopyHtmlLinkClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"<a href=\"{item.URL}\">{item.URL}</a>", HasUrl);
-    private void OnCopyHtmlImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"<img src=\"{item.URL}\"/>", HasUrl);
+    private void OnCopyHtmlImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"<img src=\"{item.URL}\"/>", HasImageUrl);
     private void OnCopyHtmlLinkedImageClick(object? sender, RoutedEventArgs e) =>
         CopyValues(item => $"<a href=\"{item.URL}\"><img src=\"{item.ThumbnailURL}\"/></a>", HasLinkedImage);
     private void OnCopyForumLinkClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"[url]{item.URL}[/url]", HasUrl);
-    private void OnCopyForumImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"[img]{item.URL}[/img]", HasUrl);
+    private void OnCopyForumImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"[img]{item.URL}[/img]", HasImageUrl);
     private void OnCopyForumLinkedImageClick(object? sender, RoutedEventArgs e) =>
         CopyValues(item => $"[url={item.URL}][img]{item.ThumbnailURL}[/img][/url]", HasLinkedImage);
     private void OnCopyMarkdownLinkClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"[{item.FileName}]({item.URL})", HasUrl);
-    private void OnCopyMarkdownImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"![{item.FileName}]({item.URL})", HasUrl);
+    private void OnCopyMarkdownImageClick(object? sender, RoutedEventArgs e) => CopyValues(item => $"![{item.FileName}]({item.URL})", HasImageUrl);
     private void OnCopyMarkdownLinkedImageClick(object? sender, RoutedEventArgs e) =>
         CopyValues(item => $"[![{item.FileName}]({item.ThumbnailURL})]({item.URL})", HasLinkedImage);
     private static bool HasUrl(HistoryItem item) => !string.IsNullOrWhiteSpace(item.URL);
-    private static bool HasLinkedImage(HistoryItem item) => HasUrl(item) && !string.IsNullOrWhiteSpace(item.ThumbnailURL);
+    private static bool HasImageUrl(HistoryItem item) => HasUrl(item) && FileHelpers.IsImageFile(item.URL);
+    private static bool HasLinkedImage(HistoryItem item) => HasImageUrl(item) && !string.IsNullOrWhiteSpace(item.ThumbnailURL);
 
     private void OnCopyFileClick(object? sender, RoutedEventArgs e)
     {
@@ -975,6 +1076,21 @@ public partial class ImageHistoryWindow : Window
 
     private void OnUploadFileClick(object? sender, RoutedEventArgs e) => InvokeFileService(_services.UploadFile, false);
     private void OnEditImageClick(object? sender, RoutedEventArgs e) => InvokeFileService(_services.EditImage, true);
+
+    private void OnEditImageInPhotoEditorClick(object? sender, RoutedEventArgs e) => InvokeFileService(_services.EditImageInPhotoEditor, true);
+    private void OnTrimVideoClick(object? sender, RoutedEventArgs e)
+    {
+        HistoryItem[] items = GetSelectedItems();
+        if (items.Length == 1 && File.Exists(items[0].FilePath) && FileHelpers.IsVideoFile(items[0].FilePath))
+            _services.TrimVideo?.Invoke(items[0].FilePath);
+    }
+    private void OnTrimAnimatedGifClick(object? sender, RoutedEventArgs e)
+    {
+        HistoryItem[] items = GetSelectedItems();
+        if (items.Length == 1 && File.Exists(items[0].FilePath) &&
+            string.Equals(Path.GetExtension(items[0].FilePath), ".gif", StringComparison.OrdinalIgnoreCase))
+            _services.TrimAnimatedGif?.Invoke(items[0].FilePath);
+    }
     private void OnPinToScreenClick(object? sender, RoutedEventArgs e) => InvokeFileService(_services.PinToScreen, true);
     private void OnAnalyzeImageClick(object? sender, RoutedEventArgs e) => InvokeFileService(_services.AnalyzeImage, true);
 

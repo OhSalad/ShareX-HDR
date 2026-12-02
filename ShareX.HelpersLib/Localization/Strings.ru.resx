@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>Распознать текст (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>Открыть в фоторедакторе</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>Выполнить действия</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>Начало</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>Определять автоматически</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24 бит</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32 бит</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>Пунктир</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>Загрузчик файлов</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>Недействительная цифровая подпись</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Системе Windows не удалось проверить действительную цифровую подпись скачанного установщика. Возможно, файл был изменен или не является официальным установщиком ShareX.
+
+Все равно запустить его?</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX — Загрузчик файлов</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>Произошла непредвиденная ошибка.</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>Копировать</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>Вырезать</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>Удалить</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>Вставить</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>Повтор</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>Выбрать все</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>Отмена</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>Ошибка FFmpeg</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>Ошибка переименования файла:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>Адаптивный квантователь, 256 цветов</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>Octree quantizer 16 цветов</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Тон: {0:0.0}°, Насыщенность: {1:0.0}%, Яркость: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>Выберите файл</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>Выберите папку</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Не удалось создать папку.</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>Анализировать изображение</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>Обрезка анимированных GIF</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>Автозахват</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>Удаление фона</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>Безрамочное окно</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>Загрузка</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>Линейка</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>Загрузка из буфера обмена</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>Сравнение изображений</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>Конвертер изображений</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>Редактор изображений</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>Эффекты изображений</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>Изменение размера изображения</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>Разделитель изображений</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>Просмотр изображений</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>Водяной знак изображения</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>Индексация папки</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>Проверка монитора</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>Переключить подсветку кликов мыши</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>Монитор сети</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>Приостановить запись</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>Фоторедактор</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>Закрепить на экране</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>Закрепить на экране (из экрана)</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>Пиксельный редактор</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>Захват всего экрана</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>Захват области</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>Захват области (Прозрачный фон)</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>Линейка</value>
+    <value>Измерение</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>Пипетка</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>Миниатюры из видео</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>Видео триммер</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>Пользовательский сервис загрузки картинок</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>Файлы изображений</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>Внизу</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>Сбоку</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>Автоматически</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>Скрыть</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>Показать</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>Открыть изображение</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>Захват последней области</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>Захват выделенной области</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>Ничего не делать</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>Сменить тип инструмента</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>Изменить размер лупы</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>Масштабировать лупу</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>Компьютер</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>Автоматически</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>Режим списка</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>Режим миниатюр</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>Пользовательский сервис загрузки текста</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>Загрузить файл</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>Активный монитор</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>Основной монитор</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Поиск по картинке в Google</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>Dev</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>Предварительный выпуск</value>

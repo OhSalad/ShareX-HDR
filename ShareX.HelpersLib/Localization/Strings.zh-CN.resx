@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>文字识别（OCR）</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>在照片编辑器中打开</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>执行操作</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>起点</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>自动检测</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24 位</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32 位</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>虚线</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>文件下载器</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>数字签名无效</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Windows 无法验证已下载安装程序的有效数字签名。该文件可能已被修改，或者可能不是 ShareX 官方安装程序。
+
+是否仍要运行它？</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - 文件下载器</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>发生意外错误。</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>复制</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>剪切</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>删除</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>粘贴</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>重复</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>全选</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>撤销</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>FFmpeg 错误</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>重命名文件时出错:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>自适应量化 256 色</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>16 色（八叉树色彩量化）</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>色调: {0:0.0}度，饱和度: {1:0.0}%，亮度: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>选择文件</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>选择文件夹</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>未能创建目录。</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>分析图片</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>动态 GIF 裁剪工具</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>自动截图</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>背景移除</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>无边框窗口</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>上传</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>标尺</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>从剪贴板上传</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>图像比较器</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>图像转换器</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>图像编辑器</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>图像效果</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>图像大小调整工具</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>图像分割器</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>图像查看器</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>图像水印</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>索引文件夹</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>显示器测试</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>切换鼠标荧光笔</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>网络监控器</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>暂停屏幕录制</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>照片编辑器</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>固定到屏幕</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>固定到屏幕（从截图）</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>像素编辑器</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>截图整个屏幕</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>截图矩形区域</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>截图矩形区域（透明）</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>测量尺</value>
+    <value>测量</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>屏幕拾色器</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>视频缩略图</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>视频修剪器</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>自定义图像上传</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>图像文件</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>底部</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>侧边</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>隐藏</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>显示</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>打开图像</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>捕捉上次区域</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>捕捉选定区域</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>无操作</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>互换工具类型</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>调整放大镜大小</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>缩放放大镜</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>计算机</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>自动</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>列表视图</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>缩略图视图</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>自定义文本上传器</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>上传文件</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>当前显示器</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>主显示器</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google 图片搜索</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>开发版</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>预览版</value>

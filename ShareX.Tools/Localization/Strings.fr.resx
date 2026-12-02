@@ -214,6 +214,135 @@
   <data name="AnalyzeImageWindow_ShareX_Analyze_image" xml:space="preserve">
     <value>ShareX - Analyser l’image</value>
   </data>
+  <data name="AnimatedGifMakerViewModel_Create_failed" xml:space="preserve">
+    <value>Échec de la création du GIF : {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Created" xml:space="preserve">
+    <value>GIF animé créé.</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Creating" xml:space="preserve">
+    <value>Création du GIF animé...</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_failed" xml:space="preserve">
+    <value>Échec de l'aperçu : {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_info" xml:space="preserve">
+    <value>{0} images • {1} ms</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_images_dialog" xml:space="preserve">
+    <value>Ajouter des images</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_two_images_to_preview" xml:space="preserve">
+    <value>Ajoutez au moins deux images pour prévisualiser l'animation.</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animated_GIF_maker" xml:space="preserve">
+    <value>Créateur de GIF animés</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animation" xml:space="preserve">
+    <value>Séquence animée</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Create_GIF" xml:space="preserve">
+    <value>Créer le GIF...</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Frame_delay" xml:space="preserve">
+    <value>Délai des images</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_GIF_images" xml:space="preserve">
+    <value>Images GIF</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Loop_animation" xml:space="preserve">
+    <value>Répéter l'animation</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Output" xml:space="preserve">
+    <value>Sortie</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Preview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Repeat_count" xml:space="preserve">
+    <value>Nombre de répétitions</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Save_GIF_dialog" xml:space="preserve">
+    <value>Enregistrer le GIF animé</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Zero_repeats_forever" xml:space="preserve">
+    <value>0 répète indéfiniment.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ChooseGif" xml:space="preserve">
+    <value>Ouvrez ou déposez un GIF animé pour commencer</value>
+  </data>
+  <data name="AnimatedGifTrimmer_CropHint" xml:space="preserve">
+    <value>Faites glisser sur l'aperçu pour rogner</value>
+  </data>
+  <data name="AnimatedGifTrimmer_DependentFrame" xml:space="preserve">
+    <value>Cette découpe commence sur une image qui nécessite des images précédentes. Choisissez une autre image de début pour une exportation sans perte.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Export" xml:space="preserve">
+    <value>Enregistrer le GIF découpé…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Exporting" xml:space="preserve">
+    <value>Enregistrement du GIF découpé…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Frame" xml:space="preserve">
+    <value>Image {0} sur {1}</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Gif" xml:space="preserve">
+    <value>GIF animé</value>
+  </data>
+  <data name="AnimatedGifTrimmer_GifFiles" xml:space="preserve">
+    <value>Fichiers GIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_InvalidGif" xml:space="preserve">
+    <value>Sélectionnez un GIF animé comportant au moins deux images.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Loading" xml:space="preserve">
+    <value>Préparation de la chronologie du GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Lossless" xml:space="preserve">
+    <value>Sans perte</value>
+  </data>
+  <data name="AnimatedGifTrimmer_NextFrame" xml:space="preserve">
+    <value>Image suivante</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Open" xml:space="preserve">
+    <value>Ouvrir un GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_OutputExtension" xml:space="preserve">
+    <value>Utilisez l’extension .gif pour le fichier de sortie.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Pause" xml:space="preserve">
+    <value>Mettre en pause</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Play" xml:space="preserve">
+    <value>Lire</value>
+  </data>
+  <data name="AnimatedGifTrimmer_PreviousFrame" xml:space="preserve">
+    <value>Image précédente</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Reencode" xml:space="preserve">
+    <value>Réencodage</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ResetCrop" xml:space="preserve">
+    <value>Réinitialiser le rognage et la taille</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Size" xml:space="preserve">
+    <value>Taille de sortie</value>
+  </data>
+  <data name="AnimatedGifTrimmer_SourceOverwrite" xml:space="preserve">
+    <value>Enregistrez le GIF découpé sous un autre nom de fichier ou dans un autre dossier.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Timeline" xml:space="preserve">
+    <value>Chronologie du GIF et sélection de découpe</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Title" xml:space="preserve">
+    <value>ShareX - Découpeur de GIF animés</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UnsupportedGif" xml:space="preserve">
+    <value>Ce GIF contient un bloc graphique de texte brut que le découpeur sans perte ne peut pas copier en toute sécurité.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UseReencode" xml:space="preserve">
+    <value>Cette découpe nécessite des images précédentes et ne peut pas être enregistrée sans perte. Sélectionnez le mode de découpe Réencodage et enregistrez à nouveau.</value>
+  </data>
   <data name="BackgroundRemoverViewModel_Background_removed_ms" xml:space="preserve">
     <value>Arrière-plan supprimé en {0} ms.</value>
   </data>
@@ -310,6 +439,18 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="BorderlessWindowWindow_Window_title" xml:space="preserve">
     <value>Titre de la fenêtre</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Distance" xml:space="preserve">
+    <value>Distance : {0:0.00} px | Angle : {1:0.00}°</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Position" xml:space="preserve">
+    <value>X : {0} | Y : {1} | Droite : {2} | Bas : {3}</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Size" xml:space="preserve">
+    <value>Largeur : {0} px | Hauteur : {1} px | Surface : {2} px | Périmètre : {3} px</value>
+  </data>
+  <data name="ClassicRulerWindow_Title" xml:space="preserve">
+    <value>ShareX - Règle</value>
   </data>
   <data name="ClipboardViewerViewModel_Clipboard_content" xml:space="preserve">
     <value>Contenu du presse-papiers</value>
@@ -794,6 +935,102 @@ Chemin du fichier : {0}</value>
   <data name="ImageComparerWindow_Slider" xml:space="preserve">
     <value>Curseur</value>
   </data>
+  <data name="ImageConverterService_Failed_to_encode_image" xml:space="preserve">
+    <value>Impossible d’encoder l’image au format {0}.</value>
+  </data>
+  <data name="ImageConverterWindow_BMPBitDepth" xml:space="preserve">
+    <value>Profondeur de bits BMP :</value>
+  </data>
+  <data name="ImageConverterWindow_BackgroundColor" xml:space="preserve">
+    <value>Couleur d’arrière-plan :</value>
+  </data>
+  <data name="ImageConverterWindow_Convert_images" xml:space="preserve">
+    <value>Convertir les images</value>
+  </data>
+  <data name="ImageConverterWindow_FileNameTemplate" xml:space="preserve">
+    <value>Modèle de nom de fichier :</value>
+  </data>
+  <data name="ImageConverterWindow_Image_converter" xml:space="preserve">
+    <value>Convertisseur d’images</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling" xml:space="preserve">
+    <value>Sous-échantillonnage chromatique JPEG :</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (fichiers plus petits)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (équilibré)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (pleine résolution des couleurs)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>4:4:4 conserve davantage de détails de couleur autour du texte et des contours nets, mais produit généralement des fichiers plus volumineux.</value>
+  </data>
+  <data name="ImageConverterWindow_OutputFormat" xml:space="preserve">
+    <value>Format de sortie :</value>
+  </data>
+  <data name="ImageConverterWindow_PNGBitDepth" xml:space="preserve">
+    <value>Profondeur de bits PNG :</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = aucune compression, 1 = le plus rapide, 9 = fichiers les plus petits. Tous les niveaux sont sans perte.</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>Niveau de compression PNG :</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilter" xml:space="preserve">
+    <value>Filtre PNG :</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>Automatique (tous les filtres)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAverage" xml:space="preserve">
+    <value>Moyenne (gauche et haut)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterNone" xml:space="preserve">
+    <value>Aucun filtrage</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth (prédiction)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub (pixel de gauche)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up (pixel du dessus)</value>
+  </data>
+  <data name="ImageConverterWindow_Quality" xml:space="preserve">
+    <value>Qualité :</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>Effort de compression :</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>Les valeurs faibles accélèrent l’encodage. Les valeurs élevées produisent des fichiers plus petits. Toutes les valeurs préservent la qualité de l’image.</value>
+  </data>
+  <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
+    <value>Sans perte</value>
+  </data>
+  <data name="ImageResizerWindow_Fill" xml:space="preserve">
+    <value>Remplir</value>
+  </data>
+  <data name="ImageResizerWindow_Fit" xml:space="preserve">
+    <value>Ajuster</value>
+  </data>
+  <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
+    <value>Redimensionneur d’image</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
+    <value>Redimensionner l’image</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
+    <value>Mode de redimensionnement</value>
+  </data>
+  <data name="ImageResizerWindow_Stretch" xml:space="preserve">
+    <value>Étirer</value>
+  </data>
   <data name="ImageSplitterViewModel_Grid_size" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
@@ -886,6 +1123,33 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="ImageThumbnailerWindow_filename_th" xml:space="preserve">
     <value>$filename_th</value>
+  </data>
+  <data name="ImageWatermarkWindow_Apply_watermark" xml:space="preserve">
+    <value>Appliquer le filigrane</value>
+  </data>
+  <data name="ImageWatermarkWindow_Font_size" xml:space="preserve">
+    <value>Taille de police</value>
+  </data>
+  <data name="ImageWatermarkWindow_Image_watermark" xml:space="preserve">
+    <value>Filigrane d’image</value>
+  </data>
+  <data name="ImageWatermarkWindow_Margin" xml:space="preserve">
+    <value>Marge</value>
+  </data>
+  <data name="ImageWatermarkWindow_Position" xml:space="preserve">
+    <value>Position</value>
+  </data>
+  <data name="ImageWatermarkWindow_Rotation" xml:space="preserve">
+    <value>Faire pivoter</value>
+  </data>
+  <data name="ImageWatermarkWindow_Scale" xml:space="preserve">
+    <value>Mettre à l’échelle</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark" xml:space="preserve">
+    <value>Filigrane</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark_type" xml:space="preserve">
+    <value>Type de filigrane</value>
   </data>
   <data name="IndexerHtml_File_count" xml:space="preserve">
     <value>{0:n0} fichiers</value>
@@ -1180,6 +1444,84 @@ Chemin du fichier : {0}</value>
   <data name="MonitorTestWindow_Speed" xml:space="preserve">
     <value>Vitesse</value>
   </data>
+  <data name="MouseHighlighter_AlwaysColor" xml:space="preserve">
+    <value>Mettez toujours en surbrillance la couleur :</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColorHelp" xml:space="preserve">
+    <value>Utilisez une couleur transparente pour désactiver la surbrillance persistante.</value>
+  </data>
+  <data name="MouseHighlighter_AutoActivate" xml:space="preserve">
+    <value>Activer automatiquement au démarrage de ShareX</value>
+  </data>
+  <data name="MouseHighlighter_Circle" xml:space="preserve">
+    <value>Point culminant du cercle</value>
+  </data>
+  <data name="MouseHighlighter_FadeDelay" xml:space="preserve">
+    <value>Délai de fondu (ms) :</value>
+  </data>
+  <data name="MouseHighlighter_FadeDuration" xml:space="preserve">
+    <value>Durée du fondu (ms) :</value>
+  </data>
+  <data name="MouseHighlighter_FollowCursor" xml:space="preserve">
+    <value>Suivre le curseur pendant qu'un bouton est maintenu enfoncé</value>
+  </data>
+  <data name="MouseHighlighter_KeepAfterRecording" xml:space="preserve">
+    <value>Continuer à surligner après l'enregistrement</value>
+  </data>
+  <data name="MouseHighlighter_MiddleColor" xml:space="preserve">
+    <value>Couleur du bouton du milieu :</value>
+  </data>
+  <data name="MouseHighlighter_MiddleReleaseCrosshairs" xml:space="preserve">
+    <value>Afficher le réticule lorsque vous relâchez le bouton du milieu</value>
+  </data>
+  <data name="MouseHighlighter_Mode" xml:space="preserve">
+    <value>Mode surbrillance :</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryColor" xml:space="preserve">
+    <value>Couleur du bouton principal :</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryReleaseCrosshairs" xml:space="preserve">
+    <value>Afficher le réticule lors du relâchement du bouton principal</value>
+  </data>
+  <data name="MouseHighlighter_Radius" xml:space="preserve">
+    <value>Rayon (px) :</value>
+  </data>
+  <data name="MouseHighlighter_RecordingHelp" xml:space="preserve">
+    <value>Pour mettre en évidence les clics dans les enregistrements, activez l'option de surligneur de la souris dans Paramètres des tâches → Capture → Enregistreur d'écran.</value>
+  </data>
+  <data name="MouseHighlighter_ReleaseCrosshairs" xml:space="preserve">
+    <value>Afficher le réticule lors du relâchement du bouton secondaire</value>
+  </data>
+  <data name="MouseHighlighter_Ripple" xml:space="preserve">
+    <value>Ondulation</value>
+  </data>
+  <data name="MouseHighlighter_RippleDuration" xml:space="preserve">
+    <value>Durée d'ondulation (ms) :</value>
+  </data>
+  <data name="MouseHighlighter_RippleIntensity" xml:space="preserve">
+    <value>Intensité de l'ondulation :</value>
+  </data>
+  <data name="MouseHighlighter_RippleSize" xml:space="preserve">
+    <value>Taille de l'ondulation (px) :</value>
+  </data>
+  <data name="MouseHighlighter_SecondaryColor" xml:space="preserve">
+    <value>Couleur du bouton secondaire :</value>
+  </data>
+  <data name="MouseHighlighter_Start" xml:space="preserve">
+    <value>Commencer à mettre en évidence</value>
+  </data>
+  <data name="MouseHighlighter_StartFailed" xml:space="preserve">
+    <value>Impossible de démarrer la mise en surbrillance de la souris.</value>
+  </data>
+  <data name="MouseHighlighter_Stop" xml:space="preserve">
+    <value>Arrêter de surligner</value>
+  </data>
+  <data name="MouseHighlighter_StopAfterRecording" xml:space="preserve">
+    <value>Arrêter la mise en surbrillance lorsque l'enregistrement s'arrête</value>
+  </data>
+  <data name="MouseHighlighter_Title" xml:space="preserve">
+    <value>Surligneur de souris</value>
+  </data>
   <data name="NetworkMonitorProbe_Endpoint_failed" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
@@ -1285,12 +1627,6 @@ Chemin du fichier : {0}</value>
   <data name="NetworkMonitorWindow_Target" xml:space="preserve">
     <value>Cible</value>
   </data>
-  <data name="OCRHelper_Language_unavailable" xml:space="preserve">
-    <value>La langue {0} n’est pas disponible pour l’OCR sur ce système.</value>
-  </data>
-  <data name="OCRHelper_Requires_Windows_version" xml:space="preserve">
-    <value>La reconnaissance optique de caractères est uniquement disponible sous Windows version {0} ou ultérieure.</value>
-  </data>
   <data name="OCROptions_Bing" xml:space="preserve">
     <value>Bing</value>
   </data>
@@ -1318,6 +1654,9 @@ Chemin du fichier : {0}</value>
   <data name="OCRWindow_Close_after_opening" xml:space="preserve">
     <value>Fermer après l’ouverture</value>
   </data>
+  <data name="OCRWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Copié dans le presse-papiers</value>
+  </data>
   <data name="OCRWindow_Copy_all" xml:space="preserve">
     <value>Tout copier</value>
   </data>
@@ -1327,23 +1666,17 @@ Chemin du fichier : {0}</value>
   <data name="OCRWindow_Edit_services" xml:space="preserve">
     <value>Modifier les services</value>
   </data>
-  <data name="OCRWindow_Language" xml:space="preserve">
-    <value>Langue</value>
-  </data>
   <data name="OCRWindow_Name" xml:space="preserve">
     <value>Nom</value>
   </data>
   <data name="OCRWindow_New" xml:space="preserve">
     <value>Nouveau</value>
   </data>
-  <data name="OCRWindow_OCR_help" xml:space="preserve">
-    <value>Aide OCR</value>
+  <data name="OCRWindow_No_text_found" xml:space="preserve">
+    <value>Aucun texte trouvé</value>
   </data>
   <data name="OCRWindow_Open_service" xml:space="preserve">
     <value>Ouvrir le service...</value>
-  </data>
-  <data name="OCRWindow_Recognition" xml:space="preserve">
-    <value>Reconnaissance</value>
   </data>
   <data name="OCRWindow_Remove" xml:space="preserve">
     <value>Supprimer</value>
@@ -1353,9 +1686,6 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="OCRWindow_Result" xml:space="preserve">
     <value>Résultat</value>
-  </data>
-  <data name="OCRWindow_Scale_factor" xml:space="preserve">
-    <value>Facteur d’échelle</value>
   </data>
   <data name="OCRWindow_Select_a_service" xml:space="preserve">
     <value>Sélectionnez un service</value>
@@ -1369,8 +1699,8 @@ Chemin du fichier : {0}</value>
   <data name="OCRWindow_Select_region" xml:space="preserve">
     <value>Sélectionner une région...</value>
   </data>
-  <data name="OCRWindow_Services" xml:space="preserve">
-    <value>Services</value>
+  <data name="OCRWindow_Separate_paragraphs" xml:space="preserve">
+    <value>Séparer les paragraphes</value>
   </data>
   <data name="OCRWindow_ShareX_Optical_character_recognition" xml:space="preserve">
     <value>ShareX - Reconnaissance optique de caractères</value>
@@ -1606,11 +1936,119 @@ Chemin du fichier : {0}</value>
   <data name="QRCodeWindow_px" xml:space="preserve">
     <value>px</value>
   </data>
+  <data name="RemoteStorageBrowser_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="RemoteStorageBrowser_CopyUrl" xml:space="preserve">
+    <value>Copier l’URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreateFolder" xml:space="preserve">
+    <value>Créer un dossier...</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreatedFolder" xml:space="preserve">
+    <value>Le dossier « {0} » a été créé.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Delete" xml:space="preserve">
+    <value>Supprimer...</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFileConfirmation" xml:space="preserve">
+    <value>Supprimer le fichier « {0} » ?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFolderConfirmation" xml:space="preserve">
+    <value>Supprimer le dossier « {0} » ?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation" xml:space="preserve">
+    <value>Le dossier « {0} » n’est pas vide. Voulez-vous le supprimer ainsi que tout son contenu ? Cette action est irréversible.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Deleted" xml:space="preserve">
+    <value>« {0} » a été supprimé.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Download" xml:space="preserve">
+    <value>Télécharger...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Downloaded" xml:space="preserve">
+    <value>« {0} » a été téléchargé.</value>
+  </data>
+  <data name="RemoteStorageBrowser_DropFilesToUpload" xml:space="preserve">
+    <value>Déposez des fichiers pour les téléverser dans ce dossier</value>
+  </data>
+  <data name="RemoteStorageBrowser_EmptyFolder" xml:space="preserve">
+    <value>Ce dossier est vide.</value>
+  </data>
+  <data name="RemoteStorageBrowser_ItemCount" xml:space="preserve">
+    <value>{0} fichier(s), {1} dossier(s) • {2} au total</value>
+  </data>
+  <data name="RemoteStorageBrowser_Loading" xml:space="preserve">
+    <value>Chargement...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Location" xml:space="preserve">
+    <value>Emplacement :</value>
+  </data>
+  <data name="RemoteStorageBrowser_Modified" xml:space="preserve">
+    <value>Modifié</value>
+  </data>
+  <data name="RemoteStorageBrowser_Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="RemoteStorageBrowser_NameAlreadyExists" xml:space="preserve">
+    <value>Un élément nommé « {0} » existe déjà.</value>
+  </data>
+  <data name="RemoteStorageBrowser_NewFolder" xml:space="preserve">
+    <value>Nouveau dossier</value>
+  </data>
+  <data name="RemoteStorageBrowser_NoMatchingItems" xml:space="preserve">
+    <value>Aucun élément correspondant.</value>
+  </data>
+  <data name="RemoteStorageBrowser_OpenUrl" xml:space="preserve">
+    <value>Ouvrir l’URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_OperationFailed" xml:space="preserve">
+    <value>L’opération de stockage distant a échoué.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Provider" xml:space="preserve">
+    <value>Fournisseur :</value>
+  </data>
+  <data name="RemoteStorageBrowser_Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="RemoteStorageBrowser_Rename" xml:space="preserve">
+    <value>Renommer...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Renamed" xml:space="preserve">
+    <value>« {0} » a été renommé en « {1} ».</value>
+  </data>
+  <data name="RemoteStorageBrowser_SaveDownloadedFile" xml:space="preserve">
+    <value>Enregistrer le fichier téléchargé</value>
+  </data>
+  <data name="RemoteStorageBrowser_SearchCurrentFolder" xml:space="preserve">
+    <value>Rechercher dans le dossier actuel...</value>
+  </data>
+  <data name="RemoteStorageBrowser_SelectFilesToUpload" xml:space="preserve">
+    <value>Sélectionner les fichiers à téléverser</value>
+  </data>
+  <data name="RemoteStorageBrowser_Size" xml:space="preserve">
+    <value>Taille</value>
+  </data>
+  <data name="RemoteStorageBrowser_Title" xml:space="preserve">
+    <value>Explorateur du stockage distant</value>
+  </data>
+  <data name="RemoteStorageBrowser_Up" xml:space="preserve">
+    <value>Dossier parent</value>
+  </data>
+  <data name="RemoteStorageBrowser_Upload" xml:space="preserve">
+    <value>Téléverser...</value>
+  </data>
+  <data name="RemoteStorageBrowser_UploadedFiles" xml:space="preserve">
+    <value>{0} fichier(s) téléversé(s).</value>
+  </data>
+  <data name="RemoteStorageBrowser_View" xml:space="preserve">
+    <value>Afficher</value>
+  </data>
   <data name="RulerOverlayControl_Tolerance" xml:space="preserve">
     <value>Tolérance : {0}%</value>
   </data>
   <data name="RulerWindow_ShareX_Ruler" xml:space="preserve">
-    <value>ShareX - Règle</value>
+    <value>ShareX - Mesurer</value>
   </data>
   <data name="VideoConverterViewModel_Choose_video" xml:space="preserve">
     <value>Choisissez une vidéo pour commencer.</value>
@@ -1654,6 +2092,9 @@ Chemin du fichier : {0}</value>
   <data name="VideoConverterViewModel_Stopping" xml:space="preserve">
     <value>Arrêt de la conversion...</value>
   </data>
+  <data name="VideoConverterWindow_Average_bitrate" xml:space="preserve">
+    <value>Débit moyen</value>
+  </data>
   <data name="VideoConverterWindow_Browse" xml:space="preserve">
     <value>Parcourir...</value>
   </data>
@@ -1672,6 +2113,9 @@ Chemin du fichier : {0}</value>
   <data name="VideoConverterWindow_File_name" xml:space="preserve">
     <value>Nom du fichier</value>
   </data>
+  <data name="VideoConverterWindow_File_size" xml:space="preserve">
+    <value>Taille du fichier</value>
+  </data>
   <data name="VideoConverterWindow_Folder" xml:space="preserve">
     <value>Dossier</value>
   </data>
@@ -1689,6 +2133,12 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="VideoConverterWindow_Quality" xml:space="preserve">
     <value>Qualité</value>
+  </data>
+  <data name="VideoConverterWindow_Resolution" xml:space="preserve">
+    <value>Résolution</value>
+  </data>
+  <data name="VideoConverterWindow_Result" xml:space="preserve">
+    <value>Résultat</value>
   </data>
   <data name="VideoConverterWindow_ShareX_Video_Converter" xml:space="preserve">
     <value>ShareX - Convertisseur vidéo</value>
@@ -1719,6 +2169,30 @@ Chemin du fichier : {0}</value>
   </data>
   <data name="VideoConverterWindow_video_output" xml:space="preserve">
     <value>video-output</value>
+  </data>
+  <data name="VideoPlayer_ExitFullscreen" xml:space="preserve">
+    <value>Quitter le plein écran</value>
+  </data>
+  <data name="VideoPlayer_Fullscreen" xml:space="preserve">
+    <value>Plein écran</value>
+  </data>
+  <data name="VideoPlayer_Loading" xml:space="preserve">
+    <value>Chargement de la vidéo...</value>
+  </data>
+  <data name="VideoPlayer_Mute" xml:space="preserve">
+    <value>Couper le son</value>
+  </data>
+  <data name="VideoPlayer_Seek" xml:space="preserve">
+    <value>Position de lecture</value>
+  </data>
+  <data name="VideoPlayer_Title" xml:space="preserve">
+    <value>ShareX - Lecteur vidéo</value>
+  </data>
+  <data name="VideoPlayer_Unmute" xml:space="preserve">
+    <value>Rétablir le son</value>
+  </data>
+  <data name="VideoPlayer_Volume" xml:space="preserve">
+    <value>Volume de lecture</value>
   </data>
   <data name="VideoThumbnailerViewModel_Custom_folder" xml:space="preserve">
     <value>Dossier personnalisé</value>
@@ -1816,8 +2290,8 @@ Chemin du fichier : {0}</value>
   <data name="VideoThumbnailerWindow_Video_files" xml:space="preserve">
     <value>Fichiers vidéo</value>
   </data>
-  <data name="VideoTrimmer_CachedPreview" xml:space="preserve">
-    <value>Aperçu approximatif en cache • affiné lorsque vous faites une pause</value>
+  <data name="VideoTrimmer_AllFiles" xml:space="preserve">
+    <value>Tous les fichiers (*.*)</value>
   </data>
   <data name="VideoTrimmer_Cancel" xml:space="preserve">
     <value>Annuler</value>
@@ -1846,23 +2320,14 @@ Chemin du fichier : {0}</value>
   <data name="VideoTrimmer_Exporting" xml:space="preserve">
     <value>Enregistrement de la vidéo découpée…</value>
   </data>
-  <data name="VideoTrimmer_FrameAt" xml:space="preserve">
-    <value>Aperçu vers {0} • aucune lecture audio</value>
-  </data>
   <data name="VideoTrimmer_InvalidVideo" xml:space="preserve">
     <value>Sélectionnez une vidéo dont la durée est connue et finie.</value>
-  </data>
-  <data name="VideoTrimmer_KeyboardHint" xml:space="preserve">
-    <value>Faites glisser les poignées pour découper ou cliquez pour vous déplacer. Gauche/Droite : déplacement. Maj : 1 seconde. I/O : définir le début/la fin. Début/Fin : aller aux limites de la sélection.</value>
   </data>
   <data name="VideoTrimmer_Loading" xml:space="preserve">
     <value>Préparation des aperçus de la chronologie…</value>
   </data>
   <data name="VideoTrimmer_Lossless" xml:space="preserve">
-    <value>Sans perte (rapide)</value>
-  </data>
-  <data name="VideoTrimmer_NoFrame" xml:space="preserve">
-    <value>Aucune image d’aperçu n’est disponible à cette position.</value>
+    <value>Sans perte</value>
   </data>
   <data name="VideoTrimmer_Open" xml:space="preserve">
     <value>Ouvrir une vidéo…</value>
@@ -1870,29 +2335,20 @@ Chemin du fichier : {0}</value>
   <data name="VideoTrimmer_OutputExtension" xml:space="preserve">
     <value>Utilisez l’extension {0} pour ce mode d’exportation.</value>
   </data>
-  <data name="VideoTrimmer_Position" xml:space="preserve">
-    <value>Position (secondes)</value>
+  <data name="VideoTrimmer_PlaybackError" xml:space="preserve">
+    <value>Windows n’a pas pu lire cette vidéo. Vérifiez que Windows prend en charge son format et que les composants multimédias de Windows sont installés. {0}</value>
   </data>
   <data name="VideoTrimmer_Precise" xml:space="preserve">
-    <value>Précis (réencodage)</value>
+    <value>Réencodage</value>
   </data>
   <data name="VideoTrimmer_PreciseHint" xml:space="preserve">
     <value>Réencode en H.264 / AAC MP4 pour obtenir des points de coupe exacts.</value>
-  </data>
-  <data name="VideoTrimmer_PreviewHint" xml:space="preserve">
-    <value>Aperçu d’image fixe • aucune lecture audio</value>
-  </data>
-  <data name="VideoTrimmer_Ready" xml:space="preserve">
-    <value>Faites glisser les poignées pour choisir la partie à conserver.</value>
   </data>
   <data name="VideoTrimmer_Reset" xml:space="preserve">
     <value>Réinitialiser la sélection</value>
   </data>
   <data name="VideoTrimmer_Saved" xml:space="preserve">
     <value>Enregistré : {0}</value>
-  </data>
-  <data name="VideoTrimmer_SeekHint" xml:space="preserve">
-    <value>Flèches : 0,1 s • Maj : 1 s</value>
   </data>
   <data name="VideoTrimmer_Selection" xml:space="preserve">
     <value>Conserver {0}</value>
@@ -1907,7 +2363,7 @@ Chemin du fichier : {0}</value>
     <value>Afficher le dossier de sortie...</value>
   </data>
   <data name="VideoTrimmer_SourceOverwrite" xml:space="preserve">
-    <value>Choisissez un autre fichier de sortie. La vidéo source ne peut pas être écrasée.</value>
+    <value>La vidéo découpée ne peut pas remplacer la vidéo d’origine. Enregistrez-la sous un autre nom de fichier ou dans un autre dossier.</value>
   </data>
   <data name="VideoTrimmer_Start" xml:space="preserve">
     <value>Début :</value>

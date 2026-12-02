@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>تعرف على النصوص (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>فتح في محرر الصور الفوتوغرافية</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>تنفيذ إجراء</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>بدء</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>اكتشاف تلقائي</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24-بت</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32-بت</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>شَرطة</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>تنزيل الملفات</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>توقيع رقمي غير صالح</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>تعذر على Windows التحقق من وجود توقيع رقمي صالح لبرنامج التثبيت الذي تم تنزيله. ربما تم تعديل الملف أو ربما لا يكون برنامج تثبيت رسميًا لـ ShareX.
+
+هل ما زلت تريد تشغيله؟</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - تنزيل الملفات</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>حدث خطأ غير متوقع.</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>نسخ</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>قص</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>حذف</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>لصق</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>إعادة</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>تحديد الكل</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>تراجع</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>خطأ FFmpeg</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>خطأ في إعادة تسمية الملف:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>مكمّم تكيفي بـ 256 لونًا</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>مُكمِّم Octree بـ 16 لونًا</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>اللون: {0:0.0}°, التشبع: {1:0.0}%, السطوع: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>اختيار ملف</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>اختيار مجلد</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>فشل إنشاء المجلد.</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>تحليل الصورة</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>أداة قص صور GIF المتحركة</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>التقاط تلقائي</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>مزيل الخلفية</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>نافذة بلا إطار</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>رفع</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>المسطرة</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>رفع من الحافظة</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>مقارن الصور</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>محوّل الصور</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>محرّر الصور</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>مؤثرات الصور</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>أداة تغيير حجم الصور</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>مجزّء الصور</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>عارض الصور</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>علامة مائية للصور</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>مفهرس المجلدات</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>اختبار الشاشة</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>تبديل تمييز الماوس</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>مراقب الشبكة</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>إيقاف تسجيل الشاشة مؤقتًا</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>محرر الصور الفوتوغرافية</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>تثيبت على الشاشة</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>تثيبت على الشاشة (من الشاشة)</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>محرر البكسل</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>التقاط الشاشة كاملة</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>التقاط مساحة</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>التقاط مساحة (شفافة)</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>المسطرة</value>
+    <value>القياس</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>منتقي الألوان</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>صانع مصغرات الفيديو</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>أداة تشذيب الفيديو</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>رافع صور مخصص</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>ملفات الصور</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>أسفل</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>جانبي</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>تلقائي</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>عرض</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>فتح صورة</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>التقاط المنطقة السابقة</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>التقاط المنطقة المحددة</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>تجاهل</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>تبديل نوع الأدلة</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>تغيير حجم المكبر</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>تكبير/تصغير المكبر</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>الجهاز</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>تلقائي</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>عرض كقائمة</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>عرض كـ شبكة</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>رافع نصوص مخصص</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>رفع الملف</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>الشاشة النشطة</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>الشاشة الرئيسية</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google Lens</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>الإصدارات الاختبارية - Dev</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>الإصدارات التجريبية - Pre</value>

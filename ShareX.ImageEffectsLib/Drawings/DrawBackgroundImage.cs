@@ -24,8 +24,8 @@
 #endregion License Information (GPL v3)
 
 using ShareX.HelpersLib;
+using SkiaSharp;
 using System.ComponentModel;
-using System.Drawing;
 
 namespace ShareX.ImageEffectsLib
 {
@@ -46,11 +46,11 @@ namespace ShareX.ImageEffectsLib
             this.ApplyDefaultPropertyValues();
         }
 
-        public override Bitmap Apply(Bitmap bmp)
+        public override SKBitmap Apply(SKBitmap bmp)
         {
             if (ImageEffectPathHelpers.TryGetSafeLocalFilePath(ImageFilePath, out string imageFilePath))
             {
-                return ImageHelpers.DrawBackgroundImage(bmp, imageFilePath, Center, Tile);
+                return SkiaImageHelpers.DrawBackgroundImage(bmp, imageFilePath, Center, Tile);
             }
 
             return bmp;

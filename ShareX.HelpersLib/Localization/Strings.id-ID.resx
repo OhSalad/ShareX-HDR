@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>Kenali teks (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>Buka di editor foto</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>Lakukan tindakan</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>Mulai</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>Deteksi secara otomatis</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24 bit</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32 bit</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>Garis putus</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>Pengunduh berkas</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>Tanda tangan digital tidak valid</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Windows tidak dapat memverifikasi tanda tangan digital yang valid untuk penginstal yang diunduh. File mungkin telah diubah atau mungkin bukan penginstal ShareX resmi.
+
+Apakah Anda tetap ingin menjalankannya?</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - Pengunduh berkas</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>Terjadi kesalahan yang tidak terduga.</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>Salin</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>Potong</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>Hapus</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>Tempel</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>Ulangi</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>Pilih Semua</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>Urungkan</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>Kesalahan FFmpeg</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>Kesalahan saat mengganti nama berkas:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>Kuantisasi adaptif 256 warna</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>Octree quantizer 16 warna</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Rona: {0:0.0}°, Kejenuhan: {1:0.0}%, Kecerahan: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>Pilih file</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>Pilih folder</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Tidak dapat membuat direktori.</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>Analisis gambar</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>Pemangkas GIF animasi</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>Otomatis ambil</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>Penghapus latar belakang</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>Jendela tanpa bingkai</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>Unggah</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>Penggaris</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>Unggah dari papan klip</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>Pembanding gambar</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>Konverter gambar</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>Editor gambar</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>Efek gambar</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>Pengubah ukuran gambar</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>Pemecah gambar</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>Penampil gambar</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>Tanda air gambar</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>Folder indeks</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>Uji Monitor</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>Alihkan penyorot mouse</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>Pemantau jaringan</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>Jeda perekaman layar</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>Editor foto</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>Sematkan ke layar</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>Pin to layar (From layar)</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>Editor Piksel</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>Jepret seluruh layar</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>Jepret area</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>Jepret area (Transparan)</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>Penggaris</value>
+    <value>Ukur</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>Pemilih warna layar</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>Pemotret video</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>Pemangkas video</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>Pengunggah gambar khusus</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>Berkas gambar</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>Bawah</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>Samping</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>Otomatis</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>Sembunyikan</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>Tampilkan</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>Buka gambar</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>Tangkap wilayah terakhir</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>Tangkap wilayah yang dipilih</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>Jangan lakukan apapun</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>Tukar jenis alat</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>Ubah ukuran kaca pembesar</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>Perbesar kaca pembesar</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>Komputer</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>Otomatis</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>Tampilan daftar</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>Tampilan thumbnail</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>Pengunggah teks khusus</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>Unggah file</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>Monitor aktif</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>Monitor utama</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Pencarian Gambar Google</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>Dev</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>Pra-rilis</value>

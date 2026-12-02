@@ -3,6 +3,22 @@
 /*
     ShareX - A program that allows you to take screenshots and share any file type
     Copyright (c) 2007-2026 ShareX Team
+
+    This program is free software; you can redistribute it and/or
+    modify it under the terms of the GNU General Public License
+    as published by the Free Software Foundation; either version 2
+    of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
@@ -26,8 +42,12 @@ public sealed class ImageViewerViewModel : INotifyPropertyChanged, IDisposable
     private Bitmap? _currentImage;
     private string? _currentImageFilePath;
     private string _statusText = string.Empty;
+    private int _imageVersion;
 
     public event PropertyChangedEventHandler? PropertyChanged;
+
+    /// <summary>Raised when a different image is shown, but not for each frame of an animated one.</summary>
+    public event EventHandler? ImageReplaced;
 
     public Bitmap? CurrentImage
     {
@@ -196,6 +216,7 @@ public sealed class ImageViewerViewModel : INotifyPropertyChanged, IDisposable
             CurrentImageFilePath = _images[_currentImageIndex];
             ReplaceImage(new Bitmap(CurrentImageFilePath));
             UpdateStatus();
+            PlayAnimation(CurrentImageFilePath);
             return true;
         }
         catch (Exception exception)
@@ -208,9 +229,32 @@ public sealed class ImageViewerViewModel : INotifyPropertyChanged, IDisposable
 
     private void ReplaceImage(Bitmap image)
     {
+        // Stops the previous image's animation, if it had one.
+        _imageVersion++;
         CurrentImage?.Dispose();
         CurrentImage = image;
+        ImageReplaced?.Invoke(this, EventArgs.Empty);
         NotifyNavigationChanged();
+    }
+
+    // Plays animated GIFs at full size, like ShareX 21's viewer, until another image is shown or the viewer closes.
+    private void PlayAnimation(string filePath)
+    {
+        if (!AnimatedImagePreview.CanBeAnimated(filePath))
+        {
+            return;
+        }
+
+        int version = _imageVersion;
+        _ = AnimatedImagePreview.PlayAsync(filePath, int.MaxValue, () => version == _imageVersion, ShowFrame);
+    }
+
+    // Unlike ReplaceImage, this keeps the zoom, so a zoomed-in GIF keeps playing where it is.
+    private void ShowFrame(Bitmap frame)
+    {
+        Bitmap? previous = CurrentImage;
+        CurrentImage = frame;
+        previous?.Dispose();
     }
 
     private void UpdateStatus()
@@ -248,6 +292,7 @@ public sealed class ImageViewerViewModel : INotifyPropertyChanged, IDisposable
 
     public void Dispose()
     {
+        _imageVersion++;
         CurrentImage?.Dispose();
         CurrentImage = null;
     }

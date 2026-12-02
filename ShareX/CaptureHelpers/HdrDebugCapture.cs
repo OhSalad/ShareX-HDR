@@ -20,6 +20,7 @@ using System.Drawing;
 using System.Globalization;
 using System.IO;
 using System.Threading.Tasks;
+using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX
 {
@@ -37,7 +38,7 @@ namespace ShareX
         private const string SessionFolderName = "HDRDebug";
 
         /// <summary>Root of all debug sessions: &lt;personal folder&gt;\HDRDebug.</summary>
-        public static string RootFolder => Path.Combine(Program.PersonalFolder, SessionFolderName);
+        public static string RootFolder => Path.Combine(AppPaths.PersonalFolder, SessionFolderName);
 
         private static readonly Lazy<string> LazySessionFolder = new(BuildSessionFolder);
 
@@ -188,7 +189,7 @@ namespace ShareX
                     // what the runner reconstructs. Named after the frame so repeats do not collide.
                     string stem = Path.GetFileNameWithoutExtension(HdrFrameDump.LastPath ?? "capture");
                     string appOutput = Path.Combine(sessionFolder, stem + "__sharex-output.png");
-                    bitmap.Save(appOutput, System.Drawing.Imaging.ImageFormat.Png);
+                    bitmap.Save(appOutput, SkiaSharp.SKEncodedImageFormat.Png);
                     DebugHelper.WriteLine($"HDR debug: app output saved to {appOutput}");
                 }
 

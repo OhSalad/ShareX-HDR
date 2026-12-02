@@ -157,6 +157,9 @@
   <data name="AfterCaptureWindow_AfterUpload" xml:space="preserve">
     <value>अपलोड के बाद</value>
   </data>
+  <data name="AfterCaptureWindow_AlsoHeading" xml:space="preserve">
+    <value>इसके अलावा</value>
+  </data>
   <data name="AfterCaptureWindow_Cancel" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
@@ -178,11 +181,50 @@
   <data name="AfterCaptureWindow_FileName" xml:space="preserve">
     <value>फ़ाइल नाम</value>
   </data>
+  <data name="AfterCaptureWindow_GoalCopyFile" xml:space="preserve">
+    <value>फ़ाइल कॉपी करें</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFileDescription" xml:space="preserve">
+    <value>सहेजी गई फ़ाइल को क्लिपबोर्ड पर रखता है।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFilePath" xml:space="preserve">
+    <value>फ़ाइल पथ कॉपी करें</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFilePathDescription" xml:space="preserve">
+    <value>सहेजी गई फ़ाइल का पथ कॉपी करता है।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFolderPath" xml:space="preserve">
+    <value>फ़ोल्डर पथ कॉपी करें</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFolderPathDescription" xml:space="preserve">
+    <value>सहेजी गई फ़ाइल का फ़ोल्डर कॉपी करता है।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyImage" xml:space="preserve">
+    <value>छवि कॉपी करें</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyImageDescription" xml:space="preserve">
+    <value>चित्र को क्लिपबोर्ड पर रखता है।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyUrl" xml:space="preserve">
+    <value>URL कॉपी करें</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyUrlDescription" xml:space="preserve">
+    <value>इसे अपलोड करता है, फिर लिंक कॉपी करता है।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalDescription" xml:space="preserve">
+    <value>ज़रूरी चरण आपके लक्ष्य से तय होते हैं। अपनी पसंद के अतिरिक्त विकल्प जोड़ें।</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalHeading" xml:space="preserve">
+    <value>आप क्लिपबोर्ड पर क्या चाहते हैं?</value>
+  </data>
   <data name="AfterCaptureWindow_Heading" xml:space="preserve">
     <value>चित्र लेने के बाद</value>
   </data>
   <data name="AfterCaptureWindow_NoPreview" xml:space="preserve">
     <value>कोई छवि पूर्वावलोकन उपलब्ध नहीं</value>
+  </data>
+  <data name="AfterCaptureWindow_RequiredHeading" xml:space="preserve">
+    <value>इस लक्ष्य के लिए आवश्यक</value>
   </data>
   <data name="AfterCaptureWindow_Subtitle" xml:space="preserve">
     <value>कैप्चर की गई सामग्री की समीक्षा करें और आगे क्या हो चुनें।</value>
@@ -289,6 +331,9 @@
   <data name="ApplicationSettingsWindow_AdvancedUpload" xml:space="preserve">
     <value>अपलोड करें</value>
   </data>
+  <data name="ApplicationSettingsWindow_AlwaysExpandScrollBars" xml:space="preserve">
+    <value>स्क्रॉल बार हमेशा पूरी चौड़ाई में दिखाएँ</value>
+  </data>
   <data name="ApplicationSettingsWindow_Application" xml:space="preserve">
     <value>अनुप्रयोग</value>
   </data>
@@ -358,6 +403,9 @@
   <data name="ApplicationSettingsWindow_ClipboardFormats" xml:space="preserve">
     <value>क्लिपबोर्ड प्रारूप</value>
   </data>
+  <data name="ApplicationSettingsWindow_CompactMode" xml:space="preserve">
+    <value>कॉम्पैक्ट मोड</value>
+  </data>
   <data name="ApplicationSettingsWindow_CustomHotkeysConfigPath" xml:space="preserve">
     <value>अनुकूलित हॉटकी कॉन्फ़िगरेशन पथ</value>
   </data>
@@ -381,6 +429,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Description" xml:space="preserve">
     <value>विवरण</value>
+  </data>
+  <data name="ApplicationSettingsWindow_DescriptionCantBeEmpty" xml:space="preserve">
+    <value>विवरण खाली नहीं हो सकता।</value>
   </data>
   <data name="ApplicationSettingsWindow_DevMode" xml:space="preserve">
     <value>डेवलपर मोड</value>
@@ -460,6 +511,9 @@
   <data name="ApplicationSettingsWindow_Format" xml:space="preserve">
     <value>प्रारूप</value>
   </data>
+  <data name="ApplicationSettingsWindow_FormatCantBeEmpty" xml:space="preserve">
+    <value>प्रारूप खाली नहीं हो सकता।</value>
+  </data>
   <data name="ApplicationSettingsWindow_General" xml:space="preserve">
     <value>सामान्य</value>
   </data>
@@ -471,6 +525,24 @@
   </data>
   <data name="ApplicationSettingsWindow_HotkeyRepeatLimit" xml:space="preserve">
     <value>हॉटकी पुनरावृत्ति अंतराल (मिलीसेकंड)</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackLabel" xml:space="preserve">
+    <value>आइकन पैक:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackLegacy" xml:space="preserve">
+    <value>पुराना</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackModern" xml:space="preserve">
+    <value>आधुनिक</value>
+  </data>
+  <data name="ApplicationSettingsWindow_Icons" xml:space="preserve">
+    <value>आइकन</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLabel" xml:space="preserve">
+    <value>छवि पूर्वावलोकन दृश्यता:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLocationLabel" xml:space="preserve">
+    <value>छवि पूर्वावलोकन का स्थान:</value>
   </data>
   <data name="ApplicationSettingsWindow_ImagePrintSettings" xml:space="preserve">
     <value>छवि मुद्रण सेटिंग...</value>
@@ -504,6 +576,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Light" xml:space="preserve">
     <value>हल्का</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ListView" xml:space="preserve">
+    <value>सूची दृश्य</value>
   </data>
   <data name="ApplicationSettingsWindow_MainWindow" xml:space="preserve">
     <value>मुख्य विंडो</value>
@@ -598,6 +673,9 @@
   <data name="ApplicationSettingsWindow_Save" xml:space="preserve">
     <value>सहेजें</value>
   </data>
+  <data name="ApplicationSettingsWindow_SaveOCRTextToHistory" xml:space="preserve">
+    <value>कैप्चर में मौजूद टेक्स्ट को इतिहास में खोजने योग्य बनाएं</value>
+  </data>
   <data name="ApplicationSettingsWindow_SaveRecentTasks" xml:space="preserve">
     <value>हाल के कार्य सहेजें</value>
   </data>
@@ -625,8 +703,17 @@
   <data name="ApplicationSettingsWindow_ShowClipboardContentViewer" xml:space="preserve">
     <value>क्लिपबोर्ड सामग्री दर्शक दिखाएँ</value>
   </data>
+  <data name="ApplicationSettingsWindow_ShowColumns" xml:space="preserve">
+    <value>कॉलम दिखाएँ</value>
+  </data>
   <data name="ApplicationSettingsWindow_ShowEditWithShareXButtonInWindowsExplorerContextMenu" xml:space="preserve">
-    <value>Windows Explorer संदर्भ मेनू में "ShareX से संपादित करें" बटन दिखाएँ</value>
+    <value>Windows Explorer संदर्भ मेनू में "ShareX छवि संपादक में संपादित करें" बटन दिखाएँ</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ShowEditWithShareXPhotoEditorButtonInWindowsExplorerContextMenu" xml:space="preserve">
+    <value>Windows Explorer संदर्भ मेनू में "ShareX फ़ोटो संपादक में संपादित करें" बटन दिखाएँ</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ShowFileDeleteConfirmation" xml:space="preserve">
+    <value>फ़ाइलें हटाने से पहले पुष्टि माँगें</value>
   </data>
   <data name="ApplicationSettingsWindow_ShowLargeFileSizeWarning" xml:space="preserve">
     <value>बड़ी फ़ाइल चेतावनी सीमा (MB)</value>
@@ -664,6 +751,39 @@
   <data name="ApplicationSettingsWindow_SimultaneousUploadLimitLabel" xml:space="preserve">
     <value>एक साथ अपलोड सीमा:</value>
   </data>
+  <data name="ApplicationSettingsWindow_Spacing" xml:space="preserve">
+    <value>अंतर</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingCompact" xml:space="preserve">
+    <value>कॉम्पैक्ट</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingDefault" xml:space="preserve">
+    <value>डिफ़ॉल्ट</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingMenus" xml:space="preserve">
+    <value>मेनू</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingMenusLabel" xml:space="preserve">
+    <value>मेनू:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingPreviewLabel" xml:space="preserve">
+    <value>पूर्वावलोकन:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSettingsWindowsLabel" xml:space="preserve">
+    <value>सेटिंग विंडो:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSidebar" xml:space="preserve">
+    <value>साइडबार</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSidebarLabel" xml:space="preserve">
+    <value>साइडबार:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingToolMenus" xml:space="preserve">
+    <value>उपकरण मेनू</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingToolMenusLabel" xml:space="preserve">
+    <value>उपकरण मेनू:</value>
+  </data>
   <data name="ApplicationSettingsWindow_Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
@@ -672,6 +792,9 @@
   </data>
   <data name="ApplicationSettingsWindow_SubFolderPatternLabel" xml:space="preserve">
     <value>उपफ़ोल्डर पैटर्न:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_TaskViewModeLabel" xml:space="preserve">
+    <value>कार्य दृश्य मोड:</value>
   </data>
   <data name="ApplicationSettingsWindow_Theme" xml:space="preserve">
     <value>थीम</value>
@@ -1186,6 +1309,45 @@
   <data name="DebugLogWindow_UploadPrompt" xml:space="preserve">
     <value>डीबग लॉग अपलोड करें?</value>
   </data>
+  <data name="DisplayDiagnosticsWindow_Copied" xml:space="preserve">
+    <value>रिपोर्ट क्लिपबोर्ड पर कॉपी हो गई।</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_CopyToClipboard" xml:space="preserve">
+    <value>क्लिपबोर्ड पर कॉपी करें</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Description" xml:space="preserve">
+    <value>स्केलिंग, एक से अधिक मॉनिटर या गलत जगह कैप्चर की समस्या रिपोर्ट करते समय यह रिपोर्ट साथ में भेजें।</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_DisplayLayout" xml:space="preserve">
+    <value>डिस्प्ले लेआउट</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_MouseCursor" xml:space="preserve">
+    <value>माउस कर्सर</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_PrimaryMonitor" xml:space="preserve">
+    <value>मुख्य मॉनिटर</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Refresh" xml:space="preserve">
+    <value>रीफ़्रेश करें</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_ReservedArea" xml:space="preserve">
+    <value>टास्कबार या ऐप बार</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveAs" xml:space="preserve">
+    <value>.txt के रूप में सहेजें...</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveDialogTitle" xml:space="preserve">
+    <value>डिस्प्ले निदान सहेजें</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Saved0" xml:space="preserve">
+    <value>रिपोर्ट {0} में सहेजी गई</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_TextFile" xml:space="preserve">
+    <value>टेक्स्ट फ़ाइल</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Title" xml:space="preserve">
+    <value>ShareX - डिस्प्ले निदान</value>
+  </data>
   <data name="DragDropUploadWindow_DropHere" xml:space="preserve">
     <value>यहाँ छोड़ें</value>
   </data>
@@ -1213,6 +1375,9 @@
   <data name="FailedToSaveSettings" xml:space="preserve">
     <value>सेटिंग सहेजने में विफल</value>
   </data>
+  <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
+    <value>मुझे फिर से याद न दिलाएँ</value>
+  </data>
   <data name="FileExistWindow_Cancel" xml:space="preserve">
     <value>रद्द करें</value>
   </data>
@@ -1236,39 +1401,6 @@
   </data>
   <data name="FileExistWindow_UseUniqueName" xml:space="preserve">
     <value>अद्वितीय नाम उपयोग करें</value>
-  </data>
-  <data name="FirstTimeConfigWindow_Heading" xml:space="preserve">
-    <value>ShareX प्रथम-बार कॉन्फ़िगरेशन</value>
-  </data>
-  <data name="FirstTimeConfigWindow_OK" xml:space="preserve">
-    <value>ठीक है</value>
-  </data>
-  <data name="FirstTimeConfigWindow_OptionsLater" xml:space="preserve">
-    <value>आप ये विकल्प बाद में अनुप्रयोग सेटिंग &gt; एकीकरण में बदल सकते हैं।</value>
-  </data>
-  <data name="FirstTimeConfigWindow_SendToMenu" xml:space="preserve">
-    <value>"यहाँ भेजें" मेनू में ShareX दिखाएँ</value>
-  </data>
-  <data name="FirstTimeConfigWindow_ShellContextMenu" xml:space="preserve">
-    <value>Windows Explorer संदर्भ मेनू में "ShareX से अपलोड करें" दिखाएँ</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindows" xml:space="preserve">
-    <value>Windows आरंभ होने पर ShareX चलाएँ</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsDisabledByPolicy" xml:space="preserve">
-    <value>आपके संगठन ने स्टार्टअप अक्षम किया है</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsDisabledByUser" xml:space="preserve">
-    <value>टास्क मैनेजर में स्टार्टअप अक्षम किया गया है</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsEnabledByPolicy" xml:space="preserve">
-    <value>आपके संगठन ने स्टार्टअप सक्षम किया है</value>
-  </data>
-  <data name="FirstTimeConfigWindow_SteamInApp" xml:space="preserve">
-    <value>ShareX खुला होने पर Steam में "In-app" दिखाएँ</value>
-  </data>
-  <data name="FirstTimeConfigWindow_Subtitle" xml:space="preserve">
-    <value>चुनें कि ShareX Windows से कैसे एकीकृत हो।</value>
   </data>
   <data name="HotkeyManager_ShowFailedHotkeys_Hotkey_registration_failed" xml:space="preserve">
     <value>हॉटकी पंजीकरण विफल</value>
@@ -1355,11 +1487,29 @@
   <data name="HotkeySettingsWindow_WindowTitle" xml:space="preserve">
     <value>ShareX - हॉटकी सेटिंग</value>
   </data>
+  <data name="IconPackPrompt_ChangeLater" xml:space="preserve">
+    <value>आप इसे कभी भी ऐप्लिकेशन सेटिंग्स में बदल सकते हैं।</value>
+  </data>
+  <data name="IconPackPrompt_LegacyDescription" xml:space="preserve">
+    <value>क्लासिक शैली में रंगीन, विस्तृत आइकन।</value>
+  </data>
+  <data name="IconPackPrompt_ModernDescription" xml:space="preserve">
+    <value>साफ़ रेखा वाले आइकन जो आपकी थीम के रंगों का पालन करते हैं।</value>
+  </data>
+  <data name="IconPackPrompt_Subtitle" xml:space="preserve">
+    <value>ShareX में नए आइकन हैं। अपनी पसंद का रूप चुनें।</value>
+  </data>
+  <data name="IconPackPrompt_Title" xml:space="preserve">
+    <value>अपने आइकन चुनें</value>
+  </data>
   <data name="ImageData_Write_Error_Message" xml:space="preserve">
     <value>इस पथ पर छवि नहीं लिखी जा सकी:</value>
   </data>
   <data name="IntegrationHelpers_EditWithShareX" xml:space="preserve">
-    <value>ShareX से संपादित करें</value>
+    <value>ShareX छवि संपादक में संपादित करें</value>
+  </data>
+  <data name="IntegrationHelpers_EditWithShareXPhotoEditor" xml:space="preserve">
+    <value>ShareX फ़ोटो संपादक में संपादित करें</value>
   </data>
   <data name="IntegrationHelpers_UploadWithShareX" xml:space="preserve">
     <value>ShareX से अपलोड करें</value>
@@ -1409,6 +1559,12 @@
   <data name="MainMenuBuilder_AnalyzeImage" xml:space="preserve">
     <value>छवि का विश्लेषण करें...</value>
   </data>
+  <data name="MainMenuBuilder_AnimatedGifMaker" xml:space="preserve">
+    <value>एनिमेटेड GIF निर्माता...</value>
+  </data>
+  <data name="MainMenuBuilder_AnimatedGifTrimmer" xml:space="preserve">
+    <value>एनिमेटेड GIF ट्रिमर...</value>
+  </data>
   <data name="MainMenuBuilder_ApplicationSettings" xml:space="preserve">
     <value>अनुप्रयोग सेटिंग...</value>
   </data>
@@ -1423,6 +1579,9 @@
   </data>
   <data name="MainMenuBuilder_Capture" xml:space="preserve">
     <value>कैप्चर करें</value>
+  </data>
+  <data name="MainMenuBuilder_ClassicRuler" xml:space="preserve">
+    <value>मापनी...</value>
   </data>
   <data name="MainMenuBuilder_ClipboardViewer" xml:space="preserve">
     <value>क्लिपबोर्ड दर्शक...</value>
@@ -1451,17 +1610,26 @@
   <data name="MainMenuBuilder_Discord" xml:space="preserve">
     <value>Discord...</value>
   </data>
+  <data name="MainMenuBuilder_DisplayDiagnostics" xml:space="preserve">
+    <value>डिस्प्ले निदान...</value>
+  </data>
   <data name="MainMenuBuilder_Donate" xml:space="preserve">
     <value>दान करें...</value>
   </data>
   <data name="MainMenuBuilder_DragAndDropUpload" xml:space="preserve">
     <value>खींचकर छोड़ने वाला अपलोड...</value>
   </data>
+  <data name="MainMenuBuilder_EditTools" xml:space="preserve">
+    <value>संपादित करें</value>
+  </data>
   <data name="MainMenuBuilder_EnableHotkeys" xml:space="preserve">
     <value>हॉटकी सक्षम करें</value>
   </data>
   <data name="MainMenuBuilder_Exit" xml:space="preserve">
     <value>बाहर निकलें</value>
+  </data>
+  <data name="MainMenuBuilder_FinishEditingTools" xml:space="preserve">
+    <value>पूर्ण</value>
   </data>
   <data name="MainMenuBuilder_FollowShareX" xml:space="preserve">
     <value>ShareX को फ़ॉलो करें...</value>
@@ -1490,6 +1658,9 @@
   <data name="MainMenuBuilder_ImageComparer" xml:space="preserve">
     <value>छवि तुलनाकर्ता...</value>
   </data>
+  <data name="MainMenuBuilder_ImageConverter" xml:space="preserve">
+    <value>छवि रूपांतरक...</value>
+  </data>
   <data name="MainMenuBuilder_ImageEditor" xml:space="preserve">
     <value>छवि संपादक...</value>
   </data>
@@ -1499,6 +1670,9 @@
   <data name="MainMenuBuilder_ImageHistory" xml:space="preserve">
     <value>छवि इतिहास...</value>
   </data>
+  <data name="MainMenuBuilder_ImageResizer" xml:space="preserve">
+    <value>छवि आकार परिवर्तक...</value>
+  </data>
   <data name="MainMenuBuilder_ImageSplitter" xml:space="preserve">
     <value>छवि विभाजक...</value>
   </data>
@@ -1507,6 +1681,9 @@
   </data>
   <data name="MainMenuBuilder_ImageViewer" xml:space="preserve">
     <value>छवि दर्शक...</value>
+  </data>
+  <data name="MainMenuBuilder_ImageWatermark" xml:space="preserve">
+    <value>छवि वॉटरमार्क...</value>
   </data>
   <data name="MainMenuBuilder_IndexFolder" xml:space="preserve">
     <value>फ़ोल्डर अनुक्रमित करें...</value>
@@ -1526,8 +1703,14 @@
   <data name="MainMenuBuilder_MonitorTest" xml:space="preserve">
     <value>मॉनिटर परीक्षण...</value>
   </data>
+  <data name="MainMenuBuilder_MouseHighlighter" xml:space="preserve">
+    <value>माउस हाइलाइटर...</value>
+  </data>
   <data name="MainMenuBuilder_NetworkMonitor" xml:space="preserve">
     <value>नेटवर्क मॉनिटर...</value>
+  </data>
+  <data name="MainMenuBuilder_NewBadge" xml:space="preserve">
+    <value>नया</value>
   </data>
   <data name="MainMenuBuilder_NoImageEffectPresets" xml:space="preserve">
     <value>कोई छवि प्रभाव प्रीसेट नहीं</value>
@@ -1541,8 +1724,14 @@
   <data name="MainMenuBuilder_Open" xml:space="preserve">
     <value>खोलें</value>
   </data>
+  <data name="MainMenuBuilder_PhotoEditor" xml:space="preserve">
+    <value>फ़ोटो संपादक...</value>
+  </data>
   <data name="MainMenuBuilder_PinToScreenDialog" xml:space="preserve">
     <value>स्क्रीन पर पिन करें...</value>
+  </data>
+  <data name="MainMenuBuilder_PixelEditor" xml:space="preserve">
+    <value>पिक्सेल संपादक...</value>
   </data>
   <data name="MainMenuBuilder_QRCode" xml:space="preserve">
     <value>QR कोड...</value>
@@ -1553,11 +1742,17 @@
   <data name="MainMenuBuilder_Region" xml:space="preserve">
     <value>क्षेत्र...</value>
   </data>
+  <data name="MainMenuBuilder_RegionTransparent" xml:space="preserve">
+    <value>क्षेत्र (पारदर्शी)...</value>
+  </data>
+  <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
+    <value>रिमोट स्टोरेज ब्राउज़र...</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>व्यवस्थापक के रूप में पुनः आरंभ करें</value>
   </data>
   <data name="MainMenuBuilder_Ruler" xml:space="preserve">
-    <value>मापनी...</value>
+    <value>मापन...</value>
   </data>
   <data name="MainMenuBuilder_ScreenColorPicker" xml:space="preserve">
     <value>स्क्रीन रंग चयनकर्ता...</value>
@@ -1567,6 +1762,9 @@
   </data>
   <data name="MainMenuBuilder_ScreenRecordingGif" xml:space="preserve">
     <value>स्क्रीन रिकॉर्डिंग (GIF)...</value>
+  </data>
+  <data name="MainMenuBuilder_ScreenshotDelayJustOnce" xml:space="preserve">
+    <value>केवल एक बार</value>
   </data>
   <data name="MainMenuBuilder_ScreenshotsFolder" xml:space="preserve">
     <value>स्क्रीनशॉट फ़ोल्डर...</value>
@@ -1586,6 +1784,9 @@
   <data name="MainMenuBuilder_ShowShareX" xml:space="preserve">
     <value>ShareX दिखाएँ</value>
   </data>
+  <data name="MainMenuBuilder_Stats" xml:space="preserve">
+    <value>आँकड़े...</value>
+  </data>
   <data name="MainMenuBuilder_TaskSettings" xml:space="preserve">
     <value>कार्य सेटिंग...</value>
   </data>
@@ -1603,6 +1804,21 @@
   </data>
   <data name="MainMenuBuilder_TestUrlShortener" xml:space="preserve">
     <value>URL संक्षिप्तकर्ता जाँचें</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
+    <value>डेटा और पाठ</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
+    <value>छवियाँ</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryScreen" xml:space="preserve">
+    <value>स्क्रीन और रंग</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategorySystem" xml:space="preserve">
+    <value>सिस्टम</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryVideo" xml:space="preserve">
+    <value>वीडियो</value>
   </data>
   <data name="MainMenuBuilder_Tools" xml:space="preserve">
     <value>उपकरण</value>
@@ -1628,8 +1844,14 @@
   <data name="MainMenuBuilder_VideoConverter" xml:space="preserve">
     <value>वीडियो रूपांतरक...</value>
   </data>
+  <data name="MainMenuBuilder_VideoPlayer" xml:space="preserve">
+    <value>वीडियो प्लेयर...</value>
+  </data>
   <data name="MainMenuBuilder_VideoThumbnailer" xml:space="preserve">
     <value>वीडियो थंबनेल निर्माता...</value>
+  </data>
+  <data name="MainMenuBuilder_VideoTrimmer" xml:space="preserve">
+    <value>वीडियो ट्रिमर...</value>
   </data>
   <data name="MainMenuBuilder_Window" xml:space="preserve">
     <value>विंडो</value>
@@ -1640,11 +1862,17 @@
   <data name="MainWindow_AddImageEffects" xml:space="preserve">
     <value>छवि प्रभाव जोड़ें...</value>
   </data>
+  <data name="MainWindow_AlwaysOnTop" xml:space="preserve">
+    <value>हमेशा ऊपर</value>
+  </data>
   <data name="MainWindow_AnalyzeImage" xml:space="preserve">
     <value>छवि का विश्लेषण करें...</value>
   </data>
   <data name="MainWindow_BeautifyImage" xml:space="preserve">
     <value>छवि सुंदर बनाएँ...</value>
+  </data>
+  <data name="MainWindow_ClearTaskList" xml:space="preserve">
+    <value>कार्य सूची साफ़ करें</value>
   </data>
   <data name="MainWindow_ClearThumbnailView" xml:space="preserve">
     <value>थंबनेल दृश्य साफ़ करें</value>
@@ -1678,6 +1906,12 @@
   </data>
   <data name="MainWindow_EditImage" xml:space="preserve">
     <value>छवि संपादित करें...</value>
+  </data>
+  <data name="MainWindow_EditImageInPhotoEditor" xml:space="preserve">
+    <value>फ़ोटो संपादक में संपादित करें...</value>
+  </data>
+  <data name="MainWindow_EditImageInPixelEditor" xml:space="preserve">
+    <value>पिक्सेल संपादक में संपादित करें...</value>
   </data>
   <data name="MainWindow_File" xml:space="preserve">
     <value>फ़ाइल</value>
@@ -1739,6 +1973,12 @@
   <data name="MainWindow_MarkdownLinkedImage" xml:space="preserve">
     <value>Markdown लिंक की गई छवि</value>
   </data>
+  <data name="MainWindow_MaximizeOrRestore" xml:space="preserve">
+    <value>अधिकतम करना या पुनर्स्थापित करना</value>
+  </data>
+  <data name="MainWindow_Minimize" xml:space="preserve">
+    <value>छोटा करना</value>
+  </data>
   <data name="MainWindow_OCRImage" xml:space="preserve">
     <value>छवि पर OCR करें...</value>
   </data>
@@ -1762,6 +2002,9 @@
   </data>
   <data name="MainWindow_RemoteDeletion" xml:space="preserve">
     <value>रिमोट विलोपन</value>
+  </data>
+  <data name="MainWindow_ResizeImage" xml:space="preserve">
+    <value>चित्र का आकार बदलें...</value>
   </data>
   <data name="MainWindow_RunAction" xml:space="preserve">
     <value>क्रिया चलाएँ</value>
@@ -1796,6 +2039,12 @@
   <data name="MainWindow_StopUpload" xml:space="preserve">
     <value>अपलोड रोकें</value>
   </data>
+  <data name="MainWindow_SwitchToListView" xml:space="preserve">
+    <value>सूची दृश्य पर स्विच करें</value>
+  </data>
+  <data name="MainWindow_SwitchToThumbnailView" xml:space="preserve">
+    <value>थंबनेल दृश्य पर स्विच करें</value>
+  </data>
   <data name="MainWindow_Text" xml:space="preserve">
     <value>पाठ</value>
   </data>
@@ -1811,6 +2060,12 @@
   <data name="MainWindow_ThumbnailUrl" xml:space="preserve">
     <value>थंबनेल URL</value>
   </data>
+  <data name="MainWindow_TrimAnimatedGif" xml:space="preserve">
+    <value>एनिमेटेड GIF ट्रिम करें...</value>
+  </data>
+  <data name="MainWindow_TrimVideo" xml:space="preserve">
+    <value>वीडियो ट्रिम करें...</value>
+  </data>
   <data name="MainWindow_UploadSelectedFile" xml:space="preserve">
     <value>चुनी गई फ़ाइल अपलोड करें</value>
   </data>
@@ -1822,6 +2077,9 @@
   </data>
   <data name="MainWindow_Vertically" xml:space="preserve">
     <value>लंबवत रूप से</value>
+  </data>
+  <data name="MouseHighlighter" xml:space="preserve">
+    <value>माउस हाइलाइटर</value>
   </data>
   <data name="MultiUploadConfirmationWindow_Cancel" xml:space="preserve">
     <value>रद्द करें</value>
@@ -1929,6 +2187,75 @@
   <data name="ScreenColorPicker" xml:space="preserve">
     <value>स्क्रीन रंग चयनकर्ता</value>
   </data>
+  <data name="ScreenRecorderBar_Bar" xml:space="preserve">
+    <value>बार</value>
+  </data>
+  <data name="ScreenRecorderBar_Camera" xml:space="preserve">
+    <value>कैमरा</value>
+  </data>
+  <data name="ScreenRecorderBar_Capture" xml:space="preserve">
+    <value>कैप्चर</value>
+  </data>
+  <data name="ScreenRecorderBar_Cursor" xml:space="preserve">
+    <value>कर्सर</value>
+  </data>
+  <data name="ScreenRecorderBar_LayoutPreview" xml:space="preserve">
+    <value>लेआउट का पूर्वावलोकन</value>
+  </data>
+  <data name="ScreenRecorderBar_Microphone" xml:space="preserve">
+    <value>माइक्रोफ़ोन</value>
+  </data>
+  <data name="ScreenRecorderBar_Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="ScreenRecorderBar_On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="ScreenRecorderBar_Options" xml:space="preserve">
+    <value>विकल्प</value>
+  </data>
+  <data name="ScreenRecorderBar_Overlay" xml:space="preserve">
+    <value>ओवरले</value>
+  </data>
+  <data name="ScreenRecorderBar_Record" xml:space="preserve">
+    <value>रिकॉर्ड करें</value>
+  </data>
+  <data name="ScreenRecorderBar_RefreshDevices" xml:space="preserve">
+    <value>उपकरण ताज़ा करें</value>
+  </data>
+  <data name="ScreenRecorderBar_ShowBeforeRecording" xml:space="preserve">
+    <value>रिकॉर्डिंग से पहले रिकॉर्डर बार दिखाएँ</value>
+  </data>
+  <data name="ScreenRecorderBar_SourceOptions" xml:space="preserve">
+    <value>{0} विकल्प</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay" xml:space="preserve">
+    <value>प्रारंभ में विलंब</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_1Second" xml:space="preserve">
+    <value>1 सेकंड</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_2Seconds" xml:space="preserve">
+    <value>2 सेकंड</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_3Seconds" xml:space="preserve">
+    <value>3 सेकंड</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_4Seconds" xml:space="preserve">
+    <value>4 सेकंड</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_5Seconds" xml:space="preserve">
+    <value>5 सेकंड</value>
+  </data>
+  <data name="ScreenRecorderBar_SystemAudio" xml:space="preserve">
+    <value>सिस्टम ऑडियो</value>
+  </data>
+  <data name="ScreenRecorderBar_TargetUnavailable" xml:space="preserve">
+    <value>रिकॉर्डिंग के लिए चुनी गई विंडो अब उपलब्ध नहीं है।</value>
+  </data>
+  <data name="ScreenRecorderBar_Volume" xml:space="preserve">
+    <value>रिकॉर्डिंग की आवाज़ (%)</value>
+  </data>
   <data name="ScreenshotDelay0S" xml:space="preserve">
     <value>स्क्रीनशॉट विलंब: {0} सेकंड</value>
   </data>
@@ -1975,23 +2302,20 @@
   <data name="StartScreen_GetStarted" xml:space="preserve">
     <value>शुरू करें</value>
   </data>
-  <data name="StartScreen_PersonalizeSubtitle" xml:space="preserve">
-    <value>चुनें कि ऐप कैसा दिखे और महसूस हो।</value>
-  </data>
-  <data name="StartScreen_PersonalizeTitle" xml:space="preserve">
-    <value>ShareX को अपना बनाएँ</value>
-  </data>
-  <data name="StartScreen_PlatformNote" xml:space="preserve">
-    <value>ओपन सोर्स • Windows के लिए निर्मित</value>
-  </data>
   <data name="StartScreen_SettingsNote" xml:space="preserve">
     <value>आप इन विकल्पों को एप्लिकेशन सेटिंग में कभी भी बदल सकते हैं।</value>
   </data>
+  <data name="StartScreen_Spacious" xml:space="preserve">
+    <value>विस्तृत</value>
+  </data>
+  <data name="StartScreen_ThankYou" xml:space="preserve">
+    <value>ShareX डाउनलोड करने के लिए धन्यवाद</value>
+  </data>
+  <data name="StartScreen_UseSystemSetting" xml:space="preserve">
+    <value>सिस्टम सेटिंग का उपयोग करें</value>
+  </data>
   <data name="StartScreen_Welcome" xml:space="preserve">
     <value>ShareX में आपका स्वागत है</value>
-  </data>
-  <data name="StartScreen_WelcomeSubtitle" xml:space="preserve">
-    <value>अपनी पसंद से कुछ भी कैप्चर करें, संपादित करें और साझा करें।</value>
   </data>
   <data name="TaskHelpers_AddCustomUploaderConfirmation" xml:space="preserve">
     <value>क्या आप "{0}" अनुकूलित अपलोडर जोड़ना चाहते हैं?</value>
@@ -2006,6 +2330,9 @@
   <data name="TaskHelpers_OpenQuickScreenColorPicker_Copied_to_clipboard___0_" xml:space="preserve">
     <value>क्लिपबोर्ड पर कॉपी किया गया: {0}</value>
   </data>
+  <data name="TaskHelpers_RemoteStorageNotConfigured" xml:space="preserve">
+    <value>रिमोट स्टोरेज ब्राउज़र खोलने से पहले डेस्टिनेशन सेटिंग्स में Amazon S3, FTP, FTPS, या SFTP अपलोडर को कॉन्फ़िगर करें।</value>
+  </data>
   <data name="TaskHelpers_SetActiveCustomUploaderConfirmation" xml:space="preserve">
     <value>क्या आप "{0}" को {1} के लिए सक्रिय अनुकूलित अपलोडर बनाना चाहते हैं?</value>
   </data>
@@ -2014,6 +2341,33 @@
   </data>
   <data name="TaskHelpers_ToggleHotkeys_Hotkeys_enabled_" xml:space="preserve">
     <value>हॉटकी सक्षम हैं।</value>
+  </data>
+  <data name="TaskListView_Elapsed" xml:space="preserve">
+    <value>बीता समय</value>
+  </data>
+  <data name="TaskListView_Filename" xml:space="preserve">
+    <value>फ़ाइल नाम</value>
+  </data>
+  <data name="TaskListView_History" xml:space="preserve">
+    <value>इतिहास</value>
+  </data>
+  <data name="TaskListView_InQueue" xml:space="preserve">
+    <value>कतार में</value>
+  </data>
+  <data name="TaskListView_Progress" xml:space="preserve">
+    <value>प्रगति</value>
+  </data>
+  <data name="TaskListView_Remaining" xml:space="preserve">
+    <value>शेष</value>
+  </data>
+  <data name="TaskListView_Speed" xml:space="preserve">
+    <value>गति</value>
+  </data>
+  <data name="TaskListView_Status" xml:space="preserve">
+    <value>स्थिति</value>
+  </data>
+  <data name="TaskListView_URL" xml:space="preserve">
+    <value>URL</value>
   </data>
   <data name="TaskManager_UploadCompletedURL" xml:space="preserve">
     <value>अपलोड पूरा हुआ। URL: {0}</value>
@@ -2090,11 +2444,17 @@
   <data name="TaskSettingsWindow_AutoCopyImageToClipboard" xml:space="preserve">
     <value>छवि को क्लिपबोर्ड पर स्वतः कॉपी करें</value>
   </data>
+  <data name="TaskSettingsWindow_AutoExpandCanvas" xml:space="preserve">
+    <value>टेक्स्ट या आकृतियाँ किनारे से बाहर जाने पर कैनवास अपने आप बढ़ाएँ</value>
+  </data>
   <data name="TaskSettingsWindow_AutoIncrementNumber" xml:space="preserve">
     <value>स्वतः बढ़ने वाली संख्या:</value>
   </data>
   <data name="TaskSettingsWindow_AutoShortenURLLength" xml:space="preserve">
     <value>स्वचालित URL संक्षिप्तीकरण लंबाई</value>
+  </data>
+  <data name="TaskSettingsWindow_AutoSizeWindow" xml:space="preserve">
+    <value>विंडो का आकार छवि के अनुसार करें</value>
   </data>
   <data name="TaskSettingsWindow_AutomaticJPEG" xml:space="preserve">
     <value>स्वचालित JPEG</value>
@@ -2108,6 +2468,9 @@
   <data name="TaskSettingsWindow_AutomaticallyHideOnScreenCapture" xml:space="preserve">
     <value>स्क्रीन कैप्चर पर स्वतः छिपाएँ</value>
   </data>
+  <data name="TaskSettingsWindow_BMPBitDepth" xml:space="preserve">
+    <value>BMP बिट गहराई:</value>
+  </data>
   <data name="TaskSettingsWindow_BackgroundDimStrengthPercent" xml:space="preserve">
     <value>पृष्ठभूमि मंदता तीव्रता (%):</value>
   </data>
@@ -2119,6 +2482,9 @@
   </data>
   <data name="TaskSettingsWindow_Cancel" xml:space="preserve">
     <value>रद्द करें</value>
+  </data>
+  <data name="TaskSettingsWindow_CanvasFillColor" xml:space="preserve">
+    <value>जोड़े गए कैनवास क्षेत्र का भराव रंग:</value>
   </data>
   <data name="TaskSettingsWindow_Capture" xml:space="preserve">
     <value>कैप्चर करें</value>
@@ -2165,6 +2531,12 @@
   <data name="TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink" xml:space="preserve">
     <value>सेवा लिंक खोलने के बाद OCR विंडो बंद करें</value>
   </data>
+  <data name="TaskSettingsWindow_CompactImageEditorToolbar" xml:space="preserve">
+    <value>छवि संपादक के लिए कॉम्पैक्ट टूलबार</value>
+  </data>
+  <data name="TaskSettingsWindow_CompactRegionCaptureToolbar" xml:space="preserve">
+    <value>क्षेत्र कैप्चर के लिए कॉम्पैक्ट टूलबार</value>
+  </data>
   <data name="TaskSettingsWindow_ConfigureWithEllipsis" xml:space="preserve">
     <value>कॉन्फ़िगर करें...</value>
   </data>
@@ -2180,9 +2552,6 @@
   <data name="TaskSettingsWindow_CustomizeToolbarWithEllipsis" xml:space="preserve">
     <value>टूलबार अनुकूलित करें...</value>
   </data>
-  <data name="TaskSettingsWindow_DefaultLanguage" xml:space="preserve">
-    <value>डिफ़ॉल्ट भाषा:</value>
-  </data>
   <data name="TaskSettingsWindow_DeleteInputFile" xml:space="preserve">
     <value>इनपुट फ़ाइल हटाएँ</value>
   </data>
@@ -2194,6 +2563,9 @@
   </data>
   <data name="TaskSettingsWindow_DetectWindowRegions" xml:space="preserve">
     <value>विंडो क्षेत्र पहचानें</value>
+  </data>
+  <data name="TaskSettingsWindow_DimHoveredWindowsAndControls" xml:space="preserve">
+    <value>कर्सर के नीचे की विंडो और नियंत्रण मंद करें</value>
   </data>
   <data name="TaskSettingsWindow_DisableToastNotificationsOnFullscreen" xml:space="preserve">
     <value>पूर्ण स्क्रीन में टोस्ट सूचनाएँ अक्षम करें</value>
@@ -2234,6 +2606,9 @@
   <data name="TaskSettingsWindow_Extensions" xml:space="preserve">
     <value>एक्सटेंशन:</value>
   </data>
+  <data name="TaskSettingsWindow_FFmpegRecorderOnly" xml:space="preserve">
+    <value>केवल FFmpeg रिकॉर्डर द्वारा उपयोग किया जाता है। इसे बदलने के लिए अंतर्निहित स्क्रीन रिकॉर्डर बंद करें।</value>
+  </data>
   <data name="TaskSettingsWindow_FTPAccount" xml:space="preserve">
     <value>FTP खाता:</value>
   </data>
@@ -2270,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>सामान्य</value>
   </data>
+  <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
+    <value>HDR स्क्रीनशॉट रंग सुधारक</value>
+  </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>ऊँचाई:</value>
   </data>
@@ -2278,6 +2656,9 @@
   </data>
   <data name="TaskSettingsWindow_HideTaskbarWhenItIntersectsACapturedWindow" xml:space="preserve">
     <value>कैप्चर की गई विंडो से टास्कबार टकराए तो उसे छिपाएँ</value>
+  </data>
+  <data name="TaskSettingsWindow_HighlightMouseWhileRecording" xml:space="preserve">
+    <value>माउस हाइलाइटर स्वचालित रूप से प्रारंभ करें</value>
   </data>
   <data name="TaskSettingsWindow_IfClipboardContainsAFileURLDownloadAndUploadIt" xml:space="preserve">
     <value>क्लिपबोर्ड में फ़ाइल URL हो तो उसे डाउनलोड और अपलोड करें</value>
@@ -2330,6 +2711,21 @@
   <data name="TaskSettingsWindow_JPEGQuality" xml:space="preserve">
     <value>JPEG गुणवत्ता:</value>
   </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling" xml:space="preserve">
+    <value>JPEG रंग उपनमूनाकरण:</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (छोटी फ़ाइलें)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (संतुलित)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (पूर्ण रंग रिज़ॉल्यूशन)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>4:4:4 पाठ और तीखे किनारों के आसपास रंग के अधिक विवरण सुरक्षित रखता है, लेकिन आम तौर पर बड़ी फ़ाइलें बनाता है।</value>
+  </data>
   <data name="TaskSettingsWindow_LeftClickAction" xml:space="preserve">
     <value>बायाँ क्लिक क्रिया:</value>
   </data>
@@ -2345,6 +2741,9 @@
   <data name="TaskSettingsWindow_MiddleClickAction" xml:space="preserve">
     <value>मध्य क्लिक क्रिया:</value>
   </data>
+  <data name="TaskSettingsWindow_Monitor" xml:space="preserve">
+    <value>मॉनिटर:</value>
+  </data>
   <data name="TaskSettingsWindow_Mouse4Click" xml:space="preserve">
     <value>माउस 4 क्लिक:</value>
   </data>
@@ -2354,6 +2753,15 @@
   <data name="TaskSettingsWindow_MouseActions" xml:space="preserve">
     <value>माउस क्रियाएँ</value>
   </data>
+  <data name="TaskSettingsWindow_MouseHighlighterOptions" xml:space="preserve">
+    <value>माउस हाइलाइटर विकल्प...</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheel" xml:space="preserve">
+    <value>माउस व्हील:</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheelTooltip" xml:space="preserve">
+    <value>स्क्रॉल करने से आवर्धक पर क्या होता है। दूसरी क्रिया करने के लिए स्क्रॉल करते समय Ctrl दबाए रखें।</value>
+  </data>
   <data name="TaskSettingsWindow_MoveDown" xml:space="preserve">
     <value>नीचे ले जाएँ</value>
   </data>
@@ -2362,6 +2770,9 @@
   </data>
   <data name="TaskSettingsWindow_MoveUp" xml:space="preserve">
     <value>ऊपर ले जाएँ</value>
+  </data>
+  <data name="TaskSettingsWindow_MultiRegionMode" xml:space="preserve">
+    <value>बहु-क्षेत्र मोड</value>
   </data>
   <data name="TaskSettingsWindow_Name" xml:space="preserve">
     <value>नाम</value>
@@ -2377,6 +2788,84 @@
   </data>
   <data name="TaskSettingsWindow_NamePatterns" xml:space="preserve">
     <value>नाम पैटर्न</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorder" xml:space="preserve">
+    <value>अंतर्निहित स्क्रीन रिकॉर्डर</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderBitrate" xml:space="preserve">
+    <value>वीडियो बिटरेट (kbps):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera" xml:space="preserve">
+    <value>कैमरा ओवरले</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Circle" xml:space="preserve">
+    <value>वृत्त</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_DefaultDevice" xml:space="preserve">
+    <value>पहला उपलब्ध कैमरा</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Device" xml:space="preserve">
+    <value>कैमरा:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Enabled" xml:space="preserve">
+    <value>कैमरा ओवरले दिखाएँ</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_FPS" xml:space="preserve">
+    <value>कैमरा FPS:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Margin" xml:space="preserve">
+    <value>मार्जिन (पिक्सेल):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_NoDevices" xml:space="preserve">
+    <value>कोई कैमरा नहीं मिला</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Rectangle" xml:space="preserve">
+    <value>आयत</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Resolution" xml:space="preserve">
+    <value>कैप्चर रिज़ॉल्यूशन:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Shape" xml:space="preserve">
+    <value>आकार:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_UnavailableDevice" xml:space="preserve">
+    <value>कैमरा उपलब्ध नहीं है</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Width" xml:space="preserve">
+    <value>चौड़ाई (रिकॉर्डिंग का %):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderDefaultMicrophone" xml:space="preserve">
+    <value>डिफ़ॉल्ट माइक्रोफ़ोन</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderDefaultSystemAudioDevice" xml:space="preserve">
+    <value>डिफ़ॉल्ट आउटपुट डिवाइस</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderEnabled" xml:space="preserve">
+    <value>अंतर्निहित स्क्रीन रिकॉर्डर का उपयोग करें</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderHDRToneMapping" xml:space="preserve">
+    <value>HDR टोन मैपिंग</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderHardware" xml:space="preserve">
+    <value>हार्डवेयर वीडियो एन्कोडिंग आवश्यक करें</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderMicrophone" xml:space="preserve">
+    <value>माइक्रोफ़ोन रिकॉर्ड करें</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderMicrophoneDevice" xml:space="preserve">
+    <value>माइक्रोफ़ोन:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderSystemAudio" xml:space="preserve">
+    <value>सिस्टम ऑडियो रिकॉर्ड करें</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderSystemAudioDevice" xml:space="preserve">
+    <value>सिस्टम ऑडियो डिवाइस:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderUnavailableMicrophone" xml:space="preserve">
+    <value>अनुपलब्ध माइक्रोफ़ोन</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderUnavailableSystemAudioDevice" xml:space="preserve">
+    <value>अनुपलब्ध आउटपुट डिवाइस</value>
   </data>
   <data name="TaskSettingsWindow_No" xml:space="preserve">
     <value>नहीं</value>
@@ -2398,12 +2887,6 @@
   </data>
   <data name="TaskSettingsWindow_OCR" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRHelp" xml:space="preserve">
-    <value>OCR सहायता...</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRLanguagesAreUnavailable" xml:space="preserve">
-    <value>OCR भाषाएँ अनुपलब्ध हैं</value>
   </data>
   <data name="TaskSettingsWindow_OnlyApplyEffectsToRegionCapture" xml:space="preserve">
     <value>केवल क्षेत्र कैप्चर पर प्रभाव लागू करें</value>
@@ -2458,6 +2941,33 @@
   </data>
   <data name="TaskSettingsWindow_PNGBitDepth" xml:space="preserve">
     <value>PNG बिट गहराई:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = कोई संपीड़न नहीं, 1 = सबसे तेज़, 9 = सबसे छोटी फ़ाइलें। सभी स्तरों पर गुणवत्ता बनी रहती है।</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>PNG संपीड़न स्तर:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilter" xml:space="preserve">
+    <value>PNG फ़िल्टर:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>स्वचालित (सभी फ़िल्टर)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterAverage" xml:space="preserve">
+    <value>औसत (बाएँ और ऊपर)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterNone" xml:space="preserve">
+    <value>कोई फ़िल्टर नहीं</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth (पूर्वानुमान)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub (बायाँ पिक्सेल)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up (ऊपर का पिक्सेल)</value>
   </data>
   <data name="TaskSettingsWindow_Pattern" xml:space="preserve">
     <value>पैटर्न:</value>
@@ -2539,6 +3049,9 @@
   </data>
   <data name="TaskSettingsWindow_RightClickAction" xml:space="preserve">
     <value>दायाँ क्लिक क्रिया:</value>
+  </data>
+  <data name="TaskSettingsWindow_RightClickDeletesShape" xml:space="preserve">
+    <value>राइट-क्लिक करने पर कर्सर के नीचे का आकार हट जाता है</value>
   </data>
   <data name="TaskSettingsWindow_RightClickToInsertAnInputOrOutputFileToken" xml:space="preserve">
     <value>इनपुट या आउटपुट फ़ाइल टोकन सम्मिलित करने के लिए दायाँ-क्लिक करें।</value>
@@ -2639,9 +3152,6 @@
   <data name="TaskSettingsWindow_StartDelaySeconds" xml:space="preserve">
     <value>आरंभ विलंब (सेकंड):</value>
   </data>
-  <data name="TaskSettingsWindow_StartRecordingAfterADelay" xml:space="preserve">
-    <value>विलंब के बाद रिकॉर्डिंग आरंभ करें</value>
-  </data>
   <data name="TaskSettingsWindow_Task" xml:space="preserve">
     <value>कार्य</value>
   </data>
@@ -2678,8 +3188,17 @@
   <data name="TaskSettingsWindow_TimeZoneLabel" xml:space="preserve">
     <value>समय क्षेत्र:</value>
   </data>
+  <data name="TaskSettingsWindow_ToastMonitorNotConnected0" xml:space="preserve">
+    <value>मॉनिटर {0} (कनेक्ट नहीं है)</value>
+  </data>
+  <data name="TaskSettingsWindow_ToastMonitorScreen0123" xml:space="preserve">
+    <value>मॉनिटर {0}: {1} ({3} पर {2})</value>
+  </data>
   <data name="TaskSettingsWindow_ToastNotification" xml:space="preserve">
     <value>टोस्ट सूचना</value>
+  </data>
+  <data name="TaskSettingsWindow_ToolbarButtonSizePixels" xml:space="preserve">
+    <value>टूलबार बटन का आकार (पिक्सेल):</value>
   </data>
   <data name="TaskSettingsWindow_Tools" xml:space="preserve">
     <value>उपकरण</value>
@@ -2729,6 +3248,9 @@
   <data name="TaskSettingsWindow_UseCustomTimeZone" xml:space="preserve">
     <value>अनुकूलित समय क्षेत्र उपयोग करें</value>
   </data>
+  <data name="TaskSettingsWindow_UseCustomToolbarButtonSize" xml:space="preserve">
+    <value>टूलबार बटन के लिए कस्टम आकार का उपयोग करें</value>
+  </data>
   <data name="TaskSettingsWindow_UseFixedDuration" xml:space="preserve">
     <value>निश्चित अवधि उपयोग करें</value>
   </data>
@@ -2744,6 +3266,9 @@
   <data name="TaskSettingsWindow_UseSquareMagnifier" xml:space="preserve">
     <value>वर्गाकार आवर्धक उपयोग करें</value>
   </data>
+  <data name="TaskSettingsWindow_UseStartDelay" xml:space="preserve">
+    <value>प्रारंभ में विलंब का उपयोग करें</value>
+  </data>
   <data name="TaskSettingsWindow_WatchFolderSummary" xml:space="preserve">
     <value>{0} - {1} - उपफ़ोल्डर शामिल करें: {2}</value>
   </data>
@@ -2755,6 +3280,18 @@
   </data>
   <data name="TaskSettingsWindow_WaveAudio" xml:space="preserve">
     <value>वेव ऑडियो</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>WebP संपीड़न प्रयास:</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>कम मानों पर एन्कोडिंग तेज़ होती है। अधिक मान छोटे आकार की फ़ाइलें बनाते हैं। सभी मान छवि की गुणवत्ता बनाए रखते हैं।</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPLossless" xml:space="preserve">
+    <value>दोषरहित</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPQuality" xml:space="preserve">
+    <value>WebP गुणवत्ता:</value>
   </data>
   <data name="TaskSettingsWindow_Width" xml:space="preserve">
     <value>चौड़ाई:</value>

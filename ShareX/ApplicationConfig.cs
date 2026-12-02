@@ -38,12 +38,15 @@ namespace ShareX
         public TaskSettings DefaultTaskSettings = new TaskSettings();
 
         public DateTime FirstTimeRunDate = DateTime.Now;
+        public bool ShowStartScreen = true;
+        public bool ShowIconPackPrompt = true;
         public string FileUploadDefaultDirectory = "";
         public int NameParserAutoIncrementNumber = 0;
-        public List<QuickTaskInfo> QuickTaskPresets = QuickTaskInfo.DefaultPresets;
+        public List<QuickTaskInfo> QuickTaskPresets = QuickTaskInfo.GetDefaultPresets();
 
         // Main window
         public bool FirstTimeMinimizeToTray = true;
+        public bool ScreenshotDelayJustOnce = false;
 
         public ApplicationConfig()
         {
@@ -102,10 +105,22 @@ namespace ShareX
 
         #region Main window
 
+        public TaskViewMode TaskViewMode = TaskViewMode.ThumbnailView;
+
+        // List view
+        public bool ShowColumns = true;
+        public List<int> TaskListViewColumnWidths = new List<int>();
+        public ImagePreviewVisibility ImagePreview = ImagePreviewVisibility.Automatic;
+        public ImagePreviewLocation ImagePreviewLocation = ImagePreviewLocation.Side;
+        public int ImagePreviewWidth = 300;
+        public int ImagePreviewHeight = 250;
+
+        // Thumbnail view
         public bool ShowThumbnailTitle = true;
         public ThumbnailTitleLocation ThumbnailTitleLocation = ThumbnailTitleLocation.Top;
         public Size ThumbnailSize = new Size(200, 150);
         public ThumbnailViewClickAction ThumbnailClickAction = ThumbnailViewClickAction.Default;
+        public List<string> HiddenTools = new List<string>();
 
         #endregion Main window
 
@@ -127,6 +142,8 @@ namespace ShareX
 
         public bool HistorySaveTasks = true;
         public bool HistoryCheckURL = false;
+        // Reads the text of each captured image in the background and stores it with the history item, so history search finds it.
+        public bool HistorySaveOCRText = false;
 
         public RecentTask[] RecentTasks = null;
         public bool RecentTasksSave = false;
@@ -215,6 +232,9 @@ namespace ShareX
         [Category("Image"), DefaultValue(false), Description("Strip color space information chunks from PNG image.")]
         public bool PNGStripColorSpaceInformation { get; set; }
 
+        [Category("Application"), DefaultValue(true), Description("Ask for confirmation before deleting a file locally from the notification or the main window.")]
+        public bool ShowFileDeleteConfirmation { get; set; }
+
         [Category("Upload"), DefaultValue(false), Description("Can be used to disable uploading application wide.")]
         public bool DisableUpload { get; set; }
 
@@ -245,8 +265,8 @@ namespace ShareX
         [Category("Drag and drop window"), DefaultValue(5), Description("Position offset of drop window.")]
         public int DropOffset { get; set; }
 
-        [Category("Drag and drop window"), DefaultValue(ContentAlignment.BottomRight), Description("Where drop window will open.")]
-        public ContentAlignment DropAlignment { get; set; }
+        [Category("Drag and drop window"), DefaultValue(ImageContentAlignment.BottomRight), Description("Where drop window will open.")]
+        public ImageContentAlignment DropAlignment { get; set; }
 
         [Category("Drag and drop window"), DefaultValue(100), Description("Opacity of drop window.")]
         public int DropOpacity { get; set; }

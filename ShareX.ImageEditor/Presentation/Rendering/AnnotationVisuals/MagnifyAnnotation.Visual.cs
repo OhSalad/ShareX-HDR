@@ -24,7 +24,9 @@
 #endregion License Information (GPL v3)
 
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Media;
+using ShareX.ImageEditor.Presentation.Rendering;
 
 namespace ShareX.ImageEditor.Core.Annotations;
 
@@ -35,11 +37,23 @@ public partial class MagnifyAnnotation
     /// </summary>
     public Control CreateVisual()
     {
-        return new Avalonia.Controls.Shapes.Rectangle
+        var rectangle = new Avalonia.Controls.Shapes.Rectangle
         {
-            Stroke = Brushes.Transparent,
-            StrokeThickness = 0,
             Fill = Brushes.Transparent,
+            Tag = this
+        };
+
+        AnnotationVisualHelpers.ApplyMagnifyBorder(rectangle, this);
+        return rectangle;
+    }
+
+    internal Control CreatePreviewVisual()
+    {
+        return new Rectangle
+        {
+            Fill = new SolidColorBrush(Color.FromArgb(30, 211, 211, 211)),
+            Stroke = new SolidColorBrush(Color.FromArgb(80, 100, 100, 100)),
+            StrokeThickness = 1,
             Tag = this
         };
     }

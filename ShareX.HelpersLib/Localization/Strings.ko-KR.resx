@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>텍스트 인식하기 (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>사진 편집기에서 열기</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>동작 실행하기</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>시작</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>자동 감지</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24비트</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32비트</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>파선</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>파일 다운로더</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>유효하지 않은 디지털 서명</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Windows에서 다운로드한 설치 프로그램의 유효한 디지털 서명을 확인할 수 없습니다. 파일이 변경되었거나 공식 ShareX 설치 프로그램이 아닐 수 있습니다.
+
+그래도 실행하시겠습니까?</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - 파일 다운로더</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>예기치 않은 오류가 발생했습니다.</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>복사</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>잘라내기</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>삭제</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>붙여넣기</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>다시 실행</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>모두 선택</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>실행 취소</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>FFmpeg 오류</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>파일 이름 변경 오류:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>적응형 양자화 256색</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>16색 팔진트리 양자화</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>색상: {0:0.0}°, 채도: {1:0.0}%, 밝기: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>파일 고르기</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>폴더 고르기</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>폴더를 추가할 수 없습니다. 경로 설정을 확인해 주세요.</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>이미지 분석</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>애니메이션 GIF 자르기</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>자동 촬영</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>배경 제거</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>테두리 없는 창</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>업로드</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>눈금자</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>클립보드 내용 업로드</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>이미지 비교기</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>이미지 변환기</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>이미지 편집기</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>이미지 효과</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>이미지 크기 조정 도구</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>이미지 splitter</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>이미지 뷰어</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>이미지 워터마크</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>폴더 색인 만들기</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>모니터 테스트</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>마우스 클릭 강조 표시 전환</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>네트워크 모니터</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>Pause 화면 녹화</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>사진 편집기</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>화면에 고정</value>
   </data>
@@ -757,6 +777,9 @@
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>Pin to 화면 (From 화면)</value>
   </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>픽셀 편집기</value>
+  </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>전체 화면 촬영</value>
   </data>
@@ -771,6 +794,9 @@
   </data>
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>직사각형 영역 촬영</value>
+  </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>직사각형 영역 촬영 (투명하게)</value>
   </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
     <value>측정</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>비디오 섬네일 생성기</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>비디오 트리머</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>사용자 정의 이미지 업로더</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>이미지 파일</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>아래쪽</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>옆</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>자동</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>숨기기</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>표시</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>이미지 열기</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>캡처 last 영역</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>선택한 영역 캡처</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>아무것도 하지 않기</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>도구 타입 교체</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>돋보기 크기 조정</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>돋보기 확대/축소</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>컴퓨터</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>자동</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>목록 보기</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>썸네일 보기</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>사용자 정의 텍스트 업로더</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>업로드 파일</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>활성 모니터</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>기본 모니터</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>구글 이미지 검색</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>개발</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>사전 릴리스</value>

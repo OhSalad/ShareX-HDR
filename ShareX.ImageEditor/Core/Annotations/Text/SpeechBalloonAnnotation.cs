@@ -35,11 +35,17 @@ public partial class SpeechBalloonAnnotation : Annotation
 {
     public const float DefaultTailOffset = 30f;
     public const float TailWidthMultiplier = 0.3f;
+
+    /// <summary>
+    /// Space between the balloon body and its text, used for drawing, the inline text editor and <see cref="AutoSize"/>.
+    /// </summary>
+    public const float TextPadding = 12f;
+
     private const float GeometryEpsilon = 0.001f;
 
     public override AnnotationCategory Category => AnnotationCategory.Text;
     /// <summary>
-    /// Tail point (absolute position)
+    /// Tail point in canvas coordinates before the body's RotationAngle is applied (rotated around the body center when drawn)
     /// </summary>
     public SKPoint TailPoint { get; set; }
 
@@ -51,9 +57,21 @@ public partial class SpeechBalloonAnnotation : Annotation
     public bool TailPointInitialized { get; set; }
 
     /// <summary>
+    /// Tracks whether the user has manually placed/dragged the tail handle at least once.
+    /// Once placed, the tail remains fixed in canvas coordinates during body moves, resizes, and rotations.
+    /// </summary>
+    public bool TailPointPlaced { get; set; }
+
+    /// <summary>
     /// Controls whether the tail geometry and handle are shown.
     /// </summary>
     public bool TailEnabled { get; set; } = true;
+
+    /// <summary>
+    /// Sizes the balloon body to its text as it is typed, so every balloon has the same padding around its text.
+    /// The body can still be resized by hand until the text changes again.
+    /// </summary>
+    public bool AutoSize { get; set; }
 
     /// <summary>
     /// Optional text content inside the balloon
@@ -123,6 +141,42 @@ public partial class SpeechBalloonAnnotation : Annotation
         TailPointInitialized = true;
     }
 
+    public void SetPlacedTailPoint(SKPoint tailPoint)
+    {
+        SetTailPoint(tailPoint);
+        TailPointPlaced = true;
+    }
+
+    internal SKPoint GetWorldTailPoint()
+    {
+        return RotateAroundBoundsCenter(GetEffectiveTailPoint(), GetBounds(), RotationAngle);
+    }
+
+    internal void SetTailPointFromWorld(SKPoint worldTailPoint)
+    {
+        SKPoint localTailPoint = RotateAroundBoundsCenter(worldTailPoint, GetBounds(), -RotationAngle);
+        SetPlacedTailPoint(localTailPoint);
+    }
+
+    private static SKPoint RotateAroundBoundsCenter(SKPoint point, SKRect bounds, float angleDeg)
+    {
+        if (angleDeg == 0)
+        {
+            return point;
+        }
+
+        float cx = bounds.MidX;
+        float cy = bounds.MidY;
+        float rad = angleDeg * MathF.PI / 180f;
+        float cos = MathF.Cos(rad);
+        float sin = MathF.Sin(rad);
+        float dx = point.X - cx;
+        float dy = point.Y - cy;
+        return new SKPoint(
+            cx + (dx * cos) - (dy * sin),
+            cy + (dx * sin) + (dy * cos));
+    }
+
     public void EnsureTailPointInitialized()
     {
         if (!HasTailPoint)
@@ -153,11 +207,7 @@ public partial class SpeechBalloonAnnotation : Annotation
 
         if (TryGetTailPolygon(out var tailBaseStart, out var tailTip, out var tailBaseEnd))
         {
-            var tailBounds = new SKRect(
-                MathF.Min(tailBaseStart.X, MathF.Min(tailTip.X, tailBaseEnd.X)),
-                MathF.Min(tailBaseStart.Y, MathF.Min(tailTip.Y, tailBaseEnd.Y)),
-                MathF.Max(tailBaseStart.X, MathF.Max(tailTip.X, tailBaseEnd.X)),
-                MathF.Max(tailBaseStart.Y, MathF.Max(tailTip.Y, tailBaseEnd.Y)));
+            SKRect tailBounds = TailGeometryHelper.GetBounds(tailBaseStart, tailTip, tailBaseEnd);
             interactionBounds = SKRect.Union(interactionBounds, tailBounds);
         }
 
@@ -225,30 +275,11 @@ public partial class SpeechBalloonAnnotation : Annotation
                TryGetSegmentExitPoint(bounds, baseEnd, tailTip, out tailBaseEnd);
     }
 
-    public override SKRect GetBounds()
-    {
-        return new SKRect(
-            Math.Min(StartPoint.X, EndPoint.X),
-            Math.Min(StartPoint.Y, EndPoint.Y),
-            Math.Max(StartPoint.X, EndPoint.X),
-            Math.Max(StartPoint.Y, EndPoint.Y));
-    }
-
     public override bool HitTest(SKPoint point, float tolerance = 5)
     {
         var bounds = GetBounds();
 
-        if (RotationAngle != 0)
-        {
-            float cx = bounds.MidX;
-            float cy = bounds.MidY;
-            float rad = -RotationAngle * (float)Math.PI / 180f;
-            float cos = (float)Math.Cos(rad);
-            float sin = (float)Math.Sin(rad);
-            float dx = point.X - cx;
-            float dy = point.Y - cy;
-            point = new SKPoint(cx + dx * cos - dy * sin, cy + dx * sin + dy * cos);
-        }
+        point = GetUnrotatedPoint(point, bounds);
 
         var bodyBounds = SKRect.Inflate(bounds, tolerance, tolerance);
         if (bodyBounds.Contains(point.X, point.Y))
@@ -261,14 +292,7 @@ public partial class SpeechBalloonAnnotation : Annotation
             return false;
         }
 
-        if (PointInTriangle(point, tailBaseStart, tailTip, tailBaseEnd))
-        {
-            return true;
-        }
-
-        return DistanceToSegment(point, tailBaseStart, tailTip) <= tolerance ||
-               DistanceToSegment(point, tailTip, tailBaseEnd) <= tolerance ||
-               DistanceToSegment(point, tailBaseEnd, tailBaseStart) <= tolerance;
+        return TailGeometryHelper.HitTest(point, tailBaseStart, tailTip, tailBaseEnd, tolerance);
     }
 
     private static bool TryGetSegmentExitPoint(SKRect bounds, SKPoint start, SKPoint end, out SKPoint intersection)
@@ -315,43 +339,79 @@ public partial class SpeechBalloonAnnotation : Annotation
         return !float.IsPositiveInfinity(bestT);
     }
 
-    private static bool PointInTriangle(SKPoint point, SKPoint a, SKPoint b, SKPoint c)
+    internal override void TransformAdditionalPoints(Func<SKPoint, SKPoint> transformPoint)
     {
-        float d1 = Sign(point, a, b);
-        float d2 = Sign(point, b, c);
-        float d3 = Sign(point, c, a);
-
-        bool hasNegative = d1 < 0 || d2 < 0 || d3 < 0;
-        bool hasPositive = d1 > 0 || d2 > 0 || d3 > 0;
-
-        return !(hasNegative && hasPositive);
-    }
-
-    private static float Sign(SKPoint p1, SKPoint p2, SKPoint p3)
-    {
-        return (p1.X - p3.X) * (p2.Y - p3.Y) -
-               (p2.X - p3.X) * (p1.Y - p3.Y);
-    }
-
-    private static float DistanceToSegment(SKPoint point, SKPoint start, SKPoint end)
-    {
-        float dx = end.X - start.X;
-        float dy = end.Y - start.Y;
-        float segmentLengthSquared = dx * dx + dy * dy;
-
-        if (segmentLengthSquared <= GeometryEpsilon)
+        SKPoint transformed = transformPoint(GetEffectiveTailPoint());
+        if (TailPointPlaced)
         {
-            return MathF.Sqrt((point.X - start.X) * (point.X - start.X) + (point.Y - start.Y) * (point.Y - start.Y));
+            SetPlacedTailPoint(transformed);
+        }
+        else if (HasTailPoint)
+        {
+            SetTailPoint(transformed);
+        }
+    }
+
+    internal void ResizeTail(SKRect previousBounds, SKRect newBounds)
+    {
+        if (!TailPointPlaced)
+        {
+            if (!HasTailPoint)
+            {
+                return;
+            }
+
+            SKPoint tailPoint = TailPoint;
+            SKPoint previousDefault = new SKPoint(previousBounds.MidX, previousBounds.Bottom + DefaultTailOffset);
+
+            if (SKPoint.Distance(tailPoint, previousDefault) < GeometryEpsilon || previousBounds.Width <= 0 || previousBounds.Height <= 0)
+            {
+                SetTailPoint(GetDefaultTailPoint());
+            }
+            else
+            {
+                // An image transform (flip, rotate) moved the tail off its default position, so scale it with the body instead of snapping it back.
+                float scaleX = newBounds.Width / previousBounds.Width;
+                float scaleY = newBounds.Height / previousBounds.Height;
+
+                SetTailPoint(new SKPoint(
+                    newBounds.Left + ((tailPoint.X - previousBounds.Left) * scaleX),
+                    newBounds.Top + ((tailPoint.Y - previousBounds.Top) * scaleY)));
+            }
+
+            return;
         }
 
-        float t = ((point.X - start.X) * dx + (point.Y - start.Y) * dy) / segmentLengthSquared;
-        t = Math.Clamp(t, 0f, 1f);
+        if (RotationAngle == 0)
+        {
+            return;
+        }
 
-        float projectionX = start.X + t * dx;
-        float projectionY = start.Y + t * dy;
-        float deltaX = point.X - projectionX;
-        float deltaY = point.Y - projectionY;
+        SKPoint worldTailPoint = RotateAroundBoundsCenter(GetEffectiveTailPoint(), previousBounds, RotationAngle);
+        SetTailPointFromWorld(worldTailPoint);
+    }
 
-        return MathF.Sqrt(deltaX * deltaX + deltaY * deltaY);
+    internal override void MoveBy(float deltaX, float deltaY)
+    {
+        if (!TailPointPlaced)
+        {
+            bool hadTailPoint = HasTailPoint;
+            SKPoint tailPoint = TailPoint;
+            base.MoveBy(deltaX, deltaY);
+            if (hadTailPoint)
+            {
+                SetTailPoint(new SKPoint(tailPoint.X + deltaX, tailPoint.Y + deltaY));
+            }
+
+            return;
+        }
+
+        SKPoint? worldTailPoint = RotationAngle != 0 ? GetWorldTailPoint() : null;
+        base.MoveBy(deltaX, deltaY);
+
+        if (worldTailPoint.HasValue)
+        {
+            SetTailPointFromWorld(worldTailPoint.Value);
+        }
     }
 }

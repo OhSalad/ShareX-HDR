@@ -24,6 +24,58 @@ namespace ShareX.Tools.Localization {
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Strings {
         
+        public static string MouseHighlighter_Title => ResourceManager.GetString("MouseHighlighter_Title", resourceCulture);
+
+        public static string MouseHighlighter_Mode => ResourceManager.GetString("MouseHighlighter_Mode", resourceCulture);
+
+        public static string MouseHighlighter_Circle => ResourceManager.GetString("MouseHighlighter_Circle", resourceCulture);
+
+        public static string MouseHighlighter_Ripple => ResourceManager.GetString("MouseHighlighter_Ripple", resourceCulture);
+
+        public static string MouseHighlighter_PrimaryColor => ResourceManager.GetString("MouseHighlighter_PrimaryColor", resourceCulture);
+
+        public static string MouseHighlighter_SecondaryColor => ResourceManager.GetString("MouseHighlighter_SecondaryColor", resourceCulture);
+
+        public static string MouseHighlighter_MiddleColor => ResourceManager.GetString("MouseHighlighter_MiddleColor", resourceCulture);
+
+        public static string MouseHighlighter_AlwaysColor => ResourceManager.GetString("MouseHighlighter_AlwaysColor", resourceCulture);
+
+        public static string MouseHighlighter_AlwaysColorHelp => ResourceManager.GetString("MouseHighlighter_AlwaysColorHelp", resourceCulture);
+
+        public static string MouseHighlighter_Radius => ResourceManager.GetString("MouseHighlighter_Radius", resourceCulture);
+
+        public static string MouseHighlighter_FadeDelay => ResourceManager.GetString("MouseHighlighter_FadeDelay", resourceCulture);
+
+        public static string MouseHighlighter_FadeDuration => ResourceManager.GetString("MouseHighlighter_FadeDuration", resourceCulture);
+
+        public static string MouseHighlighter_RippleSize => ResourceManager.GetString("MouseHighlighter_RippleSize", resourceCulture);
+
+        public static string MouseHighlighter_RippleIntensity => ResourceManager.GetString("MouseHighlighter_RippleIntensity", resourceCulture);
+
+        public static string MouseHighlighter_RippleDuration => ResourceManager.GetString("MouseHighlighter_RippleDuration", resourceCulture);
+
+        public static string MouseHighlighter_FollowCursor => ResourceManager.GetString("MouseHighlighter_FollowCursor", resourceCulture);
+
+        public static string MouseHighlighter_PrimaryReleaseCrosshairs => ResourceManager.GetString("MouseHighlighter_PrimaryReleaseCrosshairs", resourceCulture);
+
+        public static string MouseHighlighter_ReleaseCrosshairs => ResourceManager.GetString("MouseHighlighter_ReleaseCrosshairs", resourceCulture);
+
+        public static string MouseHighlighter_MiddleReleaseCrosshairs => ResourceManager.GetString("MouseHighlighter_MiddleReleaseCrosshairs", resourceCulture);
+
+        public static string MouseHighlighter_AutoActivate => ResourceManager.GetString("MouseHighlighter_AutoActivate", resourceCulture);
+
+        public static string MouseHighlighter_RecordingHelp => ResourceManager.GetString("MouseHighlighter_RecordingHelp", resourceCulture);
+
+        public static string MouseHighlighter_Start => ResourceManager.GetString("MouseHighlighter_Start", resourceCulture);
+
+        public static string MouseHighlighter_Stop => ResourceManager.GetString("MouseHighlighter_Stop", resourceCulture);
+
+        public static string MouseHighlighter_StartFailed => ResourceManager.GetString("MouseHighlighter_StartFailed", resourceCulture);
+
+        public static string MouseHighlighter_KeepAfterRecording => ResourceManager.GetString("MouseHighlighter_KeepAfterRecording", resourceCulture);
+
+        public static string MouseHighlighter_StopAfterRecording => ResourceManager.GetString("MouseHighlighter_StopAfterRecording", resourceCulture);
+
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
@@ -2224,6 +2276,168 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Failed to create GIF: {0}.
+        /// </summary>
+        public static string AnimatedGifMakerViewModel_Create_failed {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerViewModel_Create_failed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Animated GIF created..
+        /// </summary>
+        public static string AnimatedGifMakerViewModel_Created {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerViewModel_Created", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Creating animated GIF....
+        /// </summary>
+        public static string AnimatedGifMakerViewModel_Creating {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerViewModel_Creating", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Preview failed: {0}.
+        /// </summary>
+        public static string AnimatedGifMakerViewModel_Preview_failed {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerViewModel_Preview_failed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} frames • {1} ms.
+        /// </summary>
+        public static string AnimatedGifMakerViewModel_Preview_info {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerViewModel_Preview_info", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add images.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Add_images_dialog {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Add_images_dialog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Add at least two images to preview the animation..
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Add_two_images_to_preview {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Add_two_images_to_preview", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Animated GIF maker.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Animated_GIF_maker {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Animated_GIF_maker", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Animation.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Animation {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Animation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Create GIF.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Create_GIF {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Create_GIF", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Frame delay.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Frame_delay {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Frame_delay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to GIF images.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_GIF_images {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_GIF_images", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Loop animation.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Loop_animation {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Loop_animation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Output.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Output {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Output", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Preview.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Preview {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Preview", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Repeat count.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Repeat_count {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Repeat_count", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Save animated GIF.
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Save_GIF_dialog {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Save_GIF_dialog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 0 repeats forever..
+        /// </summary>
+        public static string AnimatedGifMakerWindow_Zero_repeats_forever {
+            get {
+                return ResourceManager.GetString("AnimatedGifMakerWindow_Zero_repeats_forever", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Image 2.
         /// </summary>
         public static string ImageComparerWindow_Image_2 {
@@ -2258,7 +2472,358 @@ namespace ShareX.Tools.Localization {
                 return ResourceManager.GetString("ImageComparerWindow_Slider", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to Failed to encode the image as {0}..
+        /// </summary>
+        public static string ImageConverterService_Failed_to_encode_image {
+            get {
+                return ResourceManager.GetString("ImageConverterService_Failed_to_encode_image", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Convert images.
+        /// </summary>
+        public static string ImageConverterWindow_Convert_images {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_Convert_images", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Image converter.
+        /// </summary>
+        public static string ImageConverterWindow_Image_converter {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_Image_converter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Output format:.
+        /// </summary>
+        public static string ImageConverterWindow_OutputFormat {
+            get { return ResourceManager.GetString("ImageConverterWindow_OutputFormat", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Quality:.
+        /// </summary>
+        public static string ImageConverterWindow_Quality {
+            get { return ResourceManager.GetString("ImageConverterWindow_Quality", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Background color:.
+        /// </summary>
+        public static string ImageConverterWindow_BackgroundColor {
+            get { return ResourceManager.GetString("ImageConverterWindow_BackgroundColor", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to File name template:.
+        /// </summary>
+        public static string ImageConverterWindow_FileNameTemplate {
+            get { return ResourceManager.GetString("ImageConverterWindow_FileNameTemplate", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lossless.
+        /// </summary>
+        public static string ImageConverterWindow_WebPLossless {
+            get { return ResourceManager.GetString("ImageConverterWindow_WebPLossless", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Compression effort:.
+        /// </summary>
+        public static string ImageConverterWindow_WebPCompressionEffort {
+            get { return ResourceManager.GetString("ImageConverterWindow_WebPCompressionEffort", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lower values encode faster. Higher values produce smaller files. All values preserve image quality..
+        /// </summary>
+        public static string ImageConverterWindow_WebPCompressionEffortHint {
+            get { return ResourceManager.GetString("ImageConverterWindow_WebPCompressionEffortHint", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 0 = no compression, 1 = fastest, 9 = smallest files. All levels are lossless..
+        /// </summary>
+        public static string ImageConverterWindow_PNGCompressionHint {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGCompressionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PNG bit depth:.
+        /// </summary>
+        public static string ImageConverterWindow_PNGBitDepth {
+            get { return ResourceManager.GetString("ImageConverterWindow_PNGBitDepth", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to BMP bit depth:.
+        /// </summary>
+        public static string ImageConverterWindow_BMPBitDepth {
+            get { return ResourceManager.GetString("ImageConverterWindow_BMPBitDepth", resourceCulture); }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PNG compression level:.
+        /// </summary>
+        public static string ImageConverterWindow_PNGCompressionLevel {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGCompressionLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PNG filter:.
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilter {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic (all filters).
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterAutomatic {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterAutomatic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Average (left and above).
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterAverage {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterAverage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No filtering.
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterNone {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Paeth (prediction).
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterPaeth {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterPaeth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sub (left pixel).
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterSub {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterSub", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Up (pixel above).
+        /// </summary>
+        public static string ImageConverterWindow_PNGFilterUp {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_PNGFilterUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to JPEG chroma subsampling:.
+        /// </summary>
+        public static string ImageConverterWindow_JPEGSubsampling {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_JPEGSubsampling", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 4:2:0 (smaller files).
+        /// </summary>
+        public static string ImageConverterWindow_JPEGSubsampling420 {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_JPEGSubsampling420", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 4:2:2 (balanced).
+        /// </summary>
+        public static string ImageConverterWindow_JPEGSubsampling422 {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_JPEGSubsampling422", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 4:4:4 (full color resolution).
+        /// </summary>
+        public static string ImageConverterWindow_JPEGSubsampling444 {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_JPEGSubsampling444", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 4:4:4 preserves more color detail around text and sharp edges, but usually produces larger files..
+        /// </summary>
+        public static string ImageConverterWindow_JPEGSubsamplingHint {
+            get {
+                return ResourceManager.GetString("ImageConverterWindow_JPEGSubsamplingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fill.
+        /// </summary>
+        public static string ImageResizerWindow_Fill {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Fill", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fit.
+        /// </summary>
+        public static string ImageResizerWindow_Fit {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Fit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Image resizer.
+        /// </summary>
+        public static string ImageResizerWindow_Image_resizer {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Image_resizer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Resize image.
+        /// </summary>
+        public static string ImageResizerWindow_Resize_image {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Resize_image", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Resize mode.
+        /// </summary>
+        public static string ImageResizerWindow_Resize_mode {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Resize_mode", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stretch.
+        /// </summary>
+        public static string ImageResizerWindow_Stretch {
+            get {
+                return ResourceManager.GetString("ImageResizerWindow_Stretch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apply watermark.
+        /// </summary>
+        public static string ImageWatermarkWindow_Apply_watermark {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Apply_watermark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Font size.
+        /// </summary>
+        public static string ImageWatermarkWindow_Font_size {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Font_size", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Image watermark.
+        /// </summary>
+        public static string ImageWatermarkWindow_Image_watermark {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Image_watermark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Margin.
+        /// </summary>
+        public static string ImageWatermarkWindow_Margin {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Margin", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Position.
+        /// </summary>
+        public static string ImageWatermarkWindow_Position {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rotation.
+        /// </summary>
+        public static string ImageWatermarkWindow_Rotation {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Rotation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Scale.
+        /// </summary>
+        public static string ImageWatermarkWindow_Scale {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Scale", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Watermark.
+        /// </summary>
+        public static string ImageWatermarkWindow_Watermark {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Watermark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Watermark type.
+        /// </summary>
+        public static string ImageWatermarkWindow_Watermark_type {
+            get {
+                return ResourceManager.GetString("ImageWatermarkWindow_Watermark_type", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to {0} × {1}.
         /// </summary>
@@ -3413,24 +3978,6 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} language is not available in this system for OCR..
-        /// </summary>
-        public static string OCRHelper_Language_unavailable {
-            get {
-                return ResourceManager.GetString("OCRHelper_Language_unavailable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Optical character recognition is only available with Windows version {0} or newer..
-        /// </summary>
-        public static string OCRHelper_Requires_Windows_version {
-            get {
-                return ResourceManager.GetString("OCRHelper_Requires_Windows_version", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Bing.
         /// </summary>
         public static string OCROptions_Bing {
@@ -3539,15 +4086,6 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Language.
-        /// </summary>
-        public static string OCRWindow_Language {
-            get {
-                return ResourceManager.GetString("OCRWindow_Language", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Name.
         /// </summary>
         public static string OCRWindow_Name {
@@ -3566,29 +4104,11 @@ namespace ShareX.Tools.Localization {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to OCR help.
-        /// </summary>
-        public static string OCRWindow_OCR_help {
-            get {
-                return ResourceManager.GetString("OCRWindow_OCR_help", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Open service....
         /// </summary>
         public static string OCRWindow_Open_service {
             get {
                 return ResourceManager.GetString("OCRWindow_Open_service", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Recognition.
-        /// </summary>
-        public static string OCRWindow_Recognition {
-            get {
-                return ResourceManager.GetString("OCRWindow_Recognition", resourceCulture);
             }
         }
         
@@ -3616,15 +4136,6 @@ namespace ShareX.Tools.Localization {
         public static string OCRWindow_Result {
             get {
                 return ResourceManager.GetString("OCRWindow_Result", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Scale factor.
-        /// </summary>
-        public static string OCRWindow_Scale_factor {
-            get {
-                return ResourceManager.GetString("OCRWindow_Scale_factor", resourceCulture);
             }
         }
         
@@ -3661,15 +4172,6 @@ namespace ShareX.Tools.Localization {
         public static string OCRWindow_Select_region {
             get {
                 return ResourceManager.GetString("OCRWindow_Select_region", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Services.
-        /// </summary>
-        public static string OCRWindow_Services {
-            get {
-                return ResourceManager.GetString("OCRWindow_Services", resourceCulture);
             }
         }
         
@@ -4388,6 +4890,42 @@ namespace ShareX.Tools.Localization {
 
         /// <summary>
         ///   Looks up a localized string similar to ShareX - Ruler.
+        /// </summary>
+        public static string ClassicRulerWindow_Title {
+            get {
+                return ResourceManager.GetString("ClassicRulerWindow_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to X: {0} | Y: {1} | Right: {2} | Bottom: {3}.
+        /// </summary>
+        public static string ClassicRulerOverlayControl_Position {
+            get {
+                return ResourceManager.GetString("ClassicRulerOverlayControl_Position", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Width: {0} px | Height: {1} px | Area: {2} px | Perimeter: {3} px.
+        /// </summary>
+        public static string ClassicRulerOverlayControl_Size {
+            get {
+                return ResourceManager.GetString("ClassicRulerOverlayControl_Size", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Distance: {0:0.00} px | Angle: {1:0.00}°.
+        /// </summary>
+        public static string ClassicRulerOverlayControl_Distance {
+            get {
+                return ResourceManager.GetString("ClassicRulerOverlayControl_Distance", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ShareX - Measure.
         /// </summary>
         public static string RulerWindow_ShareX_Ruler {
             get {
@@ -5358,47 +5896,11 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
-        ///   Still-frame preview • no audio playback
-        /// </summary>
-        public static string VideoTrimmer_PreviewHint {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_PreviewHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Approximate cached preview • refining when you pause
-        /// </summary>
-        public static string VideoTrimmer_CachedPreview {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_CachedPreview", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Preview near {0} • no audio playback
-        /// </summary>
-        public static string VideoTrimmer_FrameAt {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_FrameAt", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Preparing timeline previews…
         /// </summary>
         public static string VideoTrimmer_Loading {
             get {
                 return ResourceManager.GetString("VideoTrimmer_Loading", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Drag the handles to choose the part to keep.
-        /// </summary>
-        public static string VideoTrimmer_Ready {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_Ready", resourceCulture);
             }
         }
 
@@ -5412,16 +5914,7 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
-        ///   No preview frame was available at this position.
-        /// </summary>
-        public static string VideoTrimmer_NoFrame {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_NoFrame", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Choose a different output file. The source video cannot be overwritten.
+        ///   The trimmed video cannot replace the original video. Save it with a different file name or in another folder.
         /// </summary>
         public static string VideoTrimmer_SourceOverwrite {
             get {
@@ -5466,6 +5959,15 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
+        ///   Windows could not play this video. Check that Windows supports its format and that the Windows media components are installed. {0}
+        /// </summary>
+        public static string VideoTrimmer_PlaybackError {
+            get {
+                return ResourceManager.GetString("VideoTrimmer_PlaybackError", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Re-encodes to H.264 / AAC MP4 for exact cut points.
         /// </summary>
         public static string VideoTrimmer_PreciseHint {
@@ -5484,7 +5986,7 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
-        ///   Lossless (fast)
+        ///   Lossless
         /// </summary>
         public static string VideoTrimmer_Lossless {
             get {
@@ -5493,7 +5995,7 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
-        ///   Precise (re-encode)
+        ///   Re-encode
         /// </summary>
         public static string VideoTrimmer_Precise {
             get {
@@ -5529,15 +6031,6 @@ namespace ShareX.Tools.Localization {
         }
 
         /// <summary>
-        ///   Seek (seconds)
-        /// </summary>
-        public static string VideoTrimmer_Position {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_Position", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Set start here
         /// </summary>
         public static string VideoTrimmer_SetStart {
@@ -5561,24 +6054,6 @@ namespace ShareX.Tools.Localization {
         public static string VideoTrimmer_Reset {
             get {
                 return ResourceManager.GetString("VideoTrimmer_Reset", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Arrow keys: 0.1 s • Shift: 1 s
-        /// </summary>
-        public static string VideoTrimmer_SeekHint {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_SeekHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Drag handles to trim, or click to seek. Left/Right: seek. Shift: 1 second. I/O: set start/end. Home/End: go to selection boundaries.
-        /// </summary>
-        public static string VideoTrimmer_KeyboardHint {
-            get {
-                return ResourceManager.GetString("VideoTrimmer_KeyboardHint", resourceCulture);
             }
         }
 
@@ -5645,5 +6120,83 @@ namespace ShareX.Tools.Localization {
             }
         }
 
+        public static string RemoteStorageBrowser_Title => ResourceManager.GetString("RemoteStorageBrowser_Title", resourceCulture);
+        public static string RemoteStorageBrowser_Provider => ResourceManager.GetString("RemoteStorageBrowser_Provider", resourceCulture);
+        public static string RemoteStorageBrowser_Up => ResourceManager.GetString("RemoteStorageBrowser_Up", resourceCulture);
+        public static string RemoteStorageBrowser_Refresh => ResourceManager.GetString("RemoteStorageBrowser_Refresh", resourceCulture);
+        public static string RemoteStorageBrowser_Upload => ResourceManager.GetString("RemoteStorageBrowser_Upload", resourceCulture);
+        public static string RemoteStorageBrowser_CreateFolder => ResourceManager.GetString("RemoteStorageBrowser_CreateFolder", resourceCulture);
+        public static string RemoteStorageBrowser_NewFolder => ResourceManager.GetString("RemoteStorageBrowser_NewFolder", resourceCulture);
+        public static string RemoteStorageBrowser_Location => ResourceManager.GetString("RemoteStorageBrowser_Location", resourceCulture);
+        public static string RemoteStorageBrowser_Name => ResourceManager.GetString("RemoteStorageBrowser_Name", resourceCulture);
+        public static string RemoteStorageBrowser_Size => ResourceManager.GetString("RemoteStorageBrowser_Size", resourceCulture);
+        public static string RemoteStorageBrowser_NoMatchingItems => ResourceManager.GetString("RemoteStorageBrowser_NoMatchingItems", resourceCulture);
+        public static string RemoteStorageBrowser_SearchCurrentFolder => ResourceManager.GetString("RemoteStorageBrowser_SearchCurrentFolder", resourceCulture);
+        public static string RemoteStorageBrowser_Modified => ResourceManager.GetString("RemoteStorageBrowser_Modified", resourceCulture);
+        public static string RemoteStorageBrowser_Download => ResourceManager.GetString("RemoteStorageBrowser_Download", resourceCulture);
+        public static string RemoteStorageBrowser_Rename => ResourceManager.GetString("RemoteStorageBrowser_Rename", resourceCulture);
+        public static string RemoteStorageBrowser_Delete => ResourceManager.GetString("RemoteStorageBrowser_Delete", resourceCulture);
+        public static string RemoteStorageBrowser_View => ResourceManager.GetString("RemoteStorageBrowser_View", resourceCulture);
+        public static string RemoteStorageBrowser_OpenUrl => ResourceManager.GetString("RemoteStorageBrowser_OpenUrl", resourceCulture);
+        public static string RemoteStorageBrowser_CopyUrl => ResourceManager.GetString("RemoteStorageBrowser_CopyUrl", resourceCulture);
+        public static string RemoteStorageBrowser_EmptyFolder => ResourceManager.GetString("RemoteStorageBrowser_EmptyFolder", resourceCulture);
+        public static string RemoteStorageBrowser_SelectFilesToUpload => ResourceManager.GetString("RemoteStorageBrowser_SelectFilesToUpload", resourceCulture);
+        public static string RemoteStorageBrowser_DropFilesToUpload => ResourceManager.GetString("RemoteStorageBrowser_DropFilesToUpload", resourceCulture);
+        public static string RemoteStorageBrowser_SaveDownloadedFile => ResourceManager.GetString("RemoteStorageBrowser_SaveDownloadedFile", resourceCulture);
+        public static string RemoteStorageBrowser_Cancel => ResourceManager.GetString("RemoteStorageBrowser_Cancel", resourceCulture);
+        public static string RemoteStorageBrowser_DeleteFolderConfirmation => ResourceManager.GetString("RemoteStorageBrowser_DeleteFolderConfirmation", resourceCulture);
+        public static string RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation => ResourceManager.GetString("RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation", resourceCulture);
+        public static string RemoteStorageBrowser_DeleteFileConfirmation => ResourceManager.GetString("RemoteStorageBrowser_DeleteFileConfirmation", resourceCulture);
+        public static string RemoteStorageBrowser_Downloaded => ResourceManager.GetString("RemoteStorageBrowser_Downloaded", resourceCulture);
+        public static string RemoteStorageBrowser_UploadedFiles => ResourceManager.GetString("RemoteStorageBrowser_UploadedFiles", resourceCulture);
+        public static string RemoteStorageBrowser_CreatedFolder => ResourceManager.GetString("RemoteStorageBrowser_CreatedFolder", resourceCulture);
+        public static string RemoteStorageBrowser_NameAlreadyExists => ResourceManager.GetString("RemoteStorageBrowser_NameAlreadyExists", resourceCulture);
+        public static string RemoteStorageBrowser_Renamed => ResourceManager.GetString("RemoteStorageBrowser_Renamed", resourceCulture);
+        public static string RemoteStorageBrowser_Deleted => ResourceManager.GetString("RemoteStorageBrowser_Deleted", resourceCulture);
+        public static string RemoteStorageBrowser_Loading => ResourceManager.GetString("RemoteStorageBrowser_Loading", resourceCulture);
+        public static string RemoteStorageBrowser_ItemCount => ResourceManager.GetString("RemoteStorageBrowser_ItemCount", resourceCulture);
+        public static string RemoteStorageBrowser_OperationFailed => ResourceManager.GetString("RemoteStorageBrowser_OperationFailed", resourceCulture);
+
+        public static string AnimatedGifTrimmer_Title => ResourceManager.GetString("AnimatedGifTrimmer_Title", resourceCulture);
+        public static string AnimatedGifTrimmer_Gif => ResourceManager.GetString("AnimatedGifTrimmer_Gif", resourceCulture);
+        public static string AnimatedGifTrimmer_GifFiles => ResourceManager.GetString("AnimatedGifTrimmer_GifFiles", resourceCulture);
+        public static string AnimatedGifTrimmer_Open => ResourceManager.GetString("AnimatedGifTrimmer_Open", resourceCulture);
+        public static string AnimatedGifTrimmer_ChooseGif => ResourceManager.GetString("AnimatedGifTrimmer_ChooseGif", resourceCulture);
+        public static string AnimatedGifTrimmer_InvalidGif => ResourceManager.GetString("AnimatedGifTrimmer_InvalidGif", resourceCulture);
+        public static string AnimatedGifTrimmer_Loading => ResourceManager.GetString("AnimatedGifTrimmer_Loading", resourceCulture);
+        public static string AnimatedGifTrimmer_Timeline => ResourceManager.GetString("AnimatedGifTrimmer_Timeline", resourceCulture);
+        public static string AnimatedGifTrimmer_Frame => ResourceManager.GetString("AnimatedGifTrimmer_Frame", resourceCulture);
+        public static string AnimatedGifTrimmer_Play => ResourceManager.GetString("AnimatedGifTrimmer_Play", resourceCulture);
+        public static string AnimatedGifTrimmer_Pause => ResourceManager.GetString("AnimatedGifTrimmer_Pause", resourceCulture);
+        public static string AnimatedGifTrimmer_Lossless => ResourceManager.GetString("AnimatedGifTrimmer_Lossless", resourceCulture);
+        public static string AnimatedGifTrimmer_Reencode => ResourceManager.GetString("AnimatedGifTrimmer_Reencode", resourceCulture);
+        public static string AnimatedGifTrimmer_UseReencode => ResourceManager.GetString("AnimatedGifTrimmer_UseReencode", resourceCulture);
+        public static string AnimatedGifTrimmer_PreviousFrame => ResourceManager.GetString("AnimatedGifTrimmer_PreviousFrame", resourceCulture);
+        public static string AnimatedGifTrimmer_NextFrame => ResourceManager.GetString("AnimatedGifTrimmer_NextFrame", resourceCulture);
+        public static string AnimatedGifTrimmer_Export => ResourceManager.GetString("AnimatedGifTrimmer_Export", resourceCulture);
+        public static string AnimatedGifTrimmer_Exporting => ResourceManager.GetString("AnimatedGifTrimmer_Exporting", resourceCulture);
+        public static string AnimatedGifTrimmer_SourceOverwrite => ResourceManager.GetString("AnimatedGifTrimmer_SourceOverwrite", resourceCulture);
+        public static string AnimatedGifTrimmer_OutputExtension => ResourceManager.GetString("AnimatedGifTrimmer_OutputExtension", resourceCulture);
+        public static string AnimatedGifTrimmer_DependentFrame => ResourceManager.GetString("AnimatedGifTrimmer_DependentFrame", resourceCulture);
+        public static string AnimatedGifTrimmer_CropHint => ResourceManager.GetString("AnimatedGifTrimmer_CropHint", resourceCulture);
+        public static string AnimatedGifTrimmer_ResetCrop => ResourceManager.GetString("AnimatedGifTrimmer_ResetCrop", resourceCulture);
+        public static string AnimatedGifTrimmer_Size => ResourceManager.GetString("AnimatedGifTrimmer_Size", resourceCulture);
+        public static string AnimatedGifTrimmer_UnsupportedGif => ResourceManager.GetString("AnimatedGifTrimmer_UnsupportedGif", resourceCulture);
+        public static string VideoTrimmer_AllFiles => ResourceManager.GetString("VideoTrimmer_AllFiles", resourceCulture);
+        public static string VideoPlayer_Title => ResourceManager.GetString("VideoPlayer_Title", resourceCulture);
+        public static string VideoPlayer_Loading => ResourceManager.GetString("VideoPlayer_Loading", resourceCulture);
+        public static string VideoPlayer_Fullscreen => ResourceManager.GetString("VideoPlayer_Fullscreen", resourceCulture);
+        public static string VideoPlayer_ExitFullscreen => ResourceManager.GetString("VideoPlayer_ExitFullscreen", resourceCulture);
+        public static string VideoPlayer_Mute => ResourceManager.GetString("VideoPlayer_Mute", resourceCulture);
+        public static string VideoPlayer_Unmute => ResourceManager.GetString("VideoPlayer_Unmute", resourceCulture);
+        public static string VideoPlayer_Seek => ResourceManager.GetString("VideoPlayer_Seek", resourceCulture);
+        public static string VideoPlayer_Volume => ResourceManager.GetString("VideoPlayer_Volume", resourceCulture);
+        public static string VideoConverterWindow_Average_bitrate => ResourceManager.GetString("VideoConverterWindow_Average_bitrate", resourceCulture);
+        public static string VideoConverterWindow_File_size => ResourceManager.GetString("VideoConverterWindow_File_size", resourceCulture);
+        public static string VideoConverterWindow_Resolution => ResourceManager.GetString("VideoConverterWindow_Resolution", resourceCulture);
+        public static string VideoConverterWindow_Result => ResourceManager.GetString("VideoConverterWindow_Result", resourceCulture);
+        public static string OCRWindow_No_text_found => ResourceManager.GetString("OCRWindow_No_text_found", resourceCulture);
+        public static string OCRWindow_Separate_paragraphs => ResourceManager.GetString("OCRWindow_Separate_paragraphs", resourceCulture);
+        public static string OCRWindow_Copied_to_clipboard => ResourceManager.GetString("OCRWindow_Copied_to_clipboard", resourceCulture);
     }
 }

@@ -25,11 +25,11 @@
 
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Avalonia.Platform.Storage;
-using Avalonia.Interactivity;
 using ShareX.AvaloniaUI.Theming;
-using Strings = ShareX.Tools.Localization.Strings;
+using ShareX.Tools.Localization;
 
 namespace ShareX.Tools;
 
@@ -39,14 +39,18 @@ public partial class VideoTrimmerWindow : Window
 
     public VideoTrimmerWindow() : this("ffmpeg.exe") { }
 
-    public VideoTrimmerWindow(string ffmpegPath, string? inputFilePath = null)
+    public VideoTrimmerWindow(string ffmpegPath, string? inputFilePath = null, Action? playNotificationSound = null,
+        Func<string?>? resolveFFmpegPath = null)
     {
-        _viewModel = new(ffmpegPath);
-        DataContext = _viewModel;
         AvaloniaXamlLoader.Load(this);
+        _viewModel = new(ffmpegPath, this.FindControl<WindowsMediaPlayer>("Player")!, playNotificationSound, resolveFFmpegPath);
+        DataContext = _viewModel;
         RequestedThemeVariant = ThemeManager.GetCurrentTheme();
         _viewModel.SelectInputRequested = SelectInputAsync;
         _viewModel.SelectOutputRequested = SelectOutputAsync;
+        _viewModel.ShowErrorRequested = message => ShareX.AvaloniaUI.MessageBox.Show(
+            this, message, Strings.VideoTrimmer_Title,
+            ShareX.AvaloniaUI.MessageBoxButtons.OK, ShareX.AvaloniaUI.MessageBoxIcon.Error);
         DragDrop.SetAllowDrop(this, true);
         AddHandler(DragDrop.DragOverEvent, OnDragOver);
         AddHandler(DragDrop.DropEvent, OnDrop);
@@ -69,7 +73,7 @@ public partial class VideoTrimmerWindow : Window
                 {
                     Patterns = ["*.mp4", "*.mkv", "*.webm", "*.mov", "*.avi", "*.m4v", "*.wmv", "*.ts", "*.mts", "*.m2ts"]
                 },
-                FilePickerFileTypes.All
+                new FilePickerFileType(Strings.VideoTrimmer_AllFiles) { Patterns = ["*"] }
             ]
         });
         return files.FirstOrDefault()?.TryGetLocalPath();

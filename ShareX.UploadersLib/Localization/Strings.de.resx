@@ -802,6 +802,9 @@
   <data name="DestinationSettings_Register" xml:space="preserve">
     <value>Registrieren</value>
   </data>
+  <data name="DestinationSettings_Remote_storage_browser" xml:space="preserve">
+    <value>Remote-Speicherbrowser...</value>
+  </data>
   <data name="DestinationSettings_Remove" xml:space="preserve">
     <value>Entfernen</value>
   </data>
@@ -1106,7 +1109,9 @@
     <value>Der ownCloud-Benutzername oder das Passwort ist leer.</value>
   </data>
   <data name="OwnCloud_Error_details" xml:space="preserve">
-    <value>Status: {0}\r\nStatuscode: {1}\r\nNachricht: {2}</value>
+    <value>Status: {0}
+Statuscode: {1}
+Nachricht: {2}</value>
   </data>
   <data name="OwnCloud_Host_is_empty" xml:space="preserve">
     <value>Der ownCloud-Host ist leer.</value>
@@ -1191,36 +1196,6 @@
   </data>
   <data name="Pushbullet_No_device_selected" xml:space="preserve">
     <value>Für die Übertragung ist kein Gerät ausgewählt.</value>
-  </data>
-  <data name="PuushLoginWindow_Cancel" xml:space="preserve">
-    <value>Abbrechen</value>
-  </data>
-  <data name="PuushLoginWindow_Email" xml:space="preserve">
-    <value>E-Mail</value>
-  </data>
-  <data name="PuushLoginWindow_Enter_both_your_email_and_password" xml:space="preserve">
-    <value>Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.</value>
-  </data>
-  <data name="PuushLoginWindow_Forgotten_password" xml:space="preserve">
-    <value>Passwort vergessen?</value>
-  </data>
-  <data name="PuushLoginWindow_Logging_in" xml:space="preserve">
-    <value>Anmeldung läuft...</value>
-  </data>
-  <data name="PuushLoginWindow_Login" xml:space="preserve">
-    <value>Anmeldung</value>
-  </data>
-  <data name="PuushLoginWindow_Login_failed" xml:space="preserve">
-    <value>Anmeldung fehlgeschlagen.</value>
-  </data>
-  <data name="PuushLoginWindow_Password" xml:space="preserve">
-    <value>Passwort</value>
-  </data>
-  <data name="PuushLoginWindow_ShareX_puush_login" xml:space="preserve">
-    <value>ShareX – puush-Anmeldung</value>
-  </data>
-  <data name="PuushLoginWindow_name_example_com" xml:space="preserve">
-    <value>name@example.com</value>
   </data>
   <data name="Puush_Authentication_failure" xml:space="preserve">
     <value>Authentifizierung fehlgeschlagen.</value>
@@ -1328,7 +1303,8 @@
     <value>Das Seafile-Authentifizierungstoken ist leer.</value>
   </data>
   <data name="SendSpace_Error_details" xml:space="preserve">
-    <value>Code: {0}, Methode: {1}\r\nText: {2}</value>
+    <value>Code: {0}, Methode: {1}
+Text: {2}</value>
   </data>
   <data name="SendSpace_Session_key_is_missing" xml:space="preserve">
     <value>Der Sitzungsschlüssel fehlt.</value>

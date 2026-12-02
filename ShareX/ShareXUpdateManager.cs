@@ -29,27 +29,16 @@ namespace ShareX
 {
     internal class ShareXUpdateManager : GitHubUpdateManager
     {
-        private const string GitHubOwner = "egoulya";
-        private const string GitHubRepo = "ShareX-HDR";
+        internal const string ReleaseOwner = "OhSalad";
+        internal const string ReleaseRepository = "ShareX-HDR";
 
         public UpdateChannel UpdateChannel { get; set; }
 
         public override GitHubUpdateChecker CreateUpdateChecker()
         {
-            if (UpdateChannel == UpdateChannel.Dev)
+            return new GitHubUpdateChecker(ReleaseOwner, ReleaseRepository)
             {
-                return new GitHubUpdateChecker(GitHubOwner, GitHubRepo)
-                {
-                    IsDev = true,
-                    IsPortable = Program.Portable,
-                    IncludePreRelease = true,
-                    IgnoreRevision = true
-                };
-            }
-
-            return new GitHubUpdateChecker(GitHubOwner, GitHubRepo)
-            {
-                IsPortable = Program.Portable,
+                IsPortable = StartupOptions.Portable,
                 IncludePreRelease = UpdateChannel == UpdateChannel.PreRelease,
                 IgnoreRevision = true
             };

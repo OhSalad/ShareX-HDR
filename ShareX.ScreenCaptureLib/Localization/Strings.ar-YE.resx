@@ -304,11 +304,23 @@
   <data name="FFmpegOptionsWindow_No_devices_found" xml:space="preserve">
     <value>لم يتم العثور على أجهزة DirectShow. التقاط سطح المكتب جاهز.</value>
   </data>
+  <data name="FFmpegOptionsWindow_None" xml:space="preserve">
+    <value>بدون</value>
+  </data>
   <data name="FFmpegOptionsWindow_One_device_found" xml:space="preserve">
     <value>تم العثور على جهاز DirectShow واحد ({0}).</value>
   </data>
+  <data name="FFmpegOptionsWindow_Palette_diff" xml:space="preserve">
+    <value>المناطق المتغيرة فقط</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_full" xml:space="preserve">
+    <value>الإطار الكامل</value>
+  </data>
   <data name="FFmpegOptionsWindow_Palette_mode" xml:space="preserve">
     <value>وضع لوحة الألوان</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_single" xml:space="preserve">
+    <value>كل إطار على حدة</value>
   </data>
   <data name="FFmpegOptionsWindow_Path_to_ffmpeg" xml:space="preserve">
     <value>المسار إلى ffmpeg.exe</value>
@@ -370,6 +382,12 @@
   <data name="FFmpegOptionsWindow_Slow_presets_warning" xml:space="preserve">
     <value>قد تتسبب الإعدادات المسبقة البطيئة في فقدان إطارات أثناء تسجيل الشاشة. يوصى باستخدام «fast» أو إعداد أسرع.</value>
   </data>
+  <data name="FFmpegOptionsWindow_Source_DDA" xml:space="preserve">
+    <value>التقاط سطح المكتب (Desktop Duplication API)</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Source_GDI" xml:space="preserve">
+    <value>التقاط سطح المكتب (GDI)</value>
+  </data>
   <data name="FFmpegOptionsWindow_Sources" xml:space="preserve">
     <value>المصادر</value>
   </data>
@@ -412,8 +430,17 @@
   <data name="Pause" xml:space="preserve">
     <value>إيقاف مؤقت</value>
   </data>
-  <data name="RegionCaptureWindow_RectangleRegionTab" xml:space="preserve">
-    <value>التقاط مساحة (Tab)</value>
+  <data name="RegionCaptureWindow_EllipseRegion" xml:space="preserve">
+    <value>مساحة بيضاوية الشكل</value>
+  </data>
+  <data name="RegionCaptureWindow_FreehandRegion" xml:space="preserve">
+    <value>منطقة الرسم الحر</value>
+  </data>
+  <data name="RegionCaptureWindow_MoveToolbar" xml:space="preserve">
+    <value>اسحب لنقل شريط الأدوات، وانقر نقرًا مزدوجًا لإعادة تعيين موضعه</value>
+  </data>
+  <data name="RegionCaptureWindow_RectangleRegion" xml:space="preserve">
+    <value>التقاط مساحة</value>
   </data>
   <data name="Resume" xml:space="preserve">
     <value>متابعة</value>

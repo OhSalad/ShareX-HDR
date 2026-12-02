@@ -32,6 +32,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
+using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX
 {
@@ -54,7 +55,6 @@ namespace ShareX
             if (task != null)
             {
                 Tasks.Add(task);
-                UpdateMainFormTip();
 
                 if (task.Status != TaskStatus.History)
                 {
@@ -83,7 +83,6 @@ namespace ShareX
             {
                 task.Stop();
                 Tasks.Remove(task);
-                UpdateMainFormTip();
 
                 TaskRemoved?.Invoke(task);
                 TaskCollectionChanged?.Invoke();
@@ -101,13 +100,13 @@ namespace ShareX
             {
                 int len;
 
-                if (Program.Settings.UploadLimit == 0)
+                if (ApplicationState.Settings.UploadLimit == 0)
                 {
                     len = inQueueTasks.Length;
                 }
                 else
                 {
-                    len = (Program.Settings.UploadLimit - workingTasksCount).Clamp(0, inQueueTasks.Length);
+                    len = (ApplicationState.Settings.UploadLimit - workingTasksCount).Clamp(0, inQueueTasks.Length);
                 }
 
                 for (int i = 0; i < len; i++)
@@ -123,11 +122,6 @@ namespace ShareX
             {
                 if (task != null) task.Stop();
             }
-        }
-
-        public static void UpdateMainFormTip()
-        {
-            TaskCollectionChanged?.Invoke();
         }
 
         private static void Task_StatusChanged(WorkerTask task)
@@ -209,11 +203,11 @@ namespace ShareX
 
                         if (!string.IsNullOrEmpty(result))
                         {
-                            if (Program.Settings.HistorySaveTasks && (!Program.Settings.HistoryCheckURL ||
+                            if (ApplicationState.Settings.HistorySaveTasks && (!ApplicationState.Settings.HistoryCheckURL ||
                                 !string.IsNullOrEmpty(info.Result.URL) || !string.IsNullOrEmpty(info.Result.ShortenedURL)))
                             {
                                 HistoryItem historyItem = info.GetHistoryItem();
-                                AppendHistoryItemAsync(historyItem);
+                                AppendHistoryItemAsync(historyItem, info.HistoryOCRTask);
                             }
 
                             RecentManager.Add(task);
@@ -253,16 +247,24 @@ namespace ShareX
                         {
                             DebugHelper.WriteLine($"Task completed. File name: {info.FileName}, Duration: {(long)info.TaskDuration.TotalMilliseconds} ms");
 
-                            if (!task.StopRequested && info.Job != TaskJob.ShareURL && !string.IsNullOrEmpty(result))
-                            {
-                                TaskHelpers.PlayNotificationSoundAsync(NotificationSound.TaskCompleted, info.TaskSettings);
+                            bool hasResult = !string.IsNullOrEmpty(result);
 
-                                if (!string.IsNullOrEmpty(info.TaskSettings.AdvancedSettings.BalloonTipContentFormat))
+                            // An image that was neither saved nor uploaded, such as one only copied to the clipboard,
+                            // has no URL or file path but still gets a toast showing the image.
+                            if (!task.StopRequested && info.Job != TaskJob.ShareURL && (hasResult || task.Image != null))
+                            {
+                                if (hasResult)
                                 {
-                                    result = new UploadInfoParser().Parse(info, info.TaskSettings.AdvancedSettings.BalloonTipContentFormat);
+                                    TaskHelpers.PlayNotificationSoundAsync(NotificationSound.TaskCompleted, info.TaskSettings);
+
+                                    if (!string.IsNullOrEmpty(info.TaskSettings.AdvancedSettings.BalloonTipContentFormat))
+                                    {
+                                        result = new UploadInfoParser().Parse(info, info.TaskSettings.AdvancedSettings.BalloonTipContentFormat);
+                                    }
                                 }
 
-                                if (info.TaskSettings.GeneralSettings.ShowToastNotificationAfterTaskCompleted && !string.IsNullOrEmpty(result) &&
+                                if (info.TaskSettings.GeneralSettings.ShowToastNotificationAfterTaskCompleted &&
+                                    (!string.IsNullOrEmpty(result) || task.Image != null) &&
                                     (!info.TaskSettings.GeneralSettings.DisableNotificationsOnFullscreen || !CaptureHelpers.IsActiveWindowFullscreen()))
                                 {
                                     task.KeepImage = true;
@@ -272,6 +274,8 @@ namespace ShareX
                                         Duration = (int)(info.TaskSettings.GeneralSettings.ToastWindowDuration * 1000),
                                         FadeDuration = (int)(info.TaskSettings.GeneralSettings.ToastWindowFadeDuration * 1000),
                                         Placement = info.TaskSettings.GeneralSettings.ToastWindowPlacement,
+                                        Monitor = info.TaskSettings.GeneralSettings.ToastWindowMonitor,
+                                        MonitorDeviceName = info.TaskSettings.GeneralSettings.ToastWindowMonitorDeviceName,
                                         Size = info.TaskSettings.GeneralSettings.ToastWindowSize,
                                         LeftClickAction = info.TaskSettings.GeneralSettings.ToastWindowLeftClickAction,
                                         RightClickAction = info.TaskSettings.GeneralSettings.ToastWindowRightClickAction,
@@ -302,16 +306,16 @@ namespace ShareX
             {
                 TaskChanged?.Invoke(task);
 
-                if (!IsBusy && Program.CLI.IsCommandExist("AutoClose"))
+                if (!IsBusy && StartupOptions.AutoClose)
                 {
-                    Program.Exit();
+                    ApplicationLifecycle.Exit();
                 }
                 else
                 {
                     StartTasks();
                     UpdateProgressUI();
 
-                    if (Program.Settings.SaveSettingsAfterTaskCompleted && !IsBusy)
+                    if (ApplicationState.Settings.SaveSettingsAfterTaskCompleted && !IsBusy)
                     {
                         SettingManager.SaveAllSettingsAsync();
                     }
@@ -345,14 +349,14 @@ namespace ShareX
 
             if (isTasksWorking)
             {
-                string title = string.Format("{0} - {1:0.0}%", Program.Title, averageProgress);
+                string title = string.Format("{0} - {1:0.0}%", ApplicationInfo.Title, averageProgress);
                 MainWindowIntegration.SetTitle(title);
                 UpdateTrayIcon((int)averageProgress);
                 TaskbarManager.SetProgressValue((int)averageProgress);
             }
             else
             {
-                MainWindowIntegration.SetTitle(Program.Title);
+                MainWindowIntegration.SetTitle(ApplicationInfo.Title);
                 UpdateTrayIcon();
                 TaskbarManager.SetProgressState(TaskbarProgressBarStatus.NoProgress);
             }
@@ -360,31 +364,30 @@ namespace ShareX
 
         public static void UpdateTrayIcon(int progress = -1)
         {
-            if (Program.Settings.TrayIconProgressEnabled && Program.Settings.ShowTray && lastIconStatus != progress)
+            if (ApplicationState.Settings.TrayIconProgressEnabled && ApplicationState.Settings.ShowTray && lastIconStatus != progress)
             {
-                Icon icon;
+                byte[] icon;
 
                 if (progress >= 0)
                 {
                     try
                     {
-                        icon = Helpers.GetProgressIcon(progress);
+                        icon = Helpers.GetProgressIconBytes(progress, Color.FromArgb(16, 116, 193));
                     }
                     catch (Exception e)
                     {
                         DebugHelper.WriteException(e);
                         progress = -1;
                         if (lastIconStatus == progress) return;
-                        icon = ShareXResources.Icon;
+                        icon = ShareXResources.IconBytes;
                     }
                 }
                 else
                 {
-                    icon = ShareXResources.Icon;
+                    icon = ShareXResources.IconBytes;
                 }
 
                 MainWindowIntegration.SetTrayIcon(icon);
-                icon.Dispose();
 
                 lastIconStatus = progress;
             }
@@ -413,13 +416,32 @@ namespace ShareX
             }
         }
 
-        private static void AppendHistoryItemAsync(HistoryItem historyItem)
+        private static void AppendHistoryItemAsync(HistoryItem historyItem, Task<string> ocrTask = null)
         {
-            Task.Run(() =>
+            Task.Run(async () =>
             {
+                if (ocrTask != null)
+                {
+                    try
+                    {
+                        string text = await ocrTask;
+
+                        if (!string.IsNullOrWhiteSpace(text))
+                        {
+                            historyItem.Tags ??= new Dictionary<string, string>();
+                            historyItem.Tags["OCR"] = text;
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        // The item is still added without its text, e.g. when the OCR models are missing.
+                        DebugHelper.WriteException(e, "OCR for history failed.");
+                    }
+                }
+
                 try
                 {
-                    Program.HistoryManager.AppendHistoryItem(historyItem);
+                    ApplicationState.HistoryManager.AppendHistoryItem(historyItem);
                 }
                 catch (Exception e)
                 {

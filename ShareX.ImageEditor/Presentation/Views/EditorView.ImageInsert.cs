@@ -124,8 +124,16 @@ namespace ShareX.ImageEditor.Presentation.Views
             return skBitmap == null ? null : (skBitmap, files[0].Path.LocalPath);
         }
 
+        private Action? _cancelPendingImageInsertion;
+
         private async Task InsertExternalImageAsync(SKBitmap skBitmap, string? sourceFilePath = null)
         {
+            if (_workspaceDisposed)
+            {
+                skBitmap.Dispose();
+                return;
+            }
+
             if (DataContext is not MainViewModel vm)
             {
                 InsertImageAnnotation(skBitmap);
@@ -142,7 +150,7 @@ namespace ShareX.ImageEditor.Presentation.Views
                 ? await ShowInsertImageDialogAsync(vm, skBitmap)
                 : InsertImagePlacement.Center;
 
-            if (!placement.HasValue)
+            if (_workspaceDisposed || !placement.HasValue)
             {
                 skBitmap.Dispose();
                 return;
@@ -153,7 +161,7 @@ namespace ShareX.ImageEditor.Presentation.Views
 
         private Task<InsertImagePlacement?> ShowInsertImageDialogAsync(MainViewModel vm, SKBitmap skBitmap)
         {
-            if (vm.IsModalOpen)
+            if (_workspaceDisposed || vm.IsModalOpen)
             {
                 return Task.FromResult<InsertImagePlacement?>(null);
             }
@@ -167,6 +175,8 @@ namespace ShareX.ImageEditor.Presentation.Views
                 {
                     return;
                 }
+
+                _cancelPendingImageInsertion = null;
 
                 if (propertyChangedHandler != null)
                 {
@@ -200,6 +210,16 @@ namespace ShareX.ImageEditor.Presentation.Views
                     vm.CloseModalCommand.Execute(null);
                     ResetModalContentPosition();
                 });
+
+            _cancelPendingImageInsertion = () =>
+            {
+                Complete(null);
+                if (ReferenceEquals(vm.ModalContent, dialog))
+                {
+                    vm.CloseModalCommand.Execute(null);
+                    ResetModalContentPosition();
+                }
+            };
 
             vm.ModalContent = dialog;
             PositionModalOnCursorScreen();
@@ -248,11 +268,41 @@ namespace ShareX.ImageEditor.Presentation.Views
             InsertImageAnnotationCore(skBitmap, position);
         }
 
+        internal void CloneRegion(Rect sourceRectangle)
+        {
+            SKBitmap? sourceImage = _editorCore.SourceImage;
+            if (sourceImage == null)
+            {
+                return;
+            }
+
+            Rect clipped = sourceRectangle.Intersect(new Rect(0, 0, sourceImage.Width, sourceImage.Height));
+            if (clipped.Width <= 0 || clipped.Height <= 0)
+            {
+                return;
+            }
+
+            int left = (int)Math.Floor(clipped.Left);
+            int top = (int)Math.Floor(clipped.Top);
+            int right = (int)Math.Ceiling(clipped.Right);
+            int bottom = (int)Math.Ceiling(clipped.Bottom);
+            using SKBitmap region = new();
+            if (sourceImage.ExtractSubset(region, new SKRectI(left, top, right, bottom)))
+            {
+                SKBitmap? bitmap = region.Copy();
+                if (bitmap != null)
+                {
+                    InsertImageAnnotationCore(bitmap, new Point(left, top), showNotification: false, toolType: EditorTool.Clone);
+                }
+            }
+        }
+
         private void InsertImageAnnotationCore(
             SKBitmap skBitmap,
             Point? position = null,
             bool showNotification = true,
-            bool selectAnnotation = true)
+            bool selectAnnotation = true,
+            EditorTool toolType = EditorTool.Image)
         {
             var canvas = this.FindControl<Canvas>("AnnotationCanvas");
             if (canvas == null || DataContext is not MainViewModel vm)
@@ -278,7 +328,7 @@ namespace ShareX.ImageEditor.Presentation.Views
                 posY = visibleCanvasCenter.Y - skBitmap.Height / 2.0;
             }
 
-            var annotation = new ImageAnnotation();
+            var annotation = new ImageAnnotation { ToolType = toolType };
             annotation.SetImage(skBitmap);
             annotation.StartPoint = new SKPoint((float)posX, (float)posY);
             annotation.EndPoint = new SKPoint((float)(posX + skBitmap.Width), (float)(posY + skBitmap.Height));
@@ -294,7 +344,10 @@ namespace ShareX.ImageEditor.Presentation.Views
             vm.HasAnnotations = true;
             if (selectAnnotation)
             {
-                vm.ActiveTool = EditorTool.Select;
+                if (toolType != EditorTool.Clone)
+                {
+                    vm.ActiveTool = EditorTool.Select;
+                }
                 _selectionController.SetSelectedShape(control);
             }
 
@@ -340,7 +393,7 @@ namespace ShareX.ImageEditor.Presentation.Views
             }
 
             modalHost.RenderTransform = null;
-            Point? targetCenter = GetCursorScreenCenter(this);
+            Point? targetCenter = GetCursorScreenCenterInView();
             if (!targetCenter.HasValue)
             {
                 return;
@@ -353,11 +406,39 @@ namespace ShareX.ImageEditor.Presentation.Views
 
         private void ResetModalContentPosition()
         {
+            _emojiPickerScreen = null;
             ContentControl? modalHost = this.FindControl<ContentControl>("ModalContentHost");
             if (modalHost != null)
             {
                 modalHost.RenderTransform = null;
+                modalHost.ClearValue(MaxWidthProperty);
+                modalHost.ClearValue(MaxHeightProperty);
             }
+        }
+
+        private Point? GetCursorScreenCenterInView()
+        {
+            TopLevel? topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel == null || !GetCursorPos(out NativePoint cursorPosition))
+            {
+                return null;
+            }
+
+            Screen? screen = topLevel.Screens?.ScreenFromPoint(new PixelPoint(cursorPosition.X, cursorPosition.Y));
+            if (screen == null)
+            {
+                return null;
+            }
+
+            Point? topLeft = topLevel.TranslatePoint(topLevel.PointToClient(screen.Bounds.TopLeft), this);
+            Point? bottomRight = topLevel.TranslatePoint(topLevel.PointToClient(screen.Bounds.BottomRight), this);
+            if (!topLeft.HasValue || !bottomRight.HasValue)
+            {
+                return null;
+            }
+
+            Rect visible = new Rect(topLeft.Value, bottomRight.Value).Intersect(new Rect(Bounds.Size));
+            return visible.Width > 0 && visible.Height > 0 ? visible.Center : null;
         }
 
         private Point? GetCursorScreenCenter(Visual relativeTo)

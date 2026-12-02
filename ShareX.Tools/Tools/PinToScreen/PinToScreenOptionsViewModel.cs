@@ -8,19 +8,31 @@
     modify it under the terms of the GNU General Public License
     as published by the Free Software Foundation; either version 2
     of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
 
 using Avalonia.Media;
+using Avalonia.Media.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using ShareX.HelpersLib;
 using System.Collections.ObjectModel;
-using ContentAlignment = System.Drawing.ContentAlignment;
 
 namespace ShareX.Tools;
 
-public sealed record PinPlacementChoice(string Name, ContentAlignment Value)
+public sealed record PinPlacementChoice(string Name, ImageContentAlignment Value)
 {
     public override string ToString() => Name;
 }
@@ -31,11 +43,11 @@ public sealed partial class PinToScreenOptionsViewModel : ViewModelBase
 
     public ObservableCollection<PinPlacementChoice> Placements { get; } =
     [
-        new(Localization.Strings.PinToScreenOptionsViewModel_Top_left, ContentAlignment.TopLeft), new(Localization.Strings.PinToScreenOptionsViewModel_Top_center, ContentAlignment.TopCenter),
-        new(Localization.Strings.PinToScreenOptionsViewModel_Top_right, ContentAlignment.TopRight), new(Localization.Strings.PinToScreenOptionsViewModel_Middle_left, ContentAlignment.MiddleLeft),
-        new(Localization.Strings.PinToScreenOptionsViewModel_Center, ContentAlignment.MiddleCenter), new(Localization.Strings.PinToScreenOptionsViewModel_Middle_right, ContentAlignment.MiddleRight),
-        new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_left, ContentAlignment.BottomLeft), new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_center, ContentAlignment.BottomCenter),
-        new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_right, ContentAlignment.BottomRight)
+        new(Localization.Strings.PinToScreenOptionsViewModel_Top_left, ImageContentAlignment.TopLeft), new(Localization.Strings.PinToScreenOptionsViewModel_Top_center, ImageContentAlignment.TopCenter),
+        new(Localization.Strings.PinToScreenOptionsViewModel_Top_right, ImageContentAlignment.TopRight), new(Localization.Strings.PinToScreenOptionsViewModel_Middle_left, ImageContentAlignment.MiddleLeft),
+        new(Localization.Strings.PinToScreenOptionsViewModel_Center, ImageContentAlignment.MiddleCenter), new(Localization.Strings.PinToScreenOptionsViewModel_Middle_right, ImageContentAlignment.MiddleRight),
+        new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_left, ImageContentAlignment.BottomLeft), new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_center, ImageContentAlignment.BottomCenter),
+        new(Localization.Strings.PinToScreenOptionsViewModel_Bottom_right, ImageContentAlignment.BottomRight)
     ];
 
     [ObservableProperty] private decimal _initialScale;
@@ -56,8 +68,8 @@ public sealed partial class PinToScreenOptionsViewModel : ViewModelBase
     [ObservableProperty] private decimal _minimizeHeight;
 
     public Action<bool>? CloseRequested { get; set; }
-    public IBrush BackgroundColorBrush => new SolidColorBrush(BackgroundColor);
-    public IBrush BorderColorBrush => new SolidColorBrush(BorderColor);
+    public IBrush BackgroundColorBrush { get; private set; }
+    public IBrush BorderColorBrush { get; private set; }
 
     public PinToScreenOptionsViewModel(PinToScreenOptions options)
     {
@@ -78,6 +90,8 @@ public sealed partial class PinToScreenOptionsViewModel : ViewModelBase
         _borderColor = ToAvalonia(options.BorderColor);
         _minimizeWidth = options.MinimizeSize.Width;
         _minimizeHeight = options.MinimizeSize.Height;
+        BackgroundColorBrush = new ImmutableSolidColorBrush(_backgroundColor);
+        BorderColorBrush = new ImmutableSolidColorBrush(_borderColor);
     }
 
     [RelayCommand]
@@ -88,7 +102,7 @@ public sealed partial class PinToScreenOptionsViewModel : ViewModelBase
         _options.HighQualityScale = HighQualityScale;
         _options.InitialOpacity = (int)InitialOpacity;
         _options.OpacityStep = (int)OpacityStep;
-        _options.Placement = SelectedPlacement?.Value ?? ContentAlignment.BottomRight;
+        _options.Placement = SelectedPlacement?.Value ?? ImageContentAlignment.BottomRight;
         _options.PlacementOffset = (int)PlacementOffset;
         _options.TopMost = TopMost;
         _options.KeepCenterLocation = KeepCenterLocation;
@@ -104,8 +118,17 @@ public sealed partial class PinToScreenOptionsViewModel : ViewModelBase
     [RelayCommand]
     private void Cancel() => CloseRequested?.Invoke(false);
 
-    partial void OnBackgroundColorChanged(Color value) => OnPropertyChanged(nameof(BackgroundColorBrush));
-    partial void OnBorderColorChanged(Color value) => OnPropertyChanged(nameof(BorderColorBrush));
+    partial void OnBackgroundColorChanged(Color value)
+    {
+        BackgroundColorBrush = new ImmutableSolidColorBrush(value);
+        OnPropertyChanged(nameof(BackgroundColorBrush));
+    }
+
+    partial void OnBorderColorChanged(Color value)
+    {
+        BorderColorBrush = new ImmutableSolidColorBrush(value);
+        OnPropertyChanged(nameof(BorderColorBrush));
+    }
 
     private static Color ToAvalonia(System.Drawing.Color color) => Color.FromArgb(color.A, color.R, color.G, color.B);
     private static System.Drawing.Color ToDrawing(Color color) => System.Drawing.Color.FromArgb(color.A, color.R, color.G, color.B);

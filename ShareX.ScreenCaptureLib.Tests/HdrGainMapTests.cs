@@ -31,6 +31,24 @@ namespace ShareX.ScreenCaptureLib.Tests
     public class HdrGainMapTests
     {
         [Fact]
+        public void SkiaBridgePreservesStraightAlphaAndChannelOrder()
+        {
+            using Bitmap source = new Bitmap(3, 2, PixelFormat.Format32bppArgb);
+            Color first = Color.FromArgb(147, 216, 82, 19);
+            Color last = Color.FromArgb(255, 35, 113, 210);
+            source.SetPixel(0, 0, first);
+            source.SetPixel(2, 1, last);
+
+            using SkiaSharp.SKBitmap skia = HdrBitmapInterop.ToSkia(source);
+            Assert.Equal(new SkiaSharp.SKColor(first.R, first.G, first.B, first.A), skia.GetPixel(0, 0));
+            Assert.Equal(new SkiaSharp.SKColor(last.R, last.G, last.B, last.A), skia.GetPixel(2, 1));
+
+            using Bitmap roundTrip = HdrBitmapInterop.ToDrawing(skia);
+            Assert.Equal(first.ToArgb(), roundTrip.GetPixel(0, 0).ToArgb());
+            Assert.Equal(last.ToArgb(), roundTrip.GetPixel(2, 1).ToArgb());
+        }
+
+        [Fact]
         public void ReconstructsHdrLuminanceFromTheStoredMap()
         {
             // A ramp from black through paper white and on to 6x, so the curve has real compression to

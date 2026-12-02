@@ -332,6 +332,8 @@ ASALocalRun/
 Output/
 APIKeysLocal.cs
 ResXManager.config.xml
+.claude/skills
+ResXManager.config.xml
 
 # Local-only workspace (FFmpeg downloads, reference clones)
 .tools-cache/

@@ -32,15 +32,15 @@ using Avalonia.Threading;
 using Avalonia.VisualTree;
 using ShareX.ImageEditor.Core.Annotations;
 using ShareX.ImageEditor.Presentation.Controls;
-using ShareX.ImageEditor.Presentation.Helpers;
 using ShareX.ImageEditor.Presentation.Rendering;
 using ShareX.ImageEditor.Presentation.ViewModels;
 using ShareX.ImageEditor.Presentation.Views;
 using SkiaSharp;
+using static ShareX.ImageEditor.Presentation.Rendering.AnnotationCoordinateHelper;
 
 namespace ShareX.ImageEditor.Presentation.Controllers;
 
-public class EditorSelectionController
+public partial class EditorSelectionController
 {
     private static readonly Cursor SelectToolCursor = new(StandardCursorType.Arrow);
     private const string SegmentStartHandleTag = "SegmentStart";
@@ -56,6 +56,8 @@ public class EditorSelectionController
     private Control? _draggedHandle;
     private Point _lastDragPoint;
     private Point _startPoint; // Used for resizing deltas
+    private Rect _resizeStartRect; // Shape bounds that Shift proportional resizing starts from
+    private Point _resizeStartPoint;
     private bool _isDraggingShape;
     private global::Avalonia.Controls.Shapes.Line? _rotationLine; // Dotted line connecting top-center to rotation handle
     private bool _pendingEmojiExactRender;
@@ -72,7 +74,6 @@ public class EditorSelectionController
     private global::Avalonia.Controls.Shapes.Polyline? _hoverPolylineWhite;
     private global::Avalonia.Controls.Shapes.Ellipse? _hoverEllipseBlack;
     private global::Avalonia.Controls.Shapes.Ellipse? _hoverEllipseWhite;
-    private TextBox? _balloonTextEditor;
     private Point _lastPointerCanvasPoint;
     private bool _hasLastPointerCanvasPoint;
     private KeyModifiers _currentKeyModifiers;
@@ -144,7 +145,7 @@ public class EditorSelectionController
             {
                 Dispatcher.UIThread.Post(() =>
                 {
-                    ShowSpeechBalloonTextEditor(balloonControl, canvas);
+                    ShowSpeechBalloonTextEditor(balloonControl);
                 }, DispatcherPriority.Normal);
             }
         }
@@ -180,6 +181,8 @@ public class EditorSelectionController
                 _isDraggingHandle = true;
                 _draggedHandle = handleSource;
                 _startPoint = point; // Capture start for resize delta
+                _resizeStartPoint = point;
+                _resizeStartRect = _selectedShape != null ? GetLogicalRect(_selectedShape) : default;
                 _view.BeginInteractionCursorCapture(e.Pointer, CursorAssetLoader.CustomCursorKind.ClosedHand);
                 e.Handled = true;
                 return true;
@@ -229,7 +232,7 @@ public class EditorSelectionController
 
                 if (hitTarget != null && GetControlToolType(hitTarget) == activeVm.ActiveTool)
                 {
-                    if (e.ClickCount == 2 && TryHandleDoubleClickEdit(hitTarget, canvas))
+                    if (e.ClickCount == 2 && TryHandleDoubleClickEdit(hitTarget))
                     {
                         e.Handled = true;
                         return true;
@@ -283,7 +286,7 @@ public class EditorSelectionController
 
                 if (hitTarget != null)
                 {
-                    if (e.ClickCount == 2 && TryHandleDoubleClickEdit(hitTarget, canvas))
+                    if (e.ClickCount == 2 && TryHandleDoubleClickEdit(hitTarget))
                     {
                         e.Handled = true;
                         return true;
@@ -303,7 +306,7 @@ public class EditorSelectionController
                 {
                     if (manualHit != null)
                     {
-                        if (e.ClickCount == 2 && TryHandleDoubleClickEdit(manualHit, canvas))
+                        if (e.ClickCount == 2 && TryHandleDoubleClickEdit(manualHit))
                         {
                             e.Handled = true;
                             return true;
@@ -330,15 +333,15 @@ public class EditorSelectionController
         return false;
     }
 
-    private bool TryHandleDoubleClickEdit(Control hitTarget, Canvas canvas)
+    private bool TryHandleDoubleClickEdit(Control hitTarget)
     {
         switch (hitTarget)
         {
             case OutlinedTextControl otc:
-                ShowTextEditor(otc, canvas);
+                ShowTextEditor(otc);
                 return true;
             case SpeechBalloonControl balloon:
-                ShowSpeechBalloonTextEditor(balloon, canvas);
+                ShowSpeechBalloonTextEditor(balloon);
                 return true;
             case global::Avalonia.Controls.Image emojiControl when emojiControl.Tag is EmojiAnnotation emojiAnnotation:
                 ShowEmojiPickerForReplacement(emojiControl, emojiAnnotation);
@@ -486,6 +489,8 @@ public class EditorSelectionController
             {
                 RequestUpdateEffect?.Invoke(_selectedShape);
             }
+
+            _view.ScheduleAutoExpandCanvas(_selectedShape?.Tag as Annotation);
             return true;
         }
 
@@ -501,6 +506,8 @@ public class EditorSelectionController
             {
                 RequestUpdateEffect?.Invoke(_selectedShape);
             }
+
+            _view.ScheduleAutoExpandCanvas(_selectedShape?.Tag as Annotation);
             return true;
         }
 
@@ -559,13 +566,17 @@ public class EditorSelectionController
         // Special handling for SpeechBalloonControl tail dragging
         if (_selectedShape is SpeechBalloonControl balloonControl && balloonControl.Annotation is SpeechBalloonAnnotation balloon && balloon.TailEnabled && handleTag == "BalloonTail")
         {
-            balloon.SetTailPoint(GetSpeechBalloonTailPoint(balloon, currentPoint));
-            AnnotationVisualFactory.UpdateVisualControl(
-                balloonControl,
-                balloon,
-                AnnotationVisualMode.Persisted,
-                _view.EditorCore.CanvasSize.Width,
-                _view.EditorCore.CanvasSize.Height);
+            SKPoint newTailPoint = balloon.GetTailPointFromVisual(currentPoint);
+            if (balloon.TailPointPlaced || currentPoint != _resizeStartPoint)
+            {
+                balloon.SetPlacedTailPoint(newTailPoint);
+                AnnotationVisualFactory.UpdateVisualControl(
+                    balloonControl,
+                    balloon,
+                    AnnotationVisualMode.Persisted,
+                    _view.EditorCore.CanvasSize.Width,
+                    _view.EditorCore.CanvasSize.Height);
+            }
             _startPoint = currentPoint;
             UpdateSelectionHandles();
             return;
@@ -680,7 +691,18 @@ public class EditorSelectionController
             || _selectedShape is Grid
             || _selectedShape is OutlinedTextControl)
         {
-            Rect resized = SelectionResizeNode.Resize(shapeRect, handleTag, new Vector(deltaX, deltaY));
+            Rect resized;
+
+            if (isShiftHeld && TryGetProportionalResizeRect(currentPoint, handleTag, out Rect proportionalRect))
+            {
+                resized = proportionalRect;
+            }
+            else
+            {
+                resized = SelectionResizeNode.Resize(shapeRect, handleTag, new Vector(deltaX, deltaY));
+                _resizeStartRect = resized;
+                _resizeStartPoint = currentPoint;
+            }
 
             Canvas.SetLeft(_selectedShape, resized.Left);
             Canvas.SetTop(_selectedShape, resized.Top);
@@ -703,6 +725,48 @@ public class EditorSelectionController
         {
             RequestUpdateEffect?.Invoke(_selectedShape);
         }
+    }
+
+    // Like ShareX 21, holding Shift while dragging a corner handle keeps the proportions, with the opposite corner staying in place.
+    // Images keep the proportions of the image itself, other shapes the ones they had when Shift resizing started.
+    private bool TryGetProportionalResizeRect(Point currentPoint, string handleTag, out Rect resized)
+    {
+        resized = default;
+
+        if (!SelectionResizeNode.TryGetDirection(handleTag, out int horizontalDirection, out int verticalDirection)
+            || horizontalDirection == 0 || verticalDirection == 0)
+        {
+            return false;
+        }
+
+        Rect startRect = _resizeStartRect;
+        Size aspect = _selectedShape?.Tag is ImageAnnotation { ImageBitmap: { Width: > 0, Height: > 0 } bitmap }
+            ? new Size(bitmap.Width, bitmap.Height)
+            : startRect.Size;
+
+        if (aspect.Width <= 0 || aspect.Height <= 0)
+        {
+            return false;
+        }
+
+        double anchorX = horizontalDirection > 0 ? startRect.Left : startRect.Right;
+        double anchorY = verticalDirection > 0 ? startRect.Top : startRect.Bottom;
+        double cornerX = (horizontalDirection > 0 ? startRect.Right : startRect.Left) + currentPoint.X - _resizeStartPoint.X;
+        double cornerY = (verticalDirection > 0 ? startRect.Bottom : startRect.Top) + currentPoint.Y - _resizeStartPoint.Y;
+        double width = Math.Max(1, (cornerX - anchorX) * horizontalDirection);
+        double height = Math.Max(1, (cornerY - anchorY) * verticalDirection);
+
+        double ratio = Math.Min(width / aspect.Width, height / aspect.Height);
+        ratio = Math.Max(ratio, Math.Max(1 / aspect.Width, 1 / aspect.Height));
+        width = aspect.Width * ratio;
+        height = aspect.Height * ratio;
+
+        resized = new Rect(
+            horizontalDirection > 0 ? anchorX : anchorX - width,
+            verticalDirection > 0 ? anchorY : anchorY - height,
+            width,
+            height);
+        return true;
     }
 
     private void ResizeEmojiAnnotation(EmojiAnnotation annotation, Point currentPoint, string handleTag)
@@ -872,7 +936,7 @@ public class EditorSelectionController
 
         if (annotation is SpeechBalloonAnnotation balloon)
         {
-            UpdateSpeechBalloonTailForResize(balloon, previousBounds, newBounds);
+            balloon.ResizeTail(previousBounds, newBounds);
         }
 
         if (annotation.RotationAngle != 0)
@@ -892,22 +956,6 @@ public class EditorSelectionController
         _selectedShape.InvalidateMeasure();
     }
 
-    private static void UpdateSpeechBalloonTailForResize(SpeechBalloonAnnotation annotation, SKRect previousBounds, SKRect newBounds)
-    {
-        if (!annotation.HasTailPoint || previousBounds.Width <= 0 || previousBounds.Height <= 0)
-        {
-            return;
-        }
-
-        var tailPoint = annotation.GetEffectiveTailPoint();
-        float scaleX = newBounds.Width / previousBounds.Width;
-        float scaleY = newBounds.Height / previousBounds.Height;
-
-        annotation.SetTailPoint(new SKPoint(
-            newBounds.Left + ((tailPoint.X - previousBounds.Left) * scaleX),
-            newBounds.Top + ((tailPoint.Y - previousBounds.Top) * scaleY)));
-    }
-
     private static bool TryGetHandleDirection(string handleTag, out int horizontalDirection, out int verticalDirection)
     {
         return SelectionResizeNode.TryGetDirection(handleTag, out horizontalDirection, out verticalDirection);
@@ -924,6 +972,8 @@ public class EditorSelectionController
         {
             RequestUpdateEffect?.Invoke(_selectedShape);
         }
+
+        _view.ScheduleAutoExpandCanvas(_selectedShape?.Tag as Annotation);
     }
 
     private void HandleMove(Point currentPoint)
@@ -938,11 +988,9 @@ public class EditorSelectionController
 
         if (_selectedShape is global::Avalonia.Controls.Shapes.Path segmentPath
             && segmentPath.Tag is Annotation segmentAnnotation
-            && segmentPath.Tag is ICurvedSegmentAnnotation curvedSegment)
+            && segmentPath.Tag is ICurvedSegmentAnnotation)
         {
-            curvedSegment.StartPoint = new SKPoint(curvedSegment.StartPoint.X + (float)deltaX, curvedSegment.StartPoint.Y + (float)deltaY);
-            curvedSegment.EndPoint = new SKPoint(curvedSegment.EndPoint.X + (float)deltaX, curvedSegment.EndPoint.Y + (float)deltaY);
-            CurvedSegmentHelper.OffsetCurvePoint(curvedSegment, (float)deltaX, (float)deltaY);
+            segmentAnnotation.MoveBy((float)deltaX, (float)deltaY);
             AnnotationVisualFactory.UpdateVisualControl(segmentPath, segmentAnnotation);
 
             _lastDragPoint = currentPoint;
@@ -952,24 +1000,14 @@ public class EditorSelectionController
 
         if (_selectedShape is SpeechBalloonControl balloonControl && balloonControl.Annotation is SpeechBalloonAnnotation balloon)
         {
-            var currentStart = balloon.StartPoint;
-            var currentEnd = balloon.EndPoint;
-            var currentTailPoint = balloon.GetEffectiveTailPoint();
+            balloon.MoveBy((float)deltaX, (float)deltaY);
 
-            var newStartPoint = new SKPoint(currentStart.X + (float)deltaX, currentStart.Y + (float)deltaY);
-            var newEndPoint = new SKPoint(currentEnd.X + (float)deltaX, currentEnd.Y + (float)deltaY);
-
-            balloon.StartPoint = newStartPoint;
-            balloon.EndPoint = newEndPoint;
-
-            balloon.SetTailPoint(new SKPoint(currentTailPoint.X + (float)deltaX, currentTailPoint.Y + (float)deltaY));
-
-            var newLeft = Canvas.GetLeft(balloonControl) + deltaX;
-            var newTop = Canvas.GetTop(balloonControl) + deltaY;
-            Canvas.SetLeft(balloonControl, newLeft);
-            Canvas.SetTop(balloonControl, newTop);
-
-            balloonControl.InvalidateVisual();
+            AnnotationVisualFactory.UpdateVisualControl(
+                balloonControl,
+                balloon,
+                AnnotationVisualMode.Persisted,
+                _view.EditorCore.CanvasSize.Width,
+                _view.EditorCore.CanvasSize.Height);
             _lastDragPoint = currentPoint;
             UpdateSelectionHandles();
             return;
@@ -977,13 +1015,7 @@ public class EditorSelectionController
 
         if (_selectedShape is StepControl stepControl && stepControl.Annotation is NumberAnnotation number)
         {
-            number.StartPoint = new SKPoint(number.StartPoint.X + (float)deltaX, number.StartPoint.Y + (float)deltaY);
-            number.EndPoint = new SKPoint(number.EndPoint.X + (float)deltaX, number.EndPoint.Y + (float)deltaY);
-
-            if (number.HasTailPoint)
-            {
-                number.SetTailPoint(new SKPoint(number.TailPoint.X + (float)deltaX, number.TailPoint.Y + (float)deltaY));
-            }
+            number.MoveBy((float)deltaX, (float)deltaY);
 
             var newLeft = Canvas.GetLeft(stepControl) + deltaX;
             var newTop = Canvas.GetTop(stepControl) + deltaY;
@@ -996,15 +1028,10 @@ public class EditorSelectionController
             return;
         }
 
-        // Handle Path (Freehand/SmartEraser) movement by translating all points
+        // Freehand visuals must rebuild their path after moving.
         if (_selectedShape is global::Avalonia.Controls.Shapes.Path path && path.Tag is FreehandAnnotation freehand)
         {
-            // Update all points in the annotation
-            for (int i = 0; i < freehand.Points.Count; i++)
-            {
-                var oldPt = freehand.Points[i];
-                freehand.Points[i] = new SKPoint(oldPt.X + (float)deltaX, oldPt.Y + (float)deltaY);
-            }
+            freehand.MoveBy((float)deltaX, (float)deltaY);
 
             // Regenerate the path geometry using the new points
             path.Data = freehand.CreateSmoothedGeometry();
@@ -1018,10 +1045,7 @@ public class EditorSelectionController
 
         if (_selectedShape is SpotlightControl spotlight && spotlight.Annotation is SpotlightAnnotation sa)
         {
-            var currentStart = sa.StartPoint;
-            var currentEnd = sa.EndPoint;
-            sa.StartPoint = new SKPoint(currentStart.X + (float)deltaX, currentStart.Y + (float)deltaY);
-            sa.EndPoint = new SKPoint(currentEnd.X + (float)deltaX, currentEnd.Y + (float)deltaY);
+            sa.MoveBy((float)deltaX, (float)deltaY);
             _view.RefreshSpotlightOverlay();
 
             _lastDragPoint = currentPoint;
@@ -1038,8 +1062,7 @@ public class EditorSelectionController
         // Sync annotation points for hit testing (Rectangle, Ellipse, Highlight, etc.)
         if (_selectedShape.Tag is Annotation annotation)
         {
-            annotation.StartPoint = new SKPoint(annotation.StartPoint.X + (float)deltaX, annotation.StartPoint.Y + (float)deltaY);
-            annotation.EndPoint = new SKPoint(annotation.EndPoint.X + (float)deltaX, annotation.EndPoint.Y + (float)deltaY);
+            annotation.MoveBy((float)deltaX, (float)deltaY);
         }
 
         _lastDragPoint = currentPoint;
@@ -1103,7 +1126,7 @@ public class EditorSelectionController
             {
                 if (balloon.TailEnabled)
                 {
-                    Point rotatedTailHandle = GetSpeechBalloonTailHandlePoint(balloon);
+                    Point rotatedTailHandle = balloon.GetTailHandlePoint();
                     CreateHandle(rotatedTailHandle.X, rotatedTailHandle.Y, "BalloonTail");
                 }
 
@@ -1293,8 +1316,7 @@ public class EditorSelectionController
             case global::Avalonia.Controls.Shapes.Rectangle { Tag: BaseEffectAnnotation effectAnnotation }:
                 annotation = effectAnnotation;
                 return true;
-            case global::Avalonia.Controls.Shapes.Rectangle { Tag: RectangleAnnotation rectangleAnnotation }
-                when rectangleAnnotation is not SmartEraserAnnotation:
+            case global::Avalonia.Controls.Shapes.Rectangle { Tag: RectangleAnnotation rectangleAnnotation }:
                 annotation = rectangleAnnotation;
                 return true;
             case global::Avalonia.Controls.Shapes.Ellipse { Tag: EllipseAnnotation ellipseAnnotation }:
@@ -1338,7 +1360,16 @@ public class EditorSelectionController
             angleDeg = Math.Round(angleDeg / 45.0) * 45.0;
         }
 
+        SKPoint? pinnedWorldTail = annotation is SpeechBalloonAnnotation { TailPointPlaced: true } balloon
+            ? balloon.GetWorldTailPoint()
+            : null;
+
         annotation.RotationAngle = (float)angleDeg;
+
+        if (pinnedWorldTail.HasValue && annotation is SpeechBalloonAnnotation placedBalloon)
+        {
+            placedBalloon.SetTailPointFromWorld(pinnedWorldTail.Value);
+        }
 
         AnnotationVisualFactory.UpdateVisualControl(
             _selectedShape,
@@ -1351,57 +1382,6 @@ public class EditorSelectionController
         {
             RequestUpdateEffect?.Invoke(_selectedShape);
         }
-    }
-
-    private static Point RotatePoint(Point point, Point center, double angleDeg)
-    {
-        if (angleDeg == 0)
-        {
-            return point;
-        }
-
-        double rad = angleDeg * Math.PI / 180.0;
-        double cos = Math.Cos(rad);
-        double sin = Math.Sin(rad);
-        double dx = point.X - center.X;
-        double dy = point.Y - center.Y;
-        return new Point(
-            center.X + dx * cos - dy * sin,
-            center.Y + dx * sin + dy * cos);
-    }
-
-    private static Point UnrotatePoint(Point point, Point center, double angleDeg)
-    {
-        return RotatePoint(point, center, -angleDeg);
-    }
-
-    private static Point GetSpeechBalloonTailHandlePoint(SpeechBalloonAnnotation annotation)
-    {
-        var tailPoint = annotation.GetEffectiveTailPoint();
-        Point handlePoint = new(tailPoint.X, tailPoint.Y);
-
-        if (annotation.RotationAngle == 0)
-        {
-            return handlePoint;
-        }
-
-        var bounds = annotation.GetBounds();
-        Point center = new(bounds.MidX, bounds.MidY);
-        return RotatePoint(handlePoint, center, annotation.RotationAngle);
-    }
-
-    private static SKPoint GetSpeechBalloonTailPoint(SpeechBalloonAnnotation annotation, Point visualPoint)
-    {
-        Point unrotatedPoint = visualPoint;
-
-        if (annotation.RotationAngle != 0)
-        {
-            var bounds = annotation.GetBounds();
-            Point center = new(bounds.MidX, bounds.MidY);
-            unrotatedPoint = UnrotatePoint(visualPoint, center, annotation.RotationAngle);
-        }
-
-        return new SKPoint((float)unrotatedPoint.X, (float)unrotatedPoint.Y);
     }
 
     private void CreateHandle(double x, double y, string tag)
@@ -1472,182 +1452,6 @@ public class EditorSelectionController
         };
     }
 
-    private void ShowSpeechBalloonTextEditor(SpeechBalloonControl balloonControl, Canvas unusedCanvas)
-    {
-        if (balloonControl.Annotation == null) return;
-
-        // Use OverlayCanvas to ensure TextBox is on top of everything
-        var overlay = _view.FindControl<Canvas>("OverlayCanvas");
-        if (overlay == null) return;
-
-        if (_balloonTextEditor != null)
-        {
-            // Remove from whichever parent it has
-            (_balloonTextEditor.Parent as Panel)?.Children.Remove(_balloonTextEditor);
-            _balloonTextEditor = null;
-        }
-
-        var annotation = balloonControl.Annotation;
-        var balloonRect = GetLogicalRect(balloonControl);
-        var balloonLeft = balloonRect.Left;
-        var balloonTop = balloonRect.Top;
-        var balloonWidth = balloonRect.Width;
-        var balloonHeight = balloonRect.Height;
-
-        // Check if balloon is too small (e.g. user just clicked without dragging)
-        if (balloonWidth < 50 || balloonHeight < 30)
-        {
-            balloonWidth = Math.Max(balloonWidth, 200);
-            balloonHeight = Math.Max(balloonHeight, 100);
-
-            annotation.EndPoint = new SKPoint(
-                annotation.StartPoint.X + (float)balloonWidth,
-                annotation.StartPoint.Y + (float)balloonHeight
-            );
-
-            // Fix Tail Point if it was at 0,0 or default
-            if (annotation.TailEnabled &&
-                (!annotation.HasTailPoint ||
-                (Math.Abs(annotation.TailPoint.X - annotation.StartPoint.X) < 1 && Math.Abs(annotation.TailPoint.Y - annotation.StartPoint.Y) < 1)))
-            {
-                annotation.SetTailPoint(annotation.GetDefaultTailPoint());
-            }
-
-            AnnotationVisualFactory.UpdateVisualControl(
-                balloonControl,
-                annotation,
-                AnnotationVisualMode.Persisted,
-                _view.EditorCore.CanvasSize.Width,
-                _view.EditorCore.CanvasSize.Height);
-            UpdateSelectionHandles();
-        }
-
-        // Ensure text is visible during editing
-        IBrush foregroundBrush = new SolidColorBrush(Avalonia.Media.Color.Parse(annotation.TextColor));
-        try
-        {
-            var foreColor = Avalonia.Media.Color.Parse(annotation.TextColor);
-            var backColor = Avalonia.Media.Color.Parse(annotation.FillColor);
-
-            // Calculate relative luminance
-            double foreLum = (0.299 * foreColor.R + 0.587 * foreColor.G + 0.114 * foreColor.B) / 255.0;
-            double backLum = (0.299 * backColor.R + 0.587 * backColor.G + 0.114 * backColor.B) / 255.0;
-            double backAlpha = backColor.A / 255.0;
-
-            // If background is transparent (showing image/canvas behind), we can't guarantee contrast.
-
-            // If background is visible and contrast is low, pick black or white
-            if (backAlpha > 0.1)
-            {
-                if (Math.Abs(foreLum - backLum) < 0.3)
-                {
-                    foregroundBrush = backLum > 0.5 ? Avalonia.Media.Brushes.Black : Avalonia.Media.Brushes.White;
-                }
-            }
-        }
-        catch { /* Fallback to stroke color */ }
-
-        // Determine a safe background for the TextBox to ensure visibility
-        // Use the fill color of the balloon as the base background for the editor
-        IBrush editorBackground;
-        var fillColor = Avalonia.Media.Color.Parse(annotation.FillColor);
-
-        if (fillColor.A < 20)
-        {
-            // If balloon is transparent, continue to use the high-contrast semi-transparent background
-            var fgBrush = foregroundBrush as SolidColorBrush;
-            var fgColor = fgBrush?.Color ?? Avalonia.Media.Colors.Black;
-            editorBackground = fgColor.R > 127
-                ? new SolidColorBrush(Avalonia.Media.Color.Parse("#AA000000"))
-                : new SolidColorBrush(Avalonia.Media.Color.Parse("#AAFFFFFF"));
-        }
-        else
-        {
-            // Use the actual fill color
-            // We use the exact fill color so it looks seamless
-            editorBackground = new SolidColorBrush(fillColor);
-        }
-
-        var textBox = new TextBox
-        {
-            Text = annotation.Text,
-            Background = editorBackground,
-            BorderThickness = new Thickness(0),
-            CornerRadius = new CornerRadius(0), // No corner radius needed if no border/background match
-            Foreground = foregroundBrush,
-            FontSize = annotation.FontSize,
-            FontFamily = new Avalonia.Media.FontFamily(string.IsNullOrWhiteSpace(annotation.FontFamily) ? "Segoe UI" : annotation.FontFamily),
-            FontWeight = annotation.IsBold ? FontWeight.Bold : FontWeight.Normal,
-            FontStyle = annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
-            Padding = new Thickness(12),
-            TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(annotation.HorizontalAlignment),
-            HorizontalContentAlignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(annotation.HorizontalAlignment),
-            VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
-            AcceptsReturn = false,
-            TextWrapping = TextWrapping.Wrap,
-            Tag = annotation
-        };
-
-        // ISSUE-FIX: Override theme resources to ensure Focus state doesn't revert to White background
-        textBox.Resources["TextControlBackground"] = editorBackground;
-        textBox.Resources["TextControlBackgroundFocused"] = editorBackground;
-        textBox.Resources["TextControlBackgroundPointerOver"] = editorBackground;
-
-        // ISSUE-FIX: Override border resources to remove them completely in all states
-        textBox.Resources["TextControlBorderThemeThickness"] = new Thickness(0);
-        textBox.Resources["TextControlBorderThemeThicknessFocused"] = new Thickness(0);
-        textBox.Resources["TextControlBorderThemeThicknessPointerOver"] = new Thickness(0);
-        textBox.Resources["TextControlBorderBrush"] = Avalonia.Media.Brushes.Transparent;
-        textBox.Resources["TextControlBorderBrushFocused"] = Avalonia.Media.Brushes.Transparent;
-        textBox.Resources["TextControlBorderBrushPointerOver"] = Avalonia.Media.Brushes.Transparent;
-
-        // Ensure TextBox is above the balloon geometry (ZIndex 100 might not be enough if Overlay is higher)
-        // But AnnotationCanvas is usually below Overlay.
-        // We can't put TextBox in Overlay because Overlay is for handles.
-        textBox.SetValue(Panel.ZIndexProperty, 9999);
-        ApplySpeechBalloonTextEditorLayout(textBox, annotation, balloonLeft, balloonTop, balloonWidth, balloonHeight);
-
-        textBox.LostFocus += (s, args) =>
-        {
-            if (s is TextBox tb)
-            {
-                annotation.Text = tb.Text ?? string.Empty;
-                balloonControl.InvalidateVisual();
-                (tb.Parent as Panel)?.Children.Remove(tb); // Remove from OverlayCanvas
-                _balloonTextEditor = null;
-            }
-        };
-
-        textBox.KeyDown += (s, args) =>
-        {
-            if (args.Key == Key.Enter && args.KeyModifiers.HasFlag(KeyModifiers.Control))
-            {
-                args.Handled = true;
-                int caretIndex = textBox.CaretIndex;
-                string currentText = textBox.Text ?? string.Empty;
-                textBox.Text = currentText.Substring(0, caretIndex) + "\n" + currentText.Substring(caretIndex);
-                textBox.CaretIndex = caretIndex + 1;
-            }
-        };
-
-        textBox.KeyUp += (s, args) =>
-        {
-            if ((args.Key == Key.Enter && !args.KeyModifiers.HasFlag(KeyModifiers.Control)) || args.Key == Key.Escape)
-            {
-                args.Handled = true;
-                _view.Focus();
-            }
-        };
-
-        overlay.Children.Add(textBox); // Add to OverlayCanvas
-        _balloonTextEditor = textBox;
-        textBox.Focus();
-        textBox.CaretIndex = textBox.Text.Length; // Place caret at end
-
-        // Attach extended handlers for live update if needed, or rely on LostFocus
-        AttachTextBoxEditHandlers(textBox);
-    }
-
     public void PerformDelete()
     {
         if (_selectedShape != null)
@@ -1689,25 +1493,7 @@ public class EditorSelectionController
             }
         }
 
-        // Find shape under cursor (hit test)
-        Control? hitShape = HitTestShape(canvas, currentPoint);
-
-        // Filter: If using Spotlight tool, only highlight existing Spotlights
-        if (_view.DataContext is MainViewModel vm2 && vm2.ActiveTool == EditorTool.Spotlight)
-        {
-            if (!(hitShape is SpotlightControl)) hitShape = null;
-        }
-
-        // When a drawing tool is active, only hover shapes created by that same tool.
-        if (_view.DataContext is MainViewModel vm3
-            && vm3.ActiveTool != EditorTool.Select
-            && vm3.ActiveTool != EditorTool.Spotlight)
-        {
-            if (hitShape != null && GetControlToolType(hitShape) != vm3.ActiveTool)
-            {
-                hitShape = null;
-            }
-        }
+        Control? hitShape = HitTestActiveToolShape(canvas, currentPoint);
 
         // If we're hovering over the selected shape, keep showing ant lines on it
         // Otherwise, show ant lines on the hovered (unselected) shape
@@ -1753,6 +1539,32 @@ public class EditorSelectionController
             && _selectedShape != null
             && _view.DataContext is MainViewModel vm
             && ShouldIgnoreSelection(vm, _currentKeyModifiers);
+    }
+
+    /// <summary>
+    /// Returns the topmost shape under the point if the active tool can use it: any shape with the Select tool,
+    /// otherwise only shapes created by the active tool.
+    /// </summary>
+    internal Control? HitTestActiveToolShape(Canvas canvas, Point currentPoint)
+    {
+        Control? hitShape = HitTestShape(canvas, currentPoint);
+        return hitShape != null && IsActiveToolShape(hitShape) ? hitShape : null;
+    }
+
+    private bool IsActiveToolShape(Control shape)
+    {
+        if (_view.DataContext is not MainViewModel vm)
+        {
+            return true;
+        }
+
+        return vm.ActiveTool switch
+        {
+            EditorTool.Select => true,
+            EditorTool.Crop or EditorTool.CutOut => false,
+            EditorTool.Spotlight => shape is SpotlightControl,
+            _ => GetControlToolType(shape) == vm.ActiveTool
+        };
     }
 
     public Control? HitTestShape(Canvas canvas, Point currentPoint)
@@ -2103,66 +1915,6 @@ public class EditorSelectionController
         }
     }
 
-    private void AttachTextBoxEditHandlers(TextBox tb)
-    {
-        EventHandler<FocusChangedEventArgs>? lostFocusHandler = null;
-        EventHandler<KeyEventArgs>? keyDownHandler = null;
-        EventHandler<KeyEventArgs>? keyUpHandler = null;
-
-        lostFocusHandler = (s, args) =>
-        {
-            if (lostFocusHandler != null) tb.LostFocus -= lostFocusHandler;
-            if (keyDownHandler != null) tb.KeyDown -= keyDownHandler;
-            if (keyUpHandler != null) tb.KeyUp -= keyUpHandler;
-
-            tb.IsHitTestVisible = false;
-
-            if (tb.Tag is Annotation annotation)
-            {
-                // Sync Text
-                if (annotation is TextAnnotation textAnn)
-                {
-                    textAnn.Text = tb.Text ?? string.Empty;
-
-                    // Sync Bounds
-                    var textBoxRect = GetLogicalRect(tb);
-                    textAnn.EndPoint = new SKPoint(
-                        (float)(textBoxRect.Left + textBoxRect.Width),
-                        (float)(textBoxRect.Top + textBoxRect.Height)
-                    );
-
-                    UpdateSelectionHandles();
-                    UpdateHoverOutline();
-                }
-            }
-        };
-
-        keyDownHandler = (s, args) =>
-        {
-            if (args.Key == Key.Enter && args.KeyModifiers.HasFlag(KeyModifiers.Control))
-            {
-                args.Handled = true;
-                int caretIndex = tb.CaretIndex;
-                string currentText = tb.Text ?? string.Empty;
-                tb.Text = currentText.Substring(0, caretIndex) + "\n" + currentText.Substring(caretIndex);
-                tb.CaretIndex = caretIndex + 1;
-            }
-        };
-
-        keyUpHandler = (s, args) =>
-        {
-            if ((args.Key == Key.Enter && !args.KeyModifiers.HasFlag(KeyModifiers.Control)) || args.Key == Key.Escape)
-            {
-                args.Handled = true;
-                _view.Focus();
-            }
-        };
-
-        tb.LostFocus += lostFocusHandler;
-        tb.KeyDown += keyDownHandler;
-        tb.KeyUp += keyUpHandler;
-    }
-
     private static SKPoint ToSKPoint(Point point) => new((float)point.X, (float)point.Y);
 
     /// <summary>
@@ -2177,226 +1929,6 @@ public class EditorSelectionController
         if (control.Tag is Annotation ann) return ann.ToolType;
         return null;
     }
-    public void UpdateActiveTextEditorProperties()
-    {
-        if (_balloonTextEditor == null || !(_selectedShape is SpeechBalloonControl balloonControl)) return;
-        if (balloonControl.Annotation is not SpeechBalloonAnnotation annotation) return;
-
-        // Update Font Size
-        _balloonTextEditor.FontSize = annotation.FontSize;
-        _balloonTextEditor.FontFamily = new Avalonia.Media.FontFamily(string.IsNullOrWhiteSpace(annotation.FontFamily) ? "Segoe UI" : annotation.FontFamily);
-        _balloonTextEditor.FontWeight = annotation.IsBold ? FontWeight.Bold : FontWeight.Normal;
-        _balloonTextEditor.FontStyle = annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal;
-        _balloonTextEditor.TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(annotation.HorizontalAlignment);
-        _balloonTextEditor.HorizontalContentAlignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(annotation.HorizontalAlignment);
-
-        // Re-execute color logic (matching ShowSpeechBalloonTextEditor logic)
-        IBrush foregroundBrush = new SolidColorBrush(Avalonia.Media.Color.Parse(annotation.StrokeColor));
-
-        try
-        {
-            var foreColor = Avalonia.Media.Color.Parse(annotation.StrokeColor);
-            var backColor = Avalonia.Media.Color.Parse(annotation.FillColor);
-            double foreLum = (0.299 * foreColor.R + 0.587 * foreColor.G + 0.114 * foreColor.B) / 255.0;
-            double backLum = (0.299 * backColor.R + 0.587 * backColor.G + 0.114 * backColor.B) / 255.0;
-            double backAlpha = backColor.A / 255.0;
-
-            if (backAlpha > 0.1)
-            {
-                if (Math.Abs(foreLum - backLum) < 0.3)
-                {
-                    foregroundBrush = backLum > 0.5 ? Avalonia.Media.Brushes.Black : Avalonia.Media.Brushes.White;
-                }
-            }
-        }
-        catch { }
-
-        IBrush editorBackground;
-        var fillColor = Avalonia.Media.Color.Parse(annotation.FillColor);
-        if (fillColor.A < 20)
-        {
-            var fgBrush = foregroundBrush as SolidColorBrush;
-            var fgColor = fgBrush?.Color ?? Avalonia.Media.Colors.Black;
-            editorBackground = fgColor.R > 127
-                ? new SolidColorBrush(Avalonia.Media.Color.Parse("#AA000000"))
-                : new SolidColorBrush(Avalonia.Media.Color.Parse("#AAFFFFFF"));
-        }
-        else
-        {
-            editorBackground = new SolidColorBrush(fillColor);
-        }
-
-        _balloonTextEditor.Background = editorBackground;
-        _balloonTextEditor.Foreground = foregroundBrush;
-
-        // Update resource overrides for Focus state
-        _balloonTextEditor.Resources["TextControlBackground"] = editorBackground;
-        _balloonTextEditor.Resources["TextControlBackgroundFocused"] = editorBackground;
-        _balloonTextEditor.Resources["TextControlBackgroundPointerOver"] = editorBackground;
-
-        _balloonTextEditor.Resources["TextControlBorderThemeThickness"] = new Thickness(0);
-        _balloonTextEditor.Resources["TextControlBorderThemeThicknessFocused"] = new Thickness(0);
-        _balloonTextEditor.Resources["TextControlBorderThemeThicknessPointerOver"] = new Thickness(0);
-        _balloonTextEditor.Resources["TextControlBorderBrush"] = Avalonia.Media.Brushes.Transparent;
-        _balloonTextEditor.Resources["TextControlBorderBrushFocused"] = Avalonia.Media.Brushes.Transparent;
-        _balloonTextEditor.Resources["TextControlBorderBrushPointerOver"] = Avalonia.Media.Brushes.Transparent;
-
-        var bodyBounds = annotation.GetBounds();
-        ApplySpeechBalloonTextEditorLayout(
-            _balloonTextEditor,
-            annotation,
-            bodyBounds.Left,
-            bodyBounds.Top,
-            bodyBounds.Width,
-            bodyBounds.Height);
-    }
-
-    private static void ApplySpeechBalloonTextEditorLayout(TextBox textBox, SpeechBalloonAnnotation annotation, double left, double top, double width, double height)
-    {
-        Canvas.SetLeft(textBox, ToOverlayCoordinate(left));
-        Canvas.SetTop(textBox, ToOverlayCoordinate(top));
-        textBox.Width = width;
-        textBox.Height = height;
-
-        if (annotation.RotationAngle != 0)
-        {
-            textBox.RenderTransformOrigin = new RelativePoint(0.5, 0.5, RelativeUnit.Relative);
-            textBox.RenderTransform = new RotateTransform(annotation.RotationAngle);
-        }
-        else
-        {
-            textBox.RenderTransform = null;
-        }
-    }
-
-    private void ShowTextEditor(OutlinedTextControl textControl, Canvas canvas)
-    {
-        if (textControl.Annotation is not TextAnnotation annotation) return;
-
-        var overlay = _view.FindControl<Canvas>("OverlayCanvas");
-        if (overlay == null) return;
-
-        // Hide the original control while editing
-        textControl.IsVisible = false;
-
-        // Create a temporary TextBox for editing
-        string textColor = annotation.TextColor;
-        if (string.IsNullOrEmpty(textColor) || textColor == "#00000000")
-        {
-            // Fallback to black for editing if text is transparent
-            // Only if stroke isn't set. Actually if TextColor is transparent but StrokeColor is set, text is stroke-only.
-            // Using StrokeColor for the editor text if TextColor is transparent makes sense so it's visible.
-            string strokeColor = annotation.StrokeColor;
-            if (string.IsNullOrEmpty(strokeColor) || strokeColor == "#00000000")
-            {
-                textColor = "#FF000000";
-            }
-            else
-            {
-                textColor = strokeColor;
-            }
-        }
-
-        var textBox = new TextBox
-        {
-            Text = annotation.Text,
-            Foreground = new SolidColorBrush(Avalonia.Media.Color.Parse(textColor)),
-            Background = Brushes.Transparent,
-            BorderThickness = new Thickness(1),
-            BorderBrush = Brushes.Gray,
-            FontSize = annotation.FontSize,
-            FontFamily = new Avalonia.Media.FontFamily(string.IsNullOrWhiteSpace(annotation.FontFamily) ? "Segoe UI" : annotation.FontFamily),
-            FontWeight = annotation.IsBold ? FontWeight.Bold : FontWeight.Normal,
-            FontStyle = annotation.IsItalic ? FontStyle.Italic : FontStyle.Normal,
-            Padding = new Thickness(4),
-            AcceptsReturn = false,
-            TextAlignment = TextHorizontalAlignmentHelper.ToAvaloniaTextAlignment(annotation.HorizontalAlignment),
-            HorizontalContentAlignment = TextHorizontalAlignmentHelper.ToHorizontalContentAlignment(annotation.HorizontalAlignment),
-            VerticalContentAlignment = global::Avalonia.Layout.VerticalAlignment.Center,
-            TextWrapping = TextWrapping.Wrap,
-            MinWidth = 20,
-            Tag = annotation
-        };
-
-        // Force Avalonia's internal text box states to be transparent
-        textBox.Resources["TextControlBackground"] = Brushes.Transparent;
-        textBox.Resources["TextControlBackgroundFocused"] = Brushes.Transparent;
-        textBox.Resources["TextControlBackgroundPointerOver"] = Brushes.Transparent;
-
-        // Apply rotation to make editing match display
-        if (annotation.RotationAngle != 0)
-        {
-            textBox.RenderTransformOrigin = new RelativePoint(0.5, 0.5, RelativeUnit.Relative);
-            textBox.RenderTransform = new RotateTransform(annotation.RotationAngle);
-        }
-
-        var annotationBounds = annotation.GetBounds();
-        Canvas.SetLeft(textBox, ToOverlayCoordinate(annotationBounds.Left));
-        Canvas.SetTop(textBox, ToOverlayCoordinate(annotationBounds.Top));
-        textBox.Width = Math.Max(20, annotationBounds.Width);
-        textBox.Height = Math.Max(20, annotationBounds.Height);
-
-        EventHandler<FocusChangedEventArgs>? lostFocusHandler = null;
-        EventHandler<KeyEventArgs>? keyDownHandler = null;
-        EventHandler<KeyEventArgs>? keyUpHandler = null;
-
-        void CompleteEditing()
-        {
-            if (lostFocusHandler != null) textBox.LostFocus -= lostFocusHandler;
-            if (keyDownHandler != null) textBox.KeyDown -= keyDownHandler;
-            if (keyUpHandler != null) textBox.KeyUp -= keyUpHandler;
-
-            annotation.Text = textBox.Text ?? string.Empty;
-
-            // Remove from overlay
-            overlay.Children.Remove(textBox);
-
-            // Keep the existing annotation rectangle so wrapped text stays inside the resized bounds.
-            textControl.IsVisible = true;
-            textControl.InvalidateMeasure();
-            textControl.InvalidateVisual();
-
-            // Fire RequestUpdateEffect to save new state if needed
-            RequestUpdateEffect?.Invoke(textControl);
-
-            UpdateSelectionHandles();
-            UpdateHoverOutline();
-        }
-
-        lostFocusHandler = (s, args) => CompleteEditing();
-
-        keyDownHandler = (s, args) =>
-        {
-            if (args.Key == Key.Enter && args.KeyModifiers.HasFlag(KeyModifiers.Control))
-            {
-                args.Handled = true;
-                int caretIndex = textBox.CaretIndex;
-                string currentText = textBox.Text ?? string.Empty;
-                textBox.Text = currentText.Substring(0, caretIndex) + "\n" + currentText.Substring(caretIndex);
-                textBox.CaretIndex = caretIndex + 1;
-            }
-        };
-
-        keyUpHandler = (s, args) =>
-        {
-            if ((args.Key == Key.Enter && !args.KeyModifiers.HasFlag(KeyModifiers.Control)) || args.Key == Key.Escape)
-            {
-                args.Handled = true;
-                _view.Focus();
-            }
-        };
-
-        textBox.LostFocus += lostFocusHandler;
-        textBox.KeyDown += keyDownHandler;
-        textBox.KeyUp += keyUpHandler;
-
-        overlay.Children.Add(textBox);
-        textBox.Focus();
-        textBox.CaretIndex = textBox.Text?.Length ?? 0;
-        textBox.SelectionStart = textBox.CaretIndex;
-        textBox.SelectionEnd = textBox.CaretIndex;
-    }
-
     private void UpdateBoundsObserver()
     {
         if (_observedShape != null && _boundsHandler != null)

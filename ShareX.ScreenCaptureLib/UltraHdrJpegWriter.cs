@@ -41,6 +41,15 @@ namespace ShareX.ScreenCaptureLib
     /// </summary>
     public static class UltraHdrJpegWriter
     {
+        public static HdrGainMapData SaveFromCapture(string path, SkiaSharp.SKBitmap sdr, HdrMasterImage master,
+            float sdrWhiteNits)
+        {
+            using Bitmap baseImage = HdrBitmapInterop.ToDrawing(sdr);
+            HdrGainMapData map = HdrGainMap.ComputeFromMaster(master, baseImage, sdrWhiteNits);
+            Save(path, baseImage, map);
+            return map;
+        }
+
         private const string XmpNamespaceHeader = "http://ns.adobe.com/xap/1.0/\0";
         private const string MpfIdentifier = "MPF\0";
 

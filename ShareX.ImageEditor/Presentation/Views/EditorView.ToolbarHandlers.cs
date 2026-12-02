@@ -72,7 +72,10 @@ namespace ShareX.ImageEditor.Presentation.Views
             toolbar.TextItalicChanged += OnToolbarTextItalicChanged;
             toolbar.ShadowChanged += OnToolbarShadowChanged;
             toolbar.ShadowSettingsChanged += OnToolbarShadowSettingsChanged;
+            toolbar.ArrowRoundedCornersChanged += OnToolbarArrowRoundedCornersChanged;
+            toolbar.FreehandArrowChanged += OnToolbarFreehandArrowChanged;
             toolbar.SpeechBalloonTailChanged += OnToolbarSpeechBalloonTailChanged;
+            toolbar.SpeechBalloonAutoSizeChanged += OnToolbarSpeechBalloonAutoSizeChanged;
             toolbar.EffectEllipseChanged += OnToolbarEffectEllipseChanged;
             toolbar.FavoriteEffectsMenuRequested += OnFavoriteEffectsMenuRequested;
         }
@@ -112,7 +115,10 @@ namespace ShareX.ImageEditor.Presentation.Views
             toolbar.TextItalicChanged -= OnToolbarTextItalicChanged;
             toolbar.ShadowChanged -= OnToolbarShadowChanged;
             toolbar.ShadowSettingsChanged -= OnToolbarShadowSettingsChanged;
+            toolbar.ArrowRoundedCornersChanged -= OnToolbarArrowRoundedCornersChanged;
+            toolbar.FreehandArrowChanged -= OnToolbarFreehandArrowChanged;
             toolbar.SpeechBalloonTailChanged -= OnToolbarSpeechBalloonTailChanged;
+            toolbar.SpeechBalloonAutoSizeChanged -= OnToolbarSpeechBalloonAutoSizeChanged;
             toolbar.EffectEllipseChanged -= OnToolbarEffectEllipseChanged;
             toolbar.FavoriteEffectsMenuRequested -= OnFavoriteEffectsMenuRequested;
         }
@@ -186,7 +192,7 @@ namespace ShareX.ImageEditor.Presentation.Views
             if (DataContext is MainViewModel vm)
             {
                 vm.SelectedFontFamily = fontFamily;
-                ApplySelectedFontFamily(fontFamily);
+                ApplySelectedFontFamily(vm.SelectedFontFamily);
             }
         }
 
@@ -281,9 +287,36 @@ namespace ShareX.ImageEditor.Presentation.Views
             ApplySelectedShadowSettings();
         }
 
+        private void OnToolbarArrowRoundedCornersChanged(object? sender, bool isEnabled)
+        {
+            var selected = _selectionController.SelectedShape;
+
+            if (selected?.Tag is ArrowAnnotation arrowAnnotation && selected is global::Avalonia.Controls.Shapes.Path arrowPath)
+            {
+                arrowAnnotation.RoundedCorners = isEnabled;
+                AnnotationVisualFactory.UpdateVisualControl(arrowPath, arrowAnnotation);
+            }
+        }
+
+        private void OnToolbarFreehandArrowChanged(object? sender, bool isEnabled)
+        {
+            var selected = _selectionController.SelectedShape;
+
+            if (selected?.Tag is FreehandAnnotation freehandAnnotation && selected is global::Avalonia.Controls.Shapes.Path freehandPath)
+            {
+                freehandAnnotation.ShowArrowHead = isEnabled;
+                AnnotationVisualFactory.UpdateVisualControl(freehandPath, freehandAnnotation);
+            }
+        }
+
         private void OnToolbarSpeechBalloonTailChanged(object? sender, bool isEnabled)
         {
             ApplySelectedSpeechBalloonTail(isEnabled);
+        }
+
+        private void OnToolbarSpeechBalloonAutoSizeChanged(object? sender, bool isEnabled)
+        {
+            ApplySelectedSpeechBalloonAutoSize(isEnabled);
         }
 
         private void OnToolbarEffectEllipseChanged(object? sender, bool isEllipse)
@@ -323,11 +356,6 @@ namespace ShareX.ImageEditor.Presentation.Views
             }
         }
 
-        private void OnSidebarScrollChanged(object? sender, ScrollChangedEventArgs e)
-        {
-            // TODO: Restore sidebar scrollbar overlay logic
-        }
-
         private void OnToolbarScrollChanged(object? sender, ScrollChangedEventArgs e)
         {
             // TODO: Restore toolbar scrollbar overlay logic
@@ -360,6 +388,10 @@ namespace ShareX.ImageEditor.Presentation.Views
                     else if (selected is SpeechBalloonControl balloon)
                     {
                         balloon.InvalidateVisual();
+                    }
+                    else if (shape.Tag is MagnifyAnnotation magnifyAnnotation)
+                    {
+                        ApplyMagnifyShape(shape, magnifyAnnotation);
                     }
                     break;
                 case OutlinedTextControl textBox:
@@ -480,6 +512,10 @@ namespace ShareX.ImageEditor.Presentation.Views
             {
                 case Shape shape:
                     shape.StrokeThickness = width;
+                    if (shape.Tag is MagnifyAnnotation magnifyAnnotation)
+                    {
+                        ApplyMagnifyShape(shape, magnifyAnnotation);
+                    }
                     break;
                 case OutlinedTextControl textBox:
                     textBox.InvalidateMeasure();
@@ -688,6 +724,10 @@ namespace ShareX.ImageEditor.Presentation.Views
                     rectangle.StrokeDashArray = BorderStyleDashHelper.CreateStrokeDashArray(borderStyle);
                     rectangle.StrokeLineCap = BorderStyleDashHelper.CreateStrokeLineCap(borderStyle);
                     break;
+                case MagnifyAnnotation magnifyAnnotation:
+                    magnifyAnnotation.BorderStyle = borderStyle;
+                    ApplyMagnifyShape(selected, magnifyAnnotation);
+                    break;
                 case EllipseAnnotation ellipseAnnotation when selected is global::Avalonia.Controls.Shapes.Ellipse ellipse:
                     ellipseAnnotation.BorderStyle = borderStyle;
                     ellipse.StrokeDashArray = BorderStyleDashHelper.CreateStrokeDashArray(borderStyle);
@@ -740,7 +780,7 @@ namespace ShareX.ImageEditor.Presentation.Views
                     0,
                     255);
 
-                if (selected is SpotlightControl spotlightControl)
+                if (selected is SpotlightControl)
                 {
                     RefreshSpotlightOverlay();
                 }
@@ -763,7 +803,7 @@ namespace ShareX.ImageEditor.Presentation.Views
             if (selected?.Tag is MagnifyAnnotation magnifyAnnotation)
             {
                 magnifyAnnotation.IsEllipse = isEllipse;
-                selected.Clip = CreateEllipseClipIfNeeded(selected, isEllipse);
+                ApplyMagnifyShape(selected, magnifyAnnotation);
                 OnRequestUpdateEffect(selected);
                 _selectionController.UpdateSelectionHandles();
             }
@@ -775,22 +815,17 @@ namespace ShareX.ImageEditor.Presentation.Views
             }
         }
 
-        private static Geometry? CreateEllipseClipIfNeeded(Control control, bool isEllipse)
+        private static void ApplyMagnifyShape(Control control, MagnifyAnnotation annotation)
         {
-            if (!isEllipse)
-            {
-                return null;
-            }
-
-            double width = Math.Max(1, control.Width);
-            double height = Math.Max(1, control.Height);
+            double width = control.Width;
+            double height = control.Height;
             if (double.IsNaN(width) || double.IsNaN(height))
             {
-                width = Math.Max(1, control.Bounds.Width);
-                height = Math.Max(1, control.Bounds.Height);
+                width = control.Bounds.Width;
+                height = control.Bounds.Height;
             }
 
-            return new EllipseGeometry(new Rect(0, 0, width, height));
+            AnnotationVisualHelpers.ApplyMagnifyShape(control, annotation, width, height);
         }
 
         private void ApplySelectedShadowState(bool isEnabled)
@@ -803,17 +838,7 @@ namespace ShareX.ImageEditor.Presentation.Views
 
             annotation.ShadowEnabled = isEnabled;
 
-            if (selected is Control control)
-            {
-                if (isEnabled)
-                {
-                    control.Effect = ShareX.ImageEditor.Presentation.Helpers.ShadowEffectHelper.CreateDropShadow(annotation);
-                }
-                else
-                {
-                    control.Effect = null;
-                }
-            }
+            selected.Effect = isEnabled ? ShadowEffectHelper.CreateDropShadow(annotation) : null;
         }
 
         private void ApplySelectedShadowSettings()
@@ -835,9 +860,9 @@ namespace ShareX.ImageEditor.Presentation.Views
             annotation.ShadowOffsetX = vm.Options.ShadowOffsetX;
             annotation.ShadowOffsetY = vm.Options.ShadowOffsetY;
 
-            if (selected is Control control && annotation.ShadowEnabled)
+            if (annotation.ShadowEnabled)
             {
-                control.Effect = ShareX.ImageEditor.Presentation.Helpers.ShadowEffectHelper.CreateDropShadow(annotation);
+                selected.Effect = ShadowEffectHelper.CreateDropShadow(annotation);
             }
         }
 
@@ -847,7 +872,12 @@ namespace ShareX.ImageEditor.Presentation.Views
                 balloonControl.Annotation is SpeechBalloonAnnotation balloonAnnotation)
             {
                 balloonAnnotation.TailEnabled = isEnabled;
-                balloonControl.InvalidateVisual();
+                AnnotationVisualFactory.UpdateVisualControl(
+                    balloonControl,
+                    balloonAnnotation,
+                    AnnotationVisualMode.Persisted,
+                    _editorCore.CanvasSize.Width,
+                    _editorCore.CanvasSize.Height);
                 _selectionController.UpdateSelectionHandles();
                 return;
             }
@@ -861,77 +891,76 @@ namespace ShareX.ImageEditor.Presentation.Views
             }
         }
 
-        private void ApplySelectedTextBold(bool isBold)
+        private void ApplySelectedSpeechBalloonAutoSize(bool isEnabled)
         {
-            if (_selectionController.SelectedShape?.Tag is TextAnnotation textAnn)
+            if (_selectionController.SelectedShape is SpeechBalloonControl { Annotation: SpeechBalloonAnnotation balloonAnnotation })
             {
-                textAnn.IsBold = isBold;
-                if (_selectionController.SelectedShape is OutlinedTextControl outlinedText)
-                {
-                    outlinedText.InvalidateMeasure();
-                    outlinedText.InvalidateVisual();
-                }
+                balloonAnnotation.AutoSize = isEnabled;
 
-                if (FindActiveTextEditor(textAnn) is TextBox textEditor)
+                if (isEnabled)
                 {
-                    ApplyTextFontStyle(textEditor, textAnn.IsBold, textAnn.IsItalic);
-                }
-            }
-            else if (_selectionController.SelectedShape?.Tag is SpeechBalloonAnnotation balloonAnnotation)
-            {
-                balloonAnnotation.IsBold = isBold;
-
-                if (_selectionController.SelectedShape is SpeechBalloonControl balloonControl)
-                {
-                    balloonControl.InvalidateVisual();
-                }
-
-                if (FindActiveTextEditor(balloonAnnotation) is TextBox textEditor)
-                {
-                    ApplyTextFontStyle(textEditor, balloonAnnotation.IsBold, balloonAnnotation.IsItalic);
-                }
-            }
-            else if (_selectionController.SelectedShape?.Tag is NumberAnnotation numberAnnotation)
-            {
-                numberAnnotation.IsBold = isBold;
-
-                if (_selectionController.SelectedShape is StepControl stepControl)
-                {
-                    AnnotationVisualFactory.UpdateVisualControl(stepControl, numberAnnotation);
-                    _selectionController.UpdateSelectionHandles();
+                    _selectionController.FitSelectedSpeechBalloonToText();
+                    ScheduleAutoExpandCanvas(balloonAnnotation);
                 }
             }
         }
 
+        private void ApplySelectedTextBold(bool isBold)
+        {
+            ApplySelectedTextStyle(isBold: isBold);
+        }
+
         private void ApplySelectedTextItalic(bool isItalic)
         {
-            if (_selectionController.SelectedShape?.Tag is TextAnnotation textAnn)
-            {
-                textAnn.IsItalic = isItalic;
-                if (_selectionController.SelectedShape is OutlinedTextControl outlinedText)
-                {
-                    outlinedText.InvalidateMeasure();
-                    outlinedText.InvalidateVisual();
-                }
+            ApplySelectedTextStyle(isItalic: isItalic);
+        }
 
-                if (FindActiveTextEditor(textAnn) is TextBox textEditor)
-                {
-                    ApplyTextFontStyle(textEditor, textAnn.IsBold, textAnn.IsItalic);
-                }
+        private void ApplySelectedTextStyle(bool? isBold = null, bool? isItalic = null)
+        {
+            var selected = _selectionController.SelectedShape;
+
+            switch (selected?.Tag)
+            {
+                case TextAnnotation textAnnotation:
+                    textAnnotation.IsBold = isBold ?? textAnnotation.IsBold;
+                    textAnnotation.IsItalic = isItalic ?? textAnnotation.IsItalic;
+
+                    if (selected is OutlinedTextControl outlinedText)
+                    {
+                        outlinedText.InvalidateMeasure();
+                        outlinedText.InvalidateVisual();
+                    }
+
+                    UpdateActiveTextEditorFontStyle(textAnnotation, textAnnotation.IsBold, textAnnotation.IsItalic);
+                    break;
+                case SpeechBalloonAnnotation balloonAnnotation:
+                    balloonAnnotation.IsBold = isBold ?? balloonAnnotation.IsBold;
+                    balloonAnnotation.IsItalic = isItalic ?? balloonAnnotation.IsItalic;
+
+                    if (selected is SpeechBalloonControl balloonControl)
+                    {
+                        balloonControl.InvalidateVisual();
+                    }
+
+                    UpdateActiveTextEditorFontStyle(balloonAnnotation, balloonAnnotation.IsBold, balloonAnnotation.IsItalic);
+                    break;
+                case NumberAnnotation numberAnnotation when isBold.HasValue:
+                    numberAnnotation.IsBold = isBold.Value;
+
+                    if (selected is StepControl stepControl)
+                    {
+                        AnnotationVisualFactory.UpdateVisualControl(stepControl, numberAnnotation);
+                        _selectionController.UpdateSelectionHandles();
+                    }
+                    break;
             }
-            else if (_selectionController.SelectedShape?.Tag is SpeechBalloonAnnotation balloonAnnotation)
+        }
+
+        private void UpdateActiveTextEditorFontStyle(Annotation annotation, bool isBold, bool isItalic)
+        {
+            if (FindActiveTextEditor(annotation) is TextBox textEditor)
             {
-                balloonAnnotation.IsItalic = isItalic;
-
-                if (_selectionController.SelectedShape is SpeechBalloonControl balloonControl)
-                {
-                    balloonControl.InvalidateVisual();
-                }
-
-                if (FindActiveTextEditor(balloonAnnotation) is TextBox textEditor)
-                {
-                    ApplyTextFontStyle(textEditor, balloonAnnotation.IsBold, balloonAnnotation.IsItalic);
-                }
+                ApplyTextFontStyle(textEditor, isBold, isItalic);
             }
         }
 

@@ -214,6 +214,135 @@
   <data name="AnalyzeImageWindow_ShareX_Analyze_image" xml:space="preserve">
     <value>ShareX – Analýza obrázku</value>
   </data>
+  <data name="AnimatedGifMakerViewModel_Create_failed" xml:space="preserve">
+    <value>Vytvoření GIFu se nezdařilo: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Created" xml:space="preserve">
+    <value>Animovaný GIF byl vytvořen.</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Creating" xml:space="preserve">
+    <value>Vytváření animovaného GIFu...</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_failed" xml:space="preserve">
+    <value>Náhled se nezdařil: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_info" xml:space="preserve">
+    <value>{0} snímků • {1} ms</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_images_dialog" xml:space="preserve">
+    <value>Přidat obrázky</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_two_images_to_preview" xml:space="preserve">
+    <value>Pro náhled animace přidejte alespoň dva obrázky.</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animated_GIF_maker" xml:space="preserve">
+    <value>Tvůrce animovaných GIFů</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animation" xml:space="preserve">
+    <value>Animace</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Create_GIF" xml:space="preserve">
+    <value>Vytvořit GIF...</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Frame_delay" xml:space="preserve">
+    <value>Prodleva snímku</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_GIF_images" xml:space="preserve">
+    <value>Obrázky GIF</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Loop_animation" xml:space="preserve">
+    <value>Opakovat animaci</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Output" xml:space="preserve">
+    <value>Výstup</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Preview" xml:space="preserve">
+    <value>Náhled</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Repeat_count" xml:space="preserve">
+    <value>Počet opakování</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Save_GIF_dialog" xml:space="preserve">
+    <value>Uložit animovaný GIF</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Zero_repeats_forever" xml:space="preserve">
+    <value>0 znamená opakovat navždy.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ChooseGif" xml:space="preserve">
+    <value>Začněte otevřením nebo přetažením animovaného GIFu</value>
+  </data>
+  <data name="AnimatedGifTrimmer_CropHint" xml:space="preserve">
+    <value>Tažením v náhledu oříznete</value>
+  </data>
+  <data name="AnimatedGifTrimmer_DependentFrame" xml:space="preserve">
+    <value>Tento výřez začíná snímkem, který vyžaduje předchozí snímky. Pro bezeztrátový export vyberte jiný počáteční snímek.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Export" xml:space="preserve">
+    <value>Uložit oříznutý GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Exporting" xml:space="preserve">
+    <value>Ukládání oříznutého GIFu…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Frame" xml:space="preserve">
+    <value>Snímek {0} z {1}</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Gif" xml:space="preserve">
+    <value>Animovaný GIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_GifFiles" xml:space="preserve">
+    <value>Soubory GIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_InvalidGif" xml:space="preserve">
+    <value>Vyberte animovaný GIF s alespoň dvěma snímky.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Loading" xml:space="preserve">
+    <value>Příprava časové osy GIFu…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Lossless" xml:space="preserve">
+    <value>Bezeztrátový</value>
+  </data>
+  <data name="AnimatedGifTrimmer_NextFrame" xml:space="preserve">
+    <value>Další snímek</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Open" xml:space="preserve">
+    <value>Otevřít GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_OutputExtension" xml:space="preserve">
+    <value>Pro výstupní soubor použijte příponu .gif.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Pause" xml:space="preserve">
+    <value>Pozastavit</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Play" xml:space="preserve">
+    <value>Přehrát</value>
+  </data>
+  <data name="AnimatedGifTrimmer_PreviousFrame" xml:space="preserve">
+    <value>Předchozí snímek</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Reencode" xml:space="preserve">
+    <value>Překódování</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ResetCrop" xml:space="preserve">
+    <value>Obnovit oříznutí a velikost</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Size" xml:space="preserve">
+    <value>Výstupní velikost</value>
+  </data>
+  <data name="AnimatedGifTrimmer_SourceOverwrite" xml:space="preserve">
+    <value>Uložte oříznutý GIF pod jiným názvem nebo do jiné složky.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Timeline" xml:space="preserve">
+    <value>Časová osa GIFu a výběr ořezu</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Title" xml:space="preserve">
+    <value>ShareX - Ořezávač animovaných GIFů</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UnsupportedGif" xml:space="preserve">
+    <value>Tento GIF obsahuje grafický blok prostého textu, který bezeztrátový ořezávač nedokáže bezpečně zkopírovat.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UseReencode" xml:space="preserve">
+    <value>Tento výřez vyžaduje předchozí snímky a nelze jej uložit bezeztrátově. Vyberte režim ořezu Překódování a uložte jej znovu.</value>
+  </data>
   <data name="BackgroundRemoverViewModel_Background_removed_ms" xml:space="preserve">
     <value>Pozadí bylo odstraněno za {0} ms.</value>
   </data>
@@ -310,6 +439,18 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="BorderlessWindowWindow_Window_title" xml:space="preserve">
     <value>Název okna</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Distance" xml:space="preserve">
+    <value>Vzdálenost: {0:0.00} px | Úhel: {1:0.00}°</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Position" xml:space="preserve">
+    <value>X: {0} | Y: {1} | Vpravo: {2} | Dole: {3}</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Size" xml:space="preserve">
+    <value>Šířka: {0} px | Výška: {1} px | Plocha: {2} px | Obvod: {3} px</value>
+  </data>
+  <data name="ClassicRulerWindow_Title" xml:space="preserve">
+    <value>ShareX – Pravítko</value>
   </data>
   <data name="ClipboardViewerViewModel_Clipboard_content" xml:space="preserve">
     <value>Obsah schránky</value>
@@ -794,6 +935,102 @@ Cesta k souboru: {0}</value>
   <data name="ImageComparerWindow_Slider" xml:space="preserve">
     <value>Posuvník</value>
   </data>
+  <data name="ImageConverterService_Failed_to_encode_image" xml:space="preserve">
+    <value>Obrázek se nepodařilo zakódovat do formátu {0}.</value>
+  </data>
+  <data name="ImageConverterWindow_BMPBitDepth" xml:space="preserve">
+    <value>Bitová hloubka BMP:</value>
+  </data>
+  <data name="ImageConverterWindow_BackgroundColor" xml:space="preserve">
+    <value>Barva pozadí:</value>
+  </data>
+  <data name="ImageConverterWindow_Convert_images" xml:space="preserve">
+    <value>Převést obrázky</value>
+  </data>
+  <data name="ImageConverterWindow_FileNameTemplate" xml:space="preserve">
+    <value>Šablona názvu souboru:</value>
+  </data>
+  <data name="ImageConverterWindow_Image_converter" xml:space="preserve">
+    <value>Převodník obrázků</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling" xml:space="preserve">
+    <value>Podvzorkování barev JPEG:</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (menší soubory)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (vyvážené)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (plné barevné rozlišení)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>4:4:4 zachovává více barevných detailů kolem textu a ostrých hran, ale obvykle vytváří větší soubory.</value>
+  </data>
+  <data name="ImageConverterWindow_OutputFormat" xml:space="preserve">
+    <value>Výstupní formát:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGBitDepth" xml:space="preserve">
+    <value>Bitová hloubka PNG:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = bez komprese, 1 = nejrychlejší, 9 = nejmenší soubory. Všechny úrovně jsou bezeztrátové.</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>Úroveň komprese PNG:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilter" xml:space="preserve">
+    <value>Filtr PNG:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>Automaticky (všechny filtry)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAverage" xml:space="preserve">
+    <value>Průměr (vlevo a nahoře)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterNone" xml:space="preserve">
+    <value>Bez filtrování</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth (predikce)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub (pixel vlevo)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up (pixel nahoře)</value>
+  </data>
+  <data name="ImageConverterWindow_Quality" xml:space="preserve">
+    <value>Kvalita:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>Úsilí při kompresi:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>Nižší hodnoty zrychlují kódování. Vyšší hodnoty vytvářejí menší soubory. Všechny hodnoty zachovávají kvalitu obrazu.</value>
+  </data>
+  <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
+    <value>Bezeztrátový</value>
+  </data>
+  <data name="ImageResizerWindow_Fill" xml:space="preserve">
+    <value>Vyplnit</value>
+  </data>
+  <data name="ImageResizerWindow_Fit" xml:space="preserve">
+    <value>Přizpůsobit</value>
+  </data>
+  <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
+    <value>Měnič velikosti obrázků</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
+    <value>Změnit velikost obrázku</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
+    <value>Režim změny velikosti</value>
+  </data>
+  <data name="ImageResizerWindow_Stretch" xml:space="preserve">
+    <value>Roztáhnout</value>
+  </data>
   <data name="ImageSplitterViewModel_Grid_size" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
@@ -886,6 +1123,33 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="ImageThumbnailerWindow_filename_th" xml:space="preserve">
     <value>$filename_th</value>
+  </data>
+  <data name="ImageWatermarkWindow_Apply_watermark" xml:space="preserve">
+    <value>Použít vodoznak</value>
+  </data>
+  <data name="ImageWatermarkWindow_Font_size" xml:space="preserve">
+    <value>Velikost písma</value>
+  </data>
+  <data name="ImageWatermarkWindow_Image_watermark" xml:space="preserve">
+    <value>Vodoznak obrázku</value>
+  </data>
+  <data name="ImageWatermarkWindow_Margin" xml:space="preserve">
+    <value>Okraj</value>
+  </data>
+  <data name="ImageWatermarkWindow_Position" xml:space="preserve">
+    <value>Pozice</value>
+  </data>
+  <data name="ImageWatermarkWindow_Rotation" xml:space="preserve">
+    <value>Otočení</value>
+  </data>
+  <data name="ImageWatermarkWindow_Scale" xml:space="preserve">
+    <value>Měřítko</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark" xml:space="preserve">
+    <value>Vodoznak</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark_type" xml:space="preserve">
+    <value>Typ vodoznaku</value>
   </data>
   <data name="IndexerHtml_File_count" xml:space="preserve">
     <value>Počet souborů: {0:n0}</value>
@@ -1180,6 +1444,84 @@ Cesta k souboru: {0}</value>
   <data name="MonitorTestWindow_Speed" xml:space="preserve">
     <value>Rychlost</value>
   </data>
+  <data name="MouseHighlighter_AlwaysColor" xml:space="preserve">
+    <value>Vždy zvýraznit barvu:</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColorHelp" xml:space="preserve">
+    <value>Chcete-li zakázat trvalé zvýraznění, použijte průhlednou barvu.</value>
+  </data>
+  <data name="MouseHighlighter_AutoActivate" xml:space="preserve">
+    <value>Automaticky aktivovat při spuštění ShareX</value>
+  </data>
+  <data name="MouseHighlighter_Circle" xml:space="preserve">
+    <value>Zvýraznění kruhu</value>
+  </data>
+  <data name="MouseHighlighter_FadeDelay" xml:space="preserve">
+    <value>Zpoždění slábnutí (ms):</value>
+  </data>
+  <data name="MouseHighlighter_FadeDuration" xml:space="preserve">
+    <value>Doba prolínání (ms):</value>
+  </data>
+  <data name="MouseHighlighter_FollowCursor" xml:space="preserve">
+    <value>Při držení tlačítka sledujte kurzor</value>
+  </data>
+  <data name="MouseHighlighter_KeepAfterRecording" xml:space="preserve">
+    <value>Po nahrávání pokračujte ve zvýrazňování</value>
+  </data>
+  <data name="MouseHighlighter_MiddleColor" xml:space="preserve">
+    <value>Barva prostředního tlačítka:</value>
+  </data>
+  <data name="MouseHighlighter_MiddleReleaseCrosshairs" xml:space="preserve">
+    <value>Zobrazit zaměřovací kříž při uvolnění prostředního tlačítka</value>
+  </data>
+  <data name="MouseHighlighter_Mode" xml:space="preserve">
+    <value>Režim zvýraznění:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryColor" xml:space="preserve">
+    <value>Barva primárního tlačítka:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryReleaseCrosshairs" xml:space="preserve">
+    <value>Ukázat zaměřovací kříž při uvolnění primárního tlačítka</value>
+  </data>
+  <data name="MouseHighlighter_Radius" xml:space="preserve">
+    <value>Poloměr (px):</value>
+  </data>
+  <data name="MouseHighlighter_RecordingHelp" xml:space="preserve">
+    <value>Chcete-li zvýraznit kliknutí v nahrávkách, povolte možnost zvýraznění myši v Nastavení úlohy → Zachytit → Záznam obrazovky.</value>
+  </data>
+  <data name="MouseHighlighter_ReleaseCrosshairs" xml:space="preserve">
+    <value>Ukázat zaměřovací kříž při uvolnění sekundárního tlačítka</value>
+  </data>
+  <data name="MouseHighlighter_Ripple" xml:space="preserve">
+    <value>Zvlnění</value>
+  </data>
+  <data name="MouseHighlighter_RippleDuration" xml:space="preserve">
+    <value>Trvání zvlnění (ms):</value>
+  </data>
+  <data name="MouseHighlighter_RippleIntensity" xml:space="preserve">
+    <value>Intenzita zvlnění:</value>
+  </data>
+  <data name="MouseHighlighter_RippleSize" xml:space="preserve">
+    <value>Velikost zvlnění (px):</value>
+  </data>
+  <data name="MouseHighlighter_SecondaryColor" xml:space="preserve">
+    <value>Barva sekundárního tlačítka:</value>
+  </data>
+  <data name="MouseHighlighter_Start" xml:space="preserve">
+    <value>Začněte zvýrazňovat</value>
+  </data>
+  <data name="MouseHighlighter_StartFailed" xml:space="preserve">
+    <value>Nelze spustit zvýraznění myší.</value>
+  </data>
+  <data name="MouseHighlighter_Stop" xml:space="preserve">
+    <value>Přestaňte zvýrazňovat</value>
+  </data>
+  <data name="MouseHighlighter_StopAfterRecording" xml:space="preserve">
+    <value>Zastavte zvýraznění, když se nahrávání zastaví</value>
+  </data>
+  <data name="MouseHighlighter_Title" xml:space="preserve">
+    <value>Zvýrazňovač myši</value>
+  </data>
   <data name="NetworkMonitorProbe_Endpoint_failed" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
@@ -1285,12 +1627,6 @@ Cesta k souboru: {0}</value>
   <data name="NetworkMonitorWindow_Target" xml:space="preserve">
     <value>Cíl</value>
   </data>
-  <data name="OCRHelper_Language_unavailable" xml:space="preserve">
-    <value>Jazyk {0} není v tomto systému pro OCR dostupný.</value>
-  </data>
-  <data name="OCRHelper_Requires_Windows_version" xml:space="preserve">
-    <value>Optické rozpoznávání znaků je dostupné pouze ve Windows verze {0} nebo novější.</value>
-  </data>
   <data name="OCROptions_Bing" xml:space="preserve">
     <value>Bing</value>
   </data>
@@ -1318,6 +1654,9 @@ Cesta k souboru: {0}</value>
   <data name="OCRWindow_Close_after_opening" xml:space="preserve">
     <value>Po otevření zavřít</value>
   </data>
+  <data name="OCRWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Zkopírováno do schránky</value>
+  </data>
   <data name="OCRWindow_Copy_all" xml:space="preserve">
     <value>Kopírovat vše</value>
   </data>
@@ -1327,23 +1666,17 @@ Cesta k souboru: {0}</value>
   <data name="OCRWindow_Edit_services" xml:space="preserve">
     <value>Upravit služby</value>
   </data>
-  <data name="OCRWindow_Language" xml:space="preserve">
-    <value>Jazyk</value>
-  </data>
   <data name="OCRWindow_Name" xml:space="preserve">
     <value>Název</value>
   </data>
   <data name="OCRWindow_New" xml:space="preserve">
     <value>Nová</value>
   </data>
-  <data name="OCRWindow_OCR_help" xml:space="preserve">
-    <value>Nápověda k OCR</value>
+  <data name="OCRWindow_No_text_found" xml:space="preserve">
+    <value>Nebyl nalezen žádný text</value>
   </data>
   <data name="OCRWindow_Open_service" xml:space="preserve">
     <value>Otevřít službu...</value>
-  </data>
-  <data name="OCRWindow_Recognition" xml:space="preserve">
-    <value>Rozpoznávání</value>
   </data>
   <data name="OCRWindow_Remove" xml:space="preserve">
     <value>Odebrat</value>
@@ -1353,9 +1686,6 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="OCRWindow_Result" xml:space="preserve">
     <value>Výsledek</value>
-  </data>
-  <data name="OCRWindow_Scale_factor" xml:space="preserve">
-    <value>Měřítko</value>
   </data>
   <data name="OCRWindow_Select_a_service" xml:space="preserve">
     <value>Vyberte službu</value>
@@ -1369,8 +1699,8 @@ Cesta k souboru: {0}</value>
   <data name="OCRWindow_Select_region" xml:space="preserve">
     <value>Vybrat oblast...</value>
   </data>
-  <data name="OCRWindow_Services" xml:space="preserve">
-    <value>Služby</value>
+  <data name="OCRWindow_Separate_paragraphs" xml:space="preserve">
+    <value>Oddělit odstavce</value>
   </data>
   <data name="OCRWindow_ShareX_Optical_character_recognition" xml:space="preserve">
     <value>ShareX – Optické rozpoznávání znaků</value>
@@ -1606,11 +1936,119 @@ Cesta k souboru: {0}</value>
   <data name="QRCodeWindow_px" xml:space="preserve">
     <value>px</value>
   </data>
+  <data name="RemoteStorageBrowser_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="RemoteStorageBrowser_CopyUrl" xml:space="preserve">
+    <value>Kopírovat adresu URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreateFolder" xml:space="preserve">
+    <value>Vytvořit složku...</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreatedFolder" xml:space="preserve">
+    <value>Složka „{0}“ byla vytvořena.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Delete" xml:space="preserve">
+    <value>Odstranit...</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFileConfirmation" xml:space="preserve">
+    <value>Odstranit soubor „{0}“?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFolderConfirmation" xml:space="preserve">
+    <value>Odstranit složku „{0}“?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation" xml:space="preserve">
+    <value>Složka „{0}“ není prázdná. Odstranit ji i s veškerým obsahem? Tuto akci nelze vrátit zpět.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Deleted" xml:space="preserve">
+    <value>Položka „{0}“ byla odstraněna.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Download" xml:space="preserve">
+    <value>Stáhnout...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Downloaded" xml:space="preserve">
+    <value>Soubor „{0}“ byl stažen.</value>
+  </data>
+  <data name="RemoteStorageBrowser_DropFilesToUpload" xml:space="preserve">
+    <value>Přetáhněte soubory do této složky a nahrajte je</value>
+  </data>
+  <data name="RemoteStorageBrowser_EmptyFolder" xml:space="preserve">
+    <value>Tato složka je prázdná.</value>
+  </data>
+  <data name="RemoteStorageBrowser_ItemCount" xml:space="preserve">
+    <value>{0} souborů, {1} složek • celkem {2}</value>
+  </data>
+  <data name="RemoteStorageBrowser_Loading" xml:space="preserve">
+    <value>Načítání...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Location" xml:space="preserve">
+    <value>Umístění:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Modified" xml:space="preserve">
+    <value>Změněno</value>
+  </data>
+  <data name="RemoteStorageBrowser_Name" xml:space="preserve">
+    <value>Název</value>
+  </data>
+  <data name="RemoteStorageBrowser_NameAlreadyExists" xml:space="preserve">
+    <value>Položka s názvem „{0}“ již existuje.</value>
+  </data>
+  <data name="RemoteStorageBrowser_NewFolder" xml:space="preserve">
+    <value>Nová složka</value>
+  </data>
+  <data name="RemoteStorageBrowser_NoMatchingItems" xml:space="preserve">
+    <value>Žádné odpovídající položky.</value>
+  </data>
+  <data name="RemoteStorageBrowser_OpenUrl" xml:space="preserve">
+    <value>Otevřít adresu URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_OperationFailed" xml:space="preserve">
+    <value>Operace vzdáleného úložiště se nezdařila.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Provider" xml:space="preserve">
+    <value>Poskytovatel:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Refresh" xml:space="preserve">
+    <value>Obnovit</value>
+  </data>
+  <data name="RemoteStorageBrowser_Rename" xml:space="preserve">
+    <value>Přejmenovat...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Renamed" xml:space="preserve">
+    <value>Položka „{0}“ byla přejmenována na „{1}“.</value>
+  </data>
+  <data name="RemoteStorageBrowser_SaveDownloadedFile" xml:space="preserve">
+    <value>Uložit stažený soubor</value>
+  </data>
+  <data name="RemoteStorageBrowser_SearchCurrentFolder" xml:space="preserve">
+    <value>Prohledat aktuální složku...</value>
+  </data>
+  <data name="RemoteStorageBrowser_SelectFilesToUpload" xml:space="preserve">
+    <value>Vyberte soubory k nahrání</value>
+  </data>
+  <data name="RemoteStorageBrowser_Size" xml:space="preserve">
+    <value>Velikost</value>
+  </data>
+  <data name="RemoteStorageBrowser_Title" xml:space="preserve">
+    <value>Prohlížeč vzdáleného úložiště</value>
+  </data>
+  <data name="RemoteStorageBrowser_Up" xml:space="preserve">
+    <value>Nahoru</value>
+  </data>
+  <data name="RemoteStorageBrowser_Upload" xml:space="preserve">
+    <value>Nahrát...</value>
+  </data>
+  <data name="RemoteStorageBrowser_UploadedFiles" xml:space="preserve">
+    <value>Nahráno souborů: {0}.</value>
+  </data>
+  <data name="RemoteStorageBrowser_View" xml:space="preserve">
+    <value>Zobrazit</value>
+  </data>
   <data name="RulerOverlayControl_Tolerance" xml:space="preserve">
     <value>Tolerance: {0}%</value>
   </data>
   <data name="RulerWindow_ShareX_Ruler" xml:space="preserve">
-    <value>ShareX – Pravítko</value>
+    <value>ShareX – Měření</value>
   </data>
   <data name="VideoConverterViewModel_Choose_video" xml:space="preserve">
     <value>Začněte výběrem videa.</value>
@@ -1654,6 +2092,9 @@ Cesta k souboru: {0}</value>
   <data name="VideoConverterViewModel_Stopping" xml:space="preserve">
     <value>Převod se zastavuje...</value>
   </data>
+  <data name="VideoConverterWindow_Average_bitrate" xml:space="preserve">
+    <value>Průměrný datový tok</value>
+  </data>
   <data name="VideoConverterWindow_Browse" xml:space="preserve">
     <value>Procházet...</value>
   </data>
@@ -1672,6 +2113,9 @@ Cesta k souboru: {0}</value>
   <data name="VideoConverterWindow_File_name" xml:space="preserve">
     <value>Název souboru</value>
   </data>
+  <data name="VideoConverterWindow_File_size" xml:space="preserve">
+    <value>Velikost souboru</value>
+  </data>
   <data name="VideoConverterWindow_Folder" xml:space="preserve">
     <value>Složka</value>
   </data>
@@ -1689,6 +2133,12 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="VideoConverterWindow_Quality" xml:space="preserve">
     <value>Kvalita</value>
+  </data>
+  <data name="VideoConverterWindow_Resolution" xml:space="preserve">
+    <value>Rozlišení</value>
+  </data>
+  <data name="VideoConverterWindow_Result" xml:space="preserve">
+    <value>Výsledek</value>
   </data>
   <data name="VideoConverterWindow_ShareX_Video_Converter" xml:space="preserve">
     <value>ShareX – Převodník videa</value>
@@ -1719,6 +2169,30 @@ Cesta k souboru: {0}</value>
   </data>
   <data name="VideoConverterWindow_video_output" xml:space="preserve">
     <value>vystup-videa</value>
+  </data>
+  <data name="VideoPlayer_ExitFullscreen" xml:space="preserve">
+    <value>Ukončit režim celé obrazovky</value>
+  </data>
+  <data name="VideoPlayer_Fullscreen" xml:space="preserve">
+    <value>Celá obrazovka</value>
+  </data>
+  <data name="VideoPlayer_Loading" xml:space="preserve">
+    <value>Načítání videa...</value>
+  </data>
+  <data name="VideoPlayer_Mute" xml:space="preserve">
+    <value>Ztlumit</value>
+  </data>
+  <data name="VideoPlayer_Seek" xml:space="preserve">
+    <value>Pozice přehrávání</value>
+  </data>
+  <data name="VideoPlayer_Title" xml:space="preserve">
+    <value>ShareX - Přehrávač videa</value>
+  </data>
+  <data name="VideoPlayer_Unmute" xml:space="preserve">
+    <value>Zapnout zvuk</value>
+  </data>
+  <data name="VideoPlayer_Volume" xml:space="preserve">
+    <value>Hlasitost přehrávání</value>
   </data>
   <data name="VideoThumbnailerViewModel_Custom_folder" xml:space="preserve">
     <value>Vlastní složka</value>
@@ -1816,8 +2290,8 @@ Cesta k souboru: {0}</value>
   <data name="VideoThumbnailerWindow_Video_files" xml:space="preserve">
     <value>Soubory videa</value>
   </data>
-  <data name="VideoTrimmer_CachedPreview" xml:space="preserve">
-    <value>Přibližný náhled z mezipaměti • po pozastavení se zpřesní</value>
+  <data name="VideoTrimmer_AllFiles" xml:space="preserve">
+    <value>Všechny soubory (*.*)</value>
   </data>
   <data name="VideoTrimmer_Cancel" xml:space="preserve">
     <value>Zrušit</value>
@@ -1846,23 +2320,14 @@ Cesta k souboru: {0}</value>
   <data name="VideoTrimmer_Exporting" xml:space="preserve">
     <value>Ukládání oříznutého videa…</value>
   </data>
-  <data name="VideoTrimmer_FrameAt" xml:space="preserve">
-    <value>Náhled poblíž {0} • bez přehrávání zvuku</value>
-  </data>
   <data name="VideoTrimmer_InvalidVideo" xml:space="preserve">
     <value>Vyberte video se známou konečnou délkou.</value>
-  </data>
-  <data name="VideoTrimmer_KeyboardHint" xml:space="preserve">
-    <value>Ořez proveďte přetažením úchytů nebo kliknutím změňte pozici. Vlevo/Vpravo: posun. Shift: 1 sekunda. I/O: nastavit začátek/konec. Home/End: přejít na hranice výběru.</value>
   </data>
   <data name="VideoTrimmer_Loading" xml:space="preserve">
     <value>Příprava náhledů časové osy…</value>
   </data>
   <data name="VideoTrimmer_Lossless" xml:space="preserve">
-    <value>Bezeztrátový (rychlý)</value>
-  </data>
-  <data name="VideoTrimmer_NoFrame" xml:space="preserve">
-    <value>Na této pozici není k dispozici žádný náhledový snímek.</value>
+    <value>Bezeztrátový</value>
   </data>
   <data name="VideoTrimmer_Open" xml:space="preserve">
     <value>Otevřít video…</value>
@@ -1870,29 +2335,20 @@ Cesta k souboru: {0}</value>
   <data name="VideoTrimmer_OutputExtension" xml:space="preserve">
     <value>Pro tento režim exportu použijte příponu {0}.</value>
   </data>
-  <data name="VideoTrimmer_Position" xml:space="preserve">
-    <value>Pozice (sekundy)</value>
+  <data name="VideoTrimmer_PlaybackError" xml:space="preserve">
+    <value>Windows nemohl přehrát toto video. Ověřte, že Windows podporuje jeho formát a že jsou nainstalovány mediální součásti Windows. {0}</value>
   </data>
   <data name="VideoTrimmer_Precise" xml:space="preserve">
-    <value>Přesný (překódování)</value>
+    <value>Překódování</value>
   </data>
   <data name="VideoTrimmer_PreciseHint" xml:space="preserve">
     <value>Překóduje do H.264 / AAC MP4 pro přesné body střihu.</value>
-  </data>
-  <data name="VideoTrimmer_PreviewHint" xml:space="preserve">
-    <value>Náhled statického snímku • bez přehrávání zvuku</value>
-  </data>
-  <data name="VideoTrimmer_Ready" xml:space="preserve">
-    <value>Přetažením úchytů vyberte část, kterou chcete zachovat.</value>
   </data>
   <data name="VideoTrimmer_Reset" xml:space="preserve">
     <value>Obnovit výběr</value>
   </data>
   <data name="VideoTrimmer_Saved" xml:space="preserve">
     <value>Uloženo: {0}</value>
-  </data>
-  <data name="VideoTrimmer_SeekHint" xml:space="preserve">
-    <value>Šipky: 0,1 s • Shift: 1 s</value>
   </data>
   <data name="VideoTrimmer_Selection" xml:space="preserve">
     <value>Zachovat {0}</value>
@@ -1907,7 +2363,7 @@ Cesta k souboru: {0}</value>
     <value>Zobrazit výstupní složku...</value>
   </data>
   <data name="VideoTrimmer_SourceOverwrite" xml:space="preserve">
-    <value>Vyberte jiný výstupní soubor. Zdrojové video nelze přepsat.</value>
+    <value>Oříznuté video nemůže nahradit původní video. Uložte ho pod jiným názvem souboru nebo do jiné složky.</value>
   </data>
   <data name="VideoTrimmer_Start" xml:space="preserve">
     <value>Začátek:</value>

@@ -27,6 +27,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
+using ShareX.AvaloniaUI.Theming;
 using System.ComponentModel;
 
 namespace ShareX.Tools;
@@ -95,7 +96,7 @@ public sealed class VideoTrimmerTimeline : Control
                 double cropWidth = Math.Min(bitmap.Size.Width, bitmap.Size.Height * cellWidth / TrackHeight);
                 double cropHeight = Math.Min(bitmap.Size.Height, bitmap.Size.Width * TrackHeight / cellWidth);
                 Rect source = new((bitmap.Size.Width - cropWidth) / 2, (bitmap.Size.Height - cropHeight) / 2, cropWidth, cropHeight);
-                context.DrawImage(bitmap, source, new Rect(Inset + i * cellWidth, TrackTop, cellWidth, TrackHeight));
+                context.DrawImage(bitmap, source, new Rect(X(model.Thumbnails[i].Position), TrackTop, cellWidth, TrackHeight));
             }
 
             IBrush shade = new SolidColorBrush(Color.FromArgb(180, 0, 0, 0));
@@ -103,13 +104,20 @@ public sealed class VideoTrimmerTimeline : Control
             context.DrawRectangle(shade, null, new Rect(X(model.End), TrackTop, X(model.Duration) - X(model.End), TrackHeight));
         }
 
+        // The frame and handles sit on the thumbnails, so outline them with the accent's halo color to keep them
+        // visible over any frame content, and draw the grip in the readable color on the accent.
+        Color accentColor = AccentPalette.GetBrushColor(Accent) ?? Colors.DodgerBlue;
+        IBrush halo = new SolidColorBrush(AccentPalette.GetHaloColor(accentColor));
+        IPen gripPen = new Pen(new SolidColorBrush(AccentPalette.GetTextColorOn(accentColor)), 2);
         double left = X(model.Start);
         double right = X(model.End);
-        context.DrawRectangle(null, new Pen(Accent, 2), new Rect(left, TrackTop - 1, right - left, TrackHeight + 2), 4, 4);
+        Rect frame = new(left, TrackTop - 1, right - left, TrackHeight + 2);
+        context.DrawRectangle(null, new Pen(halo, 4), frame, 4, 4);
+        context.DrawRectangle(null, new Pen(Accent, 2), frame, 4, 4);
         foreach (double x in new[] { left, right })
         {
-            context.DrawRectangle(Accent, null, new Rect(x - 5, TrackTop - 3, 10, TrackHeight + 6), 3, 3);
-            context.DrawLine(new Pen(Brushes.White, 2), new Point(x, TrackTop + 16), new Point(x, TrackBottom - 16));
+            context.DrawRectangle(Accent, new Pen(halo, 1), new Rect(x - 5, TrackTop - 3, 10, TrackHeight + 6), 3, 3);
+            context.DrawLine(gripPen, new Point(x, TrackTop + 16), new Point(x, TrackBottom - 16));
         }
 
         double playhead = X(model.Position);
@@ -176,6 +184,9 @@ public sealed class VideoTrimmerTimeline : Control
             case Key.End: model.Position = model.End; break;
             case Key.I: model.SetStartCommand.Execute(null); break;
             case Key.O: model.SetEndCommand.Execute(null); break;
+            case Key.Space: model.TogglePlayCommand.Execute(null); break;
+            case Key.OemComma: model.StepBackwardCommand.Execute(null); break;
+            case Key.OemPeriod: model.StepForwardCommand.Execute(null); break;
             default: return;
         }
         e.Handled = true;

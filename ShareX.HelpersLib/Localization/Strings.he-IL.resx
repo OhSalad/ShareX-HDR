@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>זהה טקסט (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>פתח בעורך התמונות</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>בצע פעולות</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>התחלה</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>זהה אוטומטית</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24 ביט</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32 ביט</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>מקו</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>הורדת קבצים</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>חתימה דיגיטלית לא חוקית</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Windows לא הצליח לאמת חתימה דיגיטלית חוקית עבור תוכנית ההתקנה שהורדה. ייתכן שהקובץ שונה או שאינו תוכנית התקנה רשמית של ShareX.
+
+האם עדיין ברצונך להפעיל אותו?</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - הורדת קבצים</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>אירעה שגיאה בלתי צפויה.</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>העתק</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>גזור</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>מחק</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>הדבק</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>בצע שוב</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>בחר הכל</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>בטל</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>שגיאת FFmpeg</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>שגיאה בשינוי שם הקובץ:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>כימות מסתגל עם 256 צבעים</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>מכונן Octree ב-16 צבעים</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>גוון: {0:0.0}°, רוויה: {1:0.0}%, בהירות: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>בחר קובץ</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>בחר תיקייה</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>לא ניתן ליצור תיקייה.</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>נתח תמונה</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>כלי חיתוך GIF מונפש</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>צילום מסך אוטומטי</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>מסיר רקע</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>חלון ללא מסגרת</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>העלה</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>סרגל</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>צילום מלוח הגזירה</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>משווה תמונות</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>ממיר תמונות</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>עורך תמונה</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>אפקטים לתמונה</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>כלי לשינוי גודל תמונה</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>מפצל תמונה</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>מציג תמונה</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>סימן מים לתמונה</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>מאנדקס תיקייה</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>בדיקת מסך</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>החלף את סימון העכבר</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>מנטר רשת</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>השהה את הקלטת המסך</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>עורך צילומים</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>הצמד למסך</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>הצמד למסך (מהמסך)</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>עורך פיקסלים</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>צלם את כל המסך</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>צלם אזור</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>צלם אזור (שקוף)</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>סרגל</value>
+    <value>מדידה</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>בוחר צבעי מסך</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>וידאו תמונה ממוזערת</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>גוזם וידאו</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>שירות העלאת תמונות מותאמת אישית</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>קובצי תמונה</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>למטה</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>צד</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>אוטומטי</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>הסתר</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>הצג</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>פתיחת תמונה</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>צלם אזור אחרון</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>צלם אזור נבחר</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>אל תעשה דבר</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>החלף סוג כלי</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>שינוי גודל זכוכית המגדלת</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>שינוי זום של זכוכית המגדלת</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>מחשב</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>אוטומטי</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>תצוגת רשימה</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>תצוגת תמונות ממוזערות</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>שירות העלאת טקסט מותאם אישית</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>העלה קובץ</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>הצג הפעיל</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>הצג הראשי</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google Lens</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>פיתוח</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>טרום-הפצה</value>

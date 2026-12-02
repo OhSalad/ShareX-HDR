@@ -94,6 +94,9 @@
   <data name="AfterCaptureTasks_DoOCR" xml:space="preserve">
     <value>पाठ पहचानें (OCR)</value>
   </data>
+  <data name="AfterCaptureTasks_OpenInPhotoEditor" xml:space="preserve">
+    <value>फ़ोटो संपादक में खोलें</value>
+  </data>
   <data name="AfterCaptureTasks_PerformActions" xml:space="preserve">
     <value>क्रियाएँ निष्पादित करें</value>
   </data>
@@ -165,6 +168,15 @@
   </data>
   <data name="ArrowHeadDirection_Start" xml:space="preserve">
     <value>आरंभ करें</value>
+  </data>
+  <data name="BMPBitDepth_Automatic" xml:space="preserve">
+    <value>स्वतः पहचानें</value>
+  </data>
+  <data name="BMPBitDepth_Bit24" xml:space="preserve">
+    <value>24 बिट</value>
+  </data>
+  <data name="BMPBitDepth_Bit32" xml:space="preserve">
+    <value>32 बिट</value>
   </data>
   <data name="BorderStyle_Dash" xml:space="preserve">
     <value>डैश</value>
@@ -427,6 +439,14 @@
   <data name="DownloaderWindow_Heading" xml:space="preserve">
     <value>फ़ाइल डाउनलोडर</value>
   </data>
+  <data name="DownloaderWindow_InvalidSignatureTitle" xml:space="preserve">
+    <value>अमान्य डिजिटल हस्ताक्षर</value>
+  </data>
+  <data name="DownloaderWindow_InvalidSignatureWarning" xml:space="preserve">
+    <value>Windows डाउनलोड किए गए इंस्टॉलर के लिए मान्य डिजिटल हस्ताक्षर सत्यापित नहीं कर सका। हो सकता है कि फ़ाइल में बदलाव किया गया हो या यह आधिकारिक ShareX इंस्टॉलर न हो।
+
+क्या आप फिर भी इसे चलाना चाहते हैं?</value>
+  </data>
   <data name="DownloaderWindow_Title" xml:space="preserve">
     <value>ShareX - फ़ाइल डाउनलोडर</value>
   </data>
@@ -490,27 +510,6 @@
   <data name="ErrorWindow_Unexpected_error" xml:space="preserve">
     <value>एक अनपेक्षित त्रुटि हुई।</value>
   </data>
-  <data name="Extensions_AddContextMenu_Copy" xml:space="preserve">
-    <value>कॉपी करें</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Cut" xml:space="preserve">
-    <value>काटें</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Delete" xml:space="preserve">
-    <value>हटाएँ</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Paste" xml:space="preserve">
-    <value>चिपकाएँ</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Redo" xml:space="preserve">
-    <value>फिर से करें</value>
-  </data>
-  <data name="Extensions_AddContextMenu_SelectAll" xml:space="preserve">
-    <value>सभी चुनें</value>
-  </data>
-  <data name="Extensions_AddContextMenu_Undo" xml:space="preserve">
-    <value>पूर्ववत करें</value>
-  </data>
   <data name="FFmpegCLIManager_Error_title" xml:space="preserve">
     <value>FFmpeg त्रुटि</value>
   </data>
@@ -538,6 +537,9 @@
   <data name="FileHelpers_Rename_file_error" xml:space="preserve">
     <value>फ़ाइल का नाम बदलने में त्रुटि:</value>
   </data>
+  <data name="GIFQuality_Adaptive" xml:space="preserve">
+    <value>अनुकूली क्वांटाइज़र, 256 रंग</value>
+  </data>
   <data name="GIFQuality_Bit4" xml:space="preserve">
     <value>ऑक्ट्री क्वांटाइज़र 16 रंग</value>
   </data>
@@ -552,12 +554,6 @@
   </data>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>रंगत: {0:0.0}°, संतृप्ति: {1:0.0}%, चमक: {2:0.0}%</value>
-  </data>
-  <data name="Helpers_BrowseFile_Choose_file" xml:space="preserve">
-    <value>फ़ाइल चुनें</value>
-  </data>
-  <data name="Helpers_BrowseFolder_Choose_folder" xml:space="preserve">
-    <value>फ़ोल्डर चुनें</value>
   </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>निर्देशिका नहीं बनाई जा सकी।</value>
@@ -619,8 +615,14 @@
   <data name="HotkeyType_AnalyzeImage" xml:space="preserve">
     <value>छवि का विश्लेषण करें</value>
   </data>
+  <data name="HotkeyType_AnimatedGifTrimmer" xml:space="preserve">
+    <value>एनिमेटेड GIF ट्रिमर</value>
+  </data>
   <data name="HotkeyType_AutoCapture" xml:space="preserve">
     <value>स्वचालित कैप्चर</value>
+  </data>
+  <data name="HotkeyType_BackgroundRemover" xml:space="preserve">
+    <value>पृष्ठभूमि हटाने वाला</value>
   </data>
   <data name="HotkeyType_BorderlessWindow" xml:space="preserve">
     <value>किनारारहित विंडो</value>
@@ -639,6 +641,9 @@
   </data>
   <data name="HotkeyType_Category_Upload" xml:space="preserve">
     <value>अपलोड करें</value>
+  </data>
+  <data name="HotkeyType_ClassicRuler" xml:space="preserve">
+    <value>मापनी</value>
   </data>
   <data name="HotkeyType_ClipboardUpload" xml:space="preserve">
     <value>क्लिपबोर्ड से अपलोड करें</value>
@@ -688,11 +693,17 @@
   <data name="HotkeyType_ImageComparer" xml:space="preserve">
     <value>छवि तुलनाकर्ता</value>
   </data>
+  <data name="HotkeyType_ImageConverter" xml:space="preserve">
+    <value>छवि रूपांतरक</value>
+  </data>
   <data name="HotkeyType_ImageEditor" xml:space="preserve">
     <value>छवि संपादक</value>
   </data>
   <data name="HotkeyType_ImageEffects" xml:space="preserve">
     <value>छवि प्रभाव</value>
+  </data>
+  <data name="HotkeyType_ImageResizer" xml:space="preserve">
+    <value>छवि आकार परिवर्तक</value>
   </data>
   <data name="HotkeyType_ImageSplitter" xml:space="preserve">
     <value>छवि विभाजक</value>
@@ -702,6 +713,9 @@
   </data>
   <data name="HotkeyType_ImageViewer" xml:space="preserve">
     <value>छवि दर्शक</value>
+  </data>
+  <data name="HotkeyType_ImageWatermark" xml:space="preserve">
+    <value>छवि वॉटरमार्क</value>
   </data>
   <data name="HotkeyType_IndexFolder" xml:space="preserve">
     <value>निर्देशिका अनुक्रमक</value>
@@ -717,6 +731,9 @@
   </data>
   <data name="HotkeyType_MonitorTest" xml:space="preserve">
     <value>मॉनिटर परीक्षण</value>
+  </data>
+  <data name="HotkeyType_MouseHighlighter" xml:space="preserve">
+    <value>माउस हाइलाइटर टॉगल करें</value>
   </data>
   <data name="HotkeyType_NetworkMonitor" xml:space="preserve">
     <value>नेटवर्क मॉनिटर</value>
@@ -742,6 +759,9 @@
   <data name="HotkeyType_PauseScreenRecording" xml:space="preserve">
     <value>स्क्रीन रिकॉर्डिंग रोकें</value>
   </data>
+  <data name="HotkeyType_PhotoEditor" xml:space="preserve">
+    <value>फ़ोटो संपादक</value>
+  </data>
   <data name="HotkeyType_PinToScreen" xml:space="preserve">
     <value>स्क्रीन पर पिन करें</value>
   </data>
@@ -756,6 +776,9 @@
   </data>
   <data name="HotkeyType_PinToScreenFromScreen" xml:space="preserve">
     <value>स्क्रीन पर पिन करें (स्क्रीन से)</value>
+  </data>
+  <data name="HotkeyType_PixelEditor" xml:space="preserve">
+    <value>पिक्सेल संपादक</value>
   </data>
   <data name="HotkeyType_PrintScreen" xml:space="preserve">
     <value>पूरी स्क्रीन कैप्चर करें</value>
@@ -772,8 +795,11 @@
   <data name="HotkeyType_RectangleRegion" xml:space="preserve">
     <value>क्षेत्र कैप्चर करें</value>
   </data>
+  <data name="HotkeyType_RectangleTransparent" xml:space="preserve">
+    <value>क्षेत्र कैप्चर करें (पारदर्शी)</value>
+  </data>
   <data name="HotkeyType_Ruler" xml:space="preserve">
-    <value>मापनी</value>
+    <value>मापन</value>
   </data>
   <data name="HotkeyType_ScreenColorPicker" xml:space="preserve">
     <value>स्क्रीन रंग चयनकर्ता</value>
@@ -841,6 +867,9 @@
   <data name="HotkeyType_VideoThumbnailer" xml:space="preserve">
     <value>वीडियो थंबनेल निर्माता</value>
   </data>
+  <data name="HotkeyType_VideoTrimmer" xml:space="preserve">
+    <value>वीडियो ट्रिमर</value>
+  </data>
   <data name="ImageDestination_CustomImageUploader" xml:space="preserve">
     <value>अनुकूलित छवि अपलोडर</value>
   </data>
@@ -849,6 +878,21 @@
   </data>
   <data name="ImageHelpers_Image_files" xml:space="preserve">
     <value>छवि फ़ाइलें</value>
+  </data>
+  <data name="ImagePreviewLocation_Bottom" xml:space="preserve">
+    <value>नीचे</value>
+  </data>
+  <data name="ImagePreviewLocation_Side" xml:space="preserve">
+    <value>बगल में</value>
+  </data>
+  <data name="ImagePreviewVisibility_Automatic" xml:space="preserve">
+    <value>स्वचालित</value>
+  </data>
+  <data name="ImagePreviewVisibility_Hide" xml:space="preserve">
+    <value>छिपाएँ</value>
+  </data>
+  <data name="ImagePreviewVisibility_Show" xml:space="preserve">
+    <value>दिखाएँ</value>
   </data>
   <data name="ImageViewerWindow_Open_image" xml:space="preserve">
     <value>छवि खोलें</value>
@@ -1060,6 +1104,9 @@
   <data name="RegionCaptureAction_CaptureLastRegion" xml:space="preserve">
     <value>पिछला क्षेत्र कैप्चर करें</value>
   </data>
+  <data name="RegionCaptureAction_CaptureSelection" xml:space="preserve">
+    <value>चयनित क्षेत्र कैप्चर करें</value>
+  </data>
   <data name="RegionCaptureAction_None" xml:space="preserve">
     <value>कुछ न करें</value>
   </data>
@@ -1071,6 +1118,12 @@
   </data>
   <data name="RegionCaptureAction_SwapToolType" xml:space="preserve">
     <value>टूल प्रकार बदलें</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Resize" xml:space="preserve">
+    <value>आवर्धक का आकार बदलें</value>
+  </data>
+  <data name="RegionCaptureMagnifierScrollAction_Zoom" xml:space="preserve">
+    <value>आवर्धक ज़ूम करें</value>
   </data>
   <data name="ReplCodeMenuCategory_Computer" xml:space="preserve">
     <value>कंप्यूटर</value>
@@ -1204,6 +1257,12 @@
   <data name="SupportedLanguage_Automatic" xml:space="preserve">
     <value>स्वचालित</value>
   </data>
+  <data name="TaskViewMode_ListView" xml:space="preserve">
+    <value>सूची दृश्य</value>
+  </data>
+  <data name="TaskViewMode_ThumbnailView" xml:space="preserve">
+    <value>थंबनेल दृश्य</value>
+  </data>
   <data name="TextDestination_CustomTextUploader" xml:space="preserve">
     <value>अनुकूलित पाठ अपलोडर</value>
   </data>
@@ -1273,6 +1332,12 @@
   <data name="ToastClickAction_Upload" xml:space="preserve">
     <value>फ़ाइल अपलोड करें</value>
   </data>
+  <data name="ToastWindowMonitor_ActiveMonitor" xml:space="preserve">
+    <value>सक्रिय मॉनिटर</value>
+  </data>
+  <data name="ToastWindowMonitor_PrimaryMonitor" xml:space="preserve">
+    <value>प्राथमिक मॉनिटर</value>
+  </data>
   <data name="Translator_ASCII" xml:space="preserve">
     <value>ASCII</value>
   </data>
@@ -1302,9 +1367,6 @@
   </data>
   <data name="URLSharingServices_GoogleImageSearch" xml:space="preserve">
     <value>Google Lens</value>
-  </data>
-  <data name="UpdateChannel_Dev" xml:space="preserve">
-    <value>डेवलपमेंट</value>
   </data>
   <data name="UpdateChannel_PreRelease" xml:space="preserve">
     <value>पूर्व-रिलीज़</value>

@@ -513,6 +513,8 @@ namespace ShareX.UploadersLib.Localization
 
         public static string DestinationSettings_Public_profile => ResourceManager.GetString("DestinationSettings_Public_profile", resourceCulture) ?? string.Empty;
 
+        public static string DestinationSettings_Remote_storage_browser => ResourceManager.GetString("DestinationSettings_Remote_storage_browser", resourceCulture) ?? string.Empty;
+
         public static string DestinationSettings_Refresh => ResourceManager.GetString("DestinationSettings_Refresh", resourceCulture) ?? string.Empty;
 
         public static string DestinationSettings_Refresh_albums => ResourceManager.GetString("DestinationSettings_Refresh_albums", resourceCulture) ?? string.Empty;
@@ -792,26 +794,6 @@ namespace ShareX.UploadersLib.Localization
         public static string Puush_Connection_error => ResourceManager.GetString("Puush_Connection_error", resourceCulture) ?? string.Empty;
 
         public static string Puush_Insufficient_account_storage => ResourceManager.GetString("Puush_Insufficient_account_storage", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Cancel => ResourceManager.GetString("PuushLoginWindow_Cancel", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Email => ResourceManager.GetString("PuushLoginWindow_Email", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Enter_both_your_email_and_password => ResourceManager.GetString("PuushLoginWindow_Enter_both_your_email_and_password", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Forgotten_password => ResourceManager.GetString("PuushLoginWindow_Forgotten_password", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Logging_in => ResourceManager.GetString("PuushLoginWindow_Logging_in", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Login => ResourceManager.GetString("PuushLoginWindow_Login", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Login_failed => ResourceManager.GetString("PuushLoginWindow_Login_failed", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_name_example_com => ResourceManager.GetString("PuushLoginWindow_name_example_com", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_Password => ResourceManager.GetString("PuushLoginWindow_Password", resourceCulture) ?? string.Empty;
-
-        public static string PuushLoginWindow_ShareX_puush_login => ResourceManager.GetString("PuushLoginWindow_ShareX_puush_login", resourceCulture) ?? string.Empty;
 
         public static string ResponseWindow_Copy_deletion_URL => ResourceManager.GetString("ResponseWindow_Copy_deletion_URL", resourceCulture) ?? string.Empty;
 

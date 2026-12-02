@@ -30,6 +30,7 @@ using System.Drawing;
 using System.IO;
 using System.Text;
 using System.Threading;
+using Image = SkiaSharp.SKBitmap;
 
 namespace ShareX.ScreenCaptureLib
 {
@@ -286,22 +287,11 @@ namespace ShareX.ScreenCaptureLib
             }
         }
 
-        private void RecordUsingTimedFrameCapture(Action<Bitmap> writeFrame)
-        {
-            RecordUsingTimedFrameCapture(() =>
-            {
-                using (Bitmap bmp = screenshot.CaptureRectangle(CaptureRectangle))
-                {
-                    writeFrame(bmp);
-                }
-            });
-        }
-
         private void RecordUsingCache()
         {
             try
             {
-                RecordUsingTimedFrameCapture(bmp => imgCache.AddImageAsync((Image)bmp.Clone()));
+                RecordUsingTimedFrameCapture(() => imgCache.AddImageAsync(screenshot.CaptureRectangle(CaptureRectangle)));
             }
             finally
             {

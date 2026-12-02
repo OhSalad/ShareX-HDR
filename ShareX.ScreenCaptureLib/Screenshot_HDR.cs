@@ -60,7 +60,6 @@ namespace ShareX.ScreenCaptureLib
     public partial class Screenshot
     {
         public HdrCaptureMode HdrCaptureMode { get; set; } = HdrCaptureMode.Off;
-        public bool CaptureHDREnabled { get; set; } = false;
         public HdrTonemapMode HdrTonemapMode { get; set; } = HdrTonemapMode.Auto;
         public float HdrExposure { get; set; } = HdrTonemap.ExposureDefault;
 
@@ -82,25 +81,10 @@ namespace ShareX.ScreenCaptureLib
 
         public HdrMasterImage LastHdrMaster { get; private set; }
 
-        [ThreadStatic]
-        private static HdrMasterImage PendingHdrMaster;
-
         public HdrMasterImage TakeLastHdrMaster()
         {
             HdrMasterImage master = LastHdrMaster;
             LastHdrMaster = null;
-            if (ReferenceEquals(PendingHdrMaster, master))
-            {
-                PendingHdrMaster = null;
-            }
-
-            return master;
-        }
-
-        public static HdrMasterImage ConsumePendingHdrMaster()
-        {
-            HdrMasterImage master = PendingHdrMaster;
-            PendingHdrMaster = null;
             return master;
         }
 
@@ -524,7 +508,7 @@ namespace ShareX.ScreenCaptureLib
         /// all outputs, capturing each intersecting monitor, and compositing the
         /// results onto a single bitmap.
         /// </summary>
-        public Bitmap CaptureRectangleHDR(Rectangle rect)
+        private Bitmap CaptureRectangleHDR(Rectangle rect)
         {
             CaptureHdrGate.Wait();
             try
@@ -555,7 +539,6 @@ namespace ShareX.ScreenCaptureLib
         {
             EnsureDuplicationCache();
             LastHdrMaster = null;
-            PendingHdrMaster = null;
 
             try
             {
@@ -743,7 +726,6 @@ namespace ShareX.ScreenCaptureLib
                 {
                     master.MasteringDisplay = bestMastering;
                 }
-                PendingHdrMaster = master;
                 DebugHelper.WriteLine($"HDR: Composite output {result.Width}x{result.Height}" +
                     (master != null ? $", HDR master MaxCLL={master.MaxCLL:0.#}" : ""));
                 return result;
@@ -1488,19 +1470,19 @@ namespace ShareX.ScreenCaptureLib
 
             try
             {
-                // Use GDI BitBlt to capture the SDR region. CaptureRectangleNative
-                // uses virtual desktop coordinates, which is exactly what we have.
-                using (Bitmap sdrCapture = CaptureRectangleNative(intersection, false))
+                using SkiaSharp.SKBitmap screen = CaptureRectangleGDI(NativeMethods.GetDesktopWindow(), intersection, false);
+                if (screen == null)
                 {
-                    if (sdrCapture == null) return false;
-
-                    using (Graphics g = Graphics.FromImage(composite))
-                    {
-                        g.DrawImageUnscaled(sdrCapture, dstX, dstY);
-                    }
-
-                    master?.WriteFromSdrBitmap(sdrCapture, dstX, dstY, sdrWhiteNits);
+                    return false;
                 }
+
+                using Bitmap sdrCapture = HdrBitmapInterop.ToDrawing(screen);
+                using (Graphics graphics = Graphics.FromImage(composite))
+                {
+                    graphics.DrawImageUnscaled(sdrCapture, dstX, dstY);
+                }
+
+                master?.WriteFromSdrBitmap(sdrCapture, dstX, dstY, sdrWhiteNits);
 
                 DebugHelper.WriteLine($"HDR: SDR output captured via GDI ({intersection.Width}x{intersection.Height})");
                 return true;

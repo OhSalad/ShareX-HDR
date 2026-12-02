@@ -304,11 +304,23 @@
   <data name="FFmpegOptionsWindow_No_devices_found" xml:space="preserve">
     <value>לא נמצאו התקני DirectShow. לכידת שולחן העבודה מוכנה.</value>
   </data>
+  <data name="FFmpegOptionsWindow_None" xml:space="preserve">
+    <value>ללא</value>
+  </data>
   <data name="FFmpegOptionsWindow_One_device_found" xml:space="preserve">
     <value>נמצא התקן DirectShow אחד ({0}).</value>
   </data>
+  <data name="FFmpegOptionsWindow_Palette_diff" xml:space="preserve">
+    <value>רק אזורים שהשתנו</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_full" xml:space="preserve">
+    <value>פריים מלא</value>
+  </data>
   <data name="FFmpegOptionsWindow_Palette_mode" xml:space="preserve">
     <value>מצב לוח צבעים</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_single" xml:space="preserve">
+    <value>כל פריים בנפרד</value>
   </data>
   <data name="FFmpegOptionsWindow_Path_to_ffmpeg" xml:space="preserve">
     <value>נתיב אל ffmpeg.exe</value>
@@ -370,6 +382,12 @@
   <data name="FFmpegOptionsWindow_Slow_presets_warning" xml:space="preserve">
     <value>הגדרות איטיות עלולות לגרום להשמטת מסגרות במהלך הקלטת מסך. מומלץ לבחור «fast» או מהיר יותר.</value>
   </data>
+  <data name="FFmpegOptionsWindow_Source_DDA" xml:space="preserve">
+    <value>לכידת שולחן העבודה (Desktop Duplication API)</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Source_GDI" xml:space="preserve">
+    <value>לכידת שולחן העבודה (GDI)</value>
+  </data>
   <data name="FFmpegOptionsWindow_Sources" xml:space="preserve">
     <value>מקורות</value>
   </data>
@@ -412,8 +430,17 @@
   <data name="Pause" xml:space="preserve">
     <value>השהה</value>
   </data>
-  <data name="RegionCaptureWindow_RectangleRegionTab" xml:space="preserve">
-    <value>צלם אזור (Tab)</value>
+  <data name="RegionCaptureWindow_EllipseRegion" xml:space="preserve">
+    <value>אזור אליפסה</value>
+  </data>
+  <data name="RegionCaptureWindow_FreehandRegion" xml:space="preserve">
+    <value>אזור ביד חופשית</value>
+  </data>
+  <data name="RegionCaptureWindow_MoveToolbar" xml:space="preserve">
+    <value>גרור כדי להזיז את סרגל הכלים, לחץ פעמיים כדי לאפס את מיקומו</value>
+  </data>
+  <data name="RegionCaptureWindow_RectangleRegion" xml:space="preserve">
+    <value>צלם אזור</value>
   </data>
   <data name="Resume" xml:space="preserve">
     <value>המשך</value>

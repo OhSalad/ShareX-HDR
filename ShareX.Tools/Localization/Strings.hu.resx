@@ -214,11 +214,141 @@
   <data name="AnalyzeImageWindow_ShareX_Analyze_image" xml:space="preserve">
     <value>ShareX – Képelemzés</value>
   </data>
+  <data name="AnimatedGifMakerViewModel_Create_failed" xml:space="preserve">
+    <value>A GIF létrehozása sikertelen: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Created" xml:space="preserve">
+    <value>Az animált GIF elkészült.</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Creating" xml:space="preserve">
+    <value>Animált GIF létrehozása...</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_failed" xml:space="preserve">
+    <value>Az előnézet sikertelen: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_info" xml:space="preserve">
+    <value>{0} képkocka • {1} ms</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_images_dialog" xml:space="preserve">
+    <value>Képek hozzáadása</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_two_images_to_preview" xml:space="preserve">
+    <value>Az animáció előnézetéhez adjon hozzá legalább két képet.</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animated_GIF_maker" xml:space="preserve">
+    <value>Animált GIF készítő</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animation" xml:space="preserve">
+    <value>Animáció</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Create_GIF" xml:space="preserve">
+    <value>GIF létrehozása...</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Frame_delay" xml:space="preserve">
+    <value>Képkocka késleltetése</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_GIF_images" xml:space="preserve">
+    <value>GIF-képek</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Loop_animation" xml:space="preserve">
+    <value>Animáció ismétlése</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Output" xml:space="preserve">
+    <value>Kimenet</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Preview" xml:space="preserve">
+    <value>Előnézet</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Repeat_count" xml:space="preserve">
+    <value>Ismétlések száma</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Save_GIF_dialog" xml:space="preserve">
+    <value>Animált GIF mentése</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Zero_repeats_forever" xml:space="preserve">
+    <value>A 0 végtelen ismétlést jelent.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ChooseGif" xml:space="preserve">
+    <value>A kezdéshez nyisson meg vagy húzzon ide egy animált GIF-et</value>
+  </data>
+  <data name="AnimatedGifTrimmer_CropHint" xml:space="preserve">
+    <value>Húzzon az előnézeten a körülvágáshoz</value>
+  </data>
+  <data name="AnimatedGifTrimmer_DependentFrame" xml:space="preserve">
+    <value>Ez a vágás olyan képkockával kezdődik, amelyhez korábbi képkockák szükségesek. Válasszon másik kezdő képkockát a veszteségmentes exportáláshoz.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Export" xml:space="preserve">
+    <value>Vágott GIF mentése…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Exporting" xml:space="preserve">
+    <value>Vágott GIF mentése folyamatban…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Frame" xml:space="preserve">
+    <value>Képkocka: {0} / {1}</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Gif" xml:space="preserve">
+    <value>Animált GIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_GifFiles" xml:space="preserve">
+    <value>GIF-fájlok</value>
+  </data>
+  <data name="AnimatedGifTrimmer_InvalidGif" xml:space="preserve">
+    <value>Válasszon legalább két képkockát tartalmazó animált GIF-et.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Loading" xml:space="preserve">
+    <value>A GIF idővonalának előkészítése…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Lossless" xml:space="preserve">
+    <value>Veszteségmentes</value>
+  </data>
+  <data name="AnimatedGifTrimmer_NextFrame" xml:space="preserve">
+    <value>Következő képkocka</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Open" xml:space="preserve">
+    <value>GIF megnyitása…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_OutputExtension" xml:space="preserve">
+    <value>Használja a .gif kiterjesztést a kimeneti fájlhoz.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Pause" xml:space="preserve">
+    <value>Szünet</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Play" xml:space="preserve">
+    <value>Lejátszás</value>
+  </data>
+  <data name="AnimatedGifTrimmer_PreviousFrame" xml:space="preserve">
+    <value>Előző képkocka</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Reencode" xml:space="preserve">
+    <value>Újrakódolás</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ResetCrop" xml:space="preserve">
+    <value>Körülvágás és méret visszaállítása</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Size" xml:space="preserve">
+    <value>Kimeneti méret</value>
+  </data>
+  <data name="AnimatedGifTrimmer_SourceOverwrite" xml:space="preserve">
+    <value>Mentse a vágott GIF-et más fájlnévvel vagy másik mappába.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Timeline" xml:space="preserve">
+    <value>GIF-idővonal és vágási kijelölés</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Title" xml:space="preserve">
+    <value>ShareX - Animált GIF-vágó</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UnsupportedGif" xml:space="preserve">
+    <value>Ez a GIF egyszerű szöveges grafikai blokkot tartalmaz, amelyet a veszteségmentes vágó nem tud biztonságosan másolni.</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UseReencode" xml:space="preserve">
+    <value>Ehhez a vágáshoz korábbi képkockák szükségesek, ezért nem menthető veszteségmentesen. Válassza az Újrakódolás vágási módot, és mentse újra.</value>
+  </data>
   <data name="BackgroundRemoverViewModel_Background_removed_ms" xml:space="preserve">
     <value>A háttér eltávolítása {0} ms alatt megtörtént.</value>
   </data>
   <data name="BackgroundRemoverViewModel_Image_saved_file_path" xml:space="preserve">
-    <value>A kép mentve.\nFájl elérési útja: {0}</value>
+    <value>A kép mentve.
+Fájl elérési útja: {0}</value>
   </data>
   <data name="BackgroundRemoverViewModel_Select_image_dialog" xml:space="preserve">
     <value>Kép kiválasztása</value>
@@ -310,6 +440,18 @@
   <data name="BorderlessWindowWindow_Window_title" xml:space="preserve">
     <value>Ablak címe</value>
   </data>
+  <data name="ClassicRulerOverlayControl_Distance" xml:space="preserve">
+    <value>Távolság: {0:0.00} px | Szög: {1:0.00}°</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Position" xml:space="preserve">
+    <value>X: {0} | Y: {1} | Jobb: {2} | Alsó: {3}</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Size" xml:space="preserve">
+    <value>Szélesség: {0} px | Magasság: {1} px | Terület: {2} px | Kerület: {3} px</value>
+  </data>
+  <data name="ClassicRulerWindow_Title" xml:space="preserve">
+    <value>ShareX – Vonalzó</value>
+  </data>
   <data name="ClipboardViewerViewModel_Clipboard_content" xml:space="preserve">
     <value>Vágólap tartalma</value>
   </data>
@@ -329,7 +471,9 @@
     <value>1 formátum</value>
   </data>
   <data name="ClipboardViewerViewModel_Preview_failed" xml:space="preserve">
-    <value>Ez a vágólapformátum nem jeleníthető meg előnézetben.\n\n{0}</value>
+    <value>Ez a vágólapformátum nem jeleníthető meg előnézetben.
+
+{0}</value>
   </data>
   <data name="ClipboardViewerViewModel_Preview_unavailable" xml:space="preserve">
     <value>Az előnézet nem érhető el</value>
@@ -341,7 +485,8 @@
     <value>Szöveg  |  {0:N0} karakter</value>
   </data>
   <data name="ClipboardViewerViewModel_Unable_read_clipboard" xml:space="preserve">
-    <value>A vágólap nem olvasható\n{0}</value>
+    <value>A vágólap nem olvasható
+{0}</value>
   </data>
   <data name="ClipboardViewerWindow_Clear" xml:space="preserve">
     <value>Törlés</value>
@@ -790,6 +935,102 @@
   <data name="ImageComparerWindow_Slider" xml:space="preserve">
     <value>Csúszka</value>
   </data>
+  <data name="ImageConverterService_Failed_to_encode_image" xml:space="preserve">
+    <value>Nem sikerült a képet {0} formátumba kódolni.</value>
+  </data>
+  <data name="ImageConverterWindow_BMPBitDepth" xml:space="preserve">
+    <value>BMP bitmélység:</value>
+  </data>
+  <data name="ImageConverterWindow_BackgroundColor" xml:space="preserve">
+    <value>Háttérszín:</value>
+  </data>
+  <data name="ImageConverterWindow_Convert_images" xml:space="preserve">
+    <value>Képek átalakítása</value>
+  </data>
+  <data name="ImageConverterWindow_FileNameTemplate" xml:space="preserve">
+    <value>Fájlnévsablon:</value>
+  </data>
+  <data name="ImageConverterWindow_Image_converter" xml:space="preserve">
+    <value>Képkonvertáló</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling" xml:space="preserve">
+    <value>JPEG szín-alulmintavételezés:</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (kisebb fájlok)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (kiegyensúlyozott)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (teljes színfelbontás)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>A 4:4:4 több színrészletet őriz meg a szöveg és az éles szélek körül, de általában nagyobb fájlokat eredményez.</value>
+  </data>
+  <data name="ImageConverterWindow_OutputFormat" xml:space="preserve">
+    <value>Kimeneti formátum:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGBitDepth" xml:space="preserve">
+    <value>PNG bitmélység:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = nincs tömörítés, 1 = leggyorsabb, 9 = legkisebb fájlok. Minden szint veszteségmentes.</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>PNG tömörítési szint:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilter" xml:space="preserve">
+    <value>PNG-szűrő:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>Automatikus (minden szűrő)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAverage" xml:space="preserve">
+    <value>Átlag (balra és fent)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterNone" xml:space="preserve">
+    <value>Nincs szűrés</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth (becslés)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub (bal oldali képpont)</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up (felső képpont)</value>
+  </data>
+  <data name="ImageConverterWindow_Quality" xml:space="preserve">
+    <value>Minőség:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>Tömörítési erőfeszítés:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>Az alacsonyabb értékek gyorsabb kódolást eredményeznek. A magasabb értékek kisebb fájlokat hoznak létre. Minden érték megőrzi a képminőséget.</value>
+  </data>
+  <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
+    <value>Veszteségmentes</value>
+  </data>
+  <data name="ImageResizerWindow_Fill" xml:space="preserve">
+    <value>Kitöltés</value>
+  </data>
+  <data name="ImageResizerWindow_Fit" xml:space="preserve">
+    <value>Illesztés</value>
+  </data>
+  <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
+    <value>Képátméretező</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
+    <value>Kép átméretezése</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
+    <value>Átméretezési mód</value>
+  </data>
+  <data name="ImageResizerWindow_Stretch" xml:space="preserve">
+    <value>Nyújtás</value>
+  </data>
   <data name="ImageSplitterViewModel_Grid_size" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
@@ -882,6 +1123,33 @@
   </data>
   <data name="ImageThumbnailerWindow_filename_th" xml:space="preserve">
     <value>$filename_th</value>
+  </data>
+  <data name="ImageWatermarkWindow_Apply_watermark" xml:space="preserve">
+    <value>Vízjel alkalmazása</value>
+  </data>
+  <data name="ImageWatermarkWindow_Font_size" xml:space="preserve">
+    <value>Betűméret</value>
+  </data>
+  <data name="ImageWatermarkWindow_Image_watermark" xml:space="preserve">
+    <value>Képvízjel</value>
+  </data>
+  <data name="ImageWatermarkWindow_Margin" xml:space="preserve">
+    <value>Margó</value>
+  </data>
+  <data name="ImageWatermarkWindow_Position" xml:space="preserve">
+    <value>Pozíció</value>
+  </data>
+  <data name="ImageWatermarkWindow_Rotation" xml:space="preserve">
+    <value>Forgatás</value>
+  </data>
+  <data name="ImageWatermarkWindow_Scale" xml:space="preserve">
+    <value>Méretezés</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark" xml:space="preserve">
+    <value>Vízjel</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark_type" xml:space="preserve">
+    <value>Vízjel típusa</value>
   </data>
   <data name="IndexerHtml_File_count" xml:space="preserve">
     <value>{0:n0} fájl</value>
@@ -1079,10 +1347,12 @@
     <value>{0:N0} címke</value>
   </data>
   <data name="MetadataViewModel_Unable_read" xml:space="preserve">
-    <value>A metaadatok nem olvashatók\n{0}</value>
+    <value>A metaadatok nem olvashatók
+{0}</value>
   </data>
   <data name="MetadataViewModel_Unable_strip" xml:space="preserve">
-    <value>A metaadatok nem távolíthatók el\n{0}</value>
+    <value>A metaadatok nem távolíthatók el
+{0}</value>
   </data>
   <data name="MetadataViewModel_Window_title" xml:space="preserve">
     <value>ShareX – Metaadatok</value>
@@ -1173,6 +1443,84 @@
   </data>
   <data name="MonitorTestWindow_Speed" xml:space="preserve">
     <value>Sebesség</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColor" xml:space="preserve">
+    <value>Mindig emelje ki a színt:</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColorHelp" xml:space="preserve">
+    <value>Használjon átlátszó színt a tartós kiemelés letiltásához.</value>
+  </data>
+  <data name="MouseHighlighter_AutoActivate" xml:space="preserve">
+    <value>Automatikus aktiválás, amikor a ShareX elindul</value>
+  </data>
+  <data name="MouseHighlighter_Circle" xml:space="preserve">
+    <value>Kör kiemelése</value>
+  </data>
+  <data name="MouseHighlighter_FadeDelay" xml:space="preserve">
+    <value>Halványítási késleltetés (ms):</value>
+  </data>
+  <data name="MouseHighlighter_FadeDuration" xml:space="preserve">
+    <value>Eltűnési időtartam (ms):</value>
+  </data>
+  <data name="MouseHighlighter_FollowCursor" xml:space="preserve">
+    <value>Kövesse a kurzort, miközben lenyomva tartja a gombot</value>
+  </data>
+  <data name="MouseHighlighter_KeepAfterRecording" xml:space="preserve">
+    <value>Folytassa a kiemelést a felvétel után</value>
+  </data>
+  <data name="MouseHighlighter_MiddleColor" xml:space="preserve">
+    <value>Középső gomb színe:</value>
+  </data>
+  <data name="MouseHighlighter_MiddleReleaseCrosshairs" xml:space="preserve">
+    <value>Szálkereszt megjelenítése a középső gomb felengedésekor</value>
+  </data>
+  <data name="MouseHighlighter_Mode" xml:space="preserve">
+    <value>Kiemelés mód:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryColor" xml:space="preserve">
+    <value>A gomb elsődleges színe:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryReleaseCrosshairs" xml:space="preserve">
+    <value>Szálkereszt megjelenítése az elsődleges gomb elengedésekor</value>
+  </data>
+  <data name="MouseHighlighter_Radius" xml:space="preserve">
+    <value>Sugár (px):</value>
+  </data>
+  <data name="MouseHighlighter_RecordingHelp" xml:space="preserve">
+    <value>A felvételeken lévő kattintások kiemeléséhez engedélyezze az egérkiemelő opciót a Feladatbeállítások → Rögzítés → Képernyőrögzítő menüpontban.</value>
+  </data>
+  <data name="MouseHighlighter_ReleaseCrosshairs" xml:space="preserve">
+    <value>Szálkereszt megjelenítése a másodlagos gomb kioldásakor</value>
+  </data>
+  <data name="MouseHighlighter_Ripple" xml:space="preserve">
+    <value>Hullám</value>
+  </data>
+  <data name="MouseHighlighter_RippleDuration" xml:space="preserve">
+    <value>A hullámzás időtartama (ms):</value>
+  </data>
+  <data name="MouseHighlighter_RippleIntensity" xml:space="preserve">
+    <value>A hullámzás intenzitása:</value>
+  </data>
+  <data name="MouseHighlighter_RippleSize" xml:space="preserve">
+    <value>Hullámozás mérete (px):</value>
+  </data>
+  <data name="MouseHighlighter_SecondaryColor" xml:space="preserve">
+    <value>Másodlagos gomb színe:</value>
+  </data>
+  <data name="MouseHighlighter_Start" xml:space="preserve">
+    <value>Kezdje el a kiemelést</value>
+  </data>
+  <data name="MouseHighlighter_StartFailed" xml:space="preserve">
+    <value>Nem sikerült elindítani az egérkiemelést.</value>
+  </data>
+  <data name="MouseHighlighter_Stop" xml:space="preserve">
+    <value>Hagyd abba a kiemelést</value>
+  </data>
+  <data name="MouseHighlighter_StopAfterRecording" xml:space="preserve">
+    <value>A kiemelés leállítása, ha a felvétel leáll</value>
+  </data>
+  <data name="MouseHighlighter_Title" xml:space="preserve">
+    <value>Egér kiemelő</value>
   </data>
   <data name="NetworkMonitorProbe_Endpoint_failed" xml:space="preserve">
     <value>{0}: {1}</value>
@@ -1279,12 +1627,6 @@
   <data name="NetworkMonitorWindow_Target" xml:space="preserve">
     <value>Cél</value>
   </data>
-  <data name="OCRHelper_Language_unavailable" xml:space="preserve">
-    <value>A(z) {0} nyelv nem érhető el OCR-hez ezen a rendszeren.</value>
-  </data>
-  <data name="OCRHelper_Requires_Windows_version" xml:space="preserve">
-    <value>Az optikai karakterfelismerés csak a Windows {0} vagy újabb verzióján érhető el.</value>
-  </data>
   <data name="OCROptions_Bing" xml:space="preserve">
     <value>Bing</value>
   </data>
@@ -1312,6 +1654,9 @@
   <data name="OCRWindow_Close_after_opening" xml:space="preserve">
     <value>Bezárás megnyitás után</value>
   </data>
+  <data name="OCRWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>Vágólapra másolva</value>
+  </data>
   <data name="OCRWindow_Copy_all" xml:space="preserve">
     <value>Összes másolása</value>
   </data>
@@ -1321,23 +1666,17 @@
   <data name="OCRWindow_Edit_services" xml:space="preserve">
     <value>Szolgáltatások szerkesztése</value>
   </data>
-  <data name="OCRWindow_Language" xml:space="preserve">
-    <value>Nyelv</value>
-  </data>
   <data name="OCRWindow_Name" xml:space="preserve">
     <value>Név</value>
   </data>
   <data name="OCRWindow_New" xml:space="preserve">
     <value>Új</value>
   </data>
-  <data name="OCRWindow_OCR_help" xml:space="preserve">
-    <value>OCR-súgó</value>
+  <data name="OCRWindow_No_text_found" xml:space="preserve">
+    <value>Nem található szöveg</value>
   </data>
   <data name="OCRWindow_Open_service" xml:space="preserve">
     <value>Szolgáltatás megnyitása...</value>
-  </data>
-  <data name="OCRWindow_Recognition" xml:space="preserve">
-    <value>Felismerés</value>
   </data>
   <data name="OCRWindow_Remove" xml:space="preserve">
     <value>Eltávolítás</value>
@@ -1347,9 +1686,6 @@
   </data>
   <data name="OCRWindow_Result" xml:space="preserve">
     <value>Eredmény</value>
-  </data>
-  <data name="OCRWindow_Scale_factor" xml:space="preserve">
-    <value>Méretezési tényező</value>
   </data>
   <data name="OCRWindow_Select_a_service" xml:space="preserve">
     <value>Szolgáltatás kiválasztása</value>
@@ -1363,8 +1699,8 @@
   <data name="OCRWindow_Select_region" xml:space="preserve">
     <value>Terület kijelölése...</value>
   </data>
-  <data name="OCRWindow_Services" xml:space="preserve">
-    <value>Szolgáltatások</value>
+  <data name="OCRWindow_Separate_paragraphs" xml:space="preserve">
+    <value>Bekezdések elválasztása</value>
   </data>
   <data name="OCRWindow_ShareX_Optical_character_recognition" xml:space="preserve">
     <value>ShareX – Optikai karakterfelismerés</value>
@@ -1600,11 +1936,119 @@
   <data name="QRCodeWindow_px" xml:space="preserve">
     <value>px</value>
   </data>
+  <data name="RemoteStorageBrowser_Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="RemoteStorageBrowser_CopyUrl" xml:space="preserve">
+    <value>URL másolása</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreateFolder" xml:space="preserve">
+    <value>Mappa létrehozása...</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreatedFolder" xml:space="preserve">
+    <value>A(z) „{0}” mappa létrehozva.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Delete" xml:space="preserve">
+    <value>Törlés...</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFileConfirmation" xml:space="preserve">
+    <value>Törli a(z) „{0}” fájlt?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFolderConfirmation" xml:space="preserve">
+    <value>Törli a(z) „{0}” mappát?</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation" xml:space="preserve">
+    <value>A(z) „{0}” mappa nem üres. Törli a teljes tartalmával együtt? Ez a művelet nem vonható vissza.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Deleted" xml:space="preserve">
+    <value>A(z) „{0}” törölve.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Download" xml:space="preserve">
+    <value>Letöltés...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Downloaded" xml:space="preserve">
+    <value>A(z) „{0}” letöltve.</value>
+  </data>
+  <data name="RemoteStorageBrowser_DropFilesToUpload" xml:space="preserve">
+    <value>Húzza ide a mappába feltöltendő fájlokat</value>
+  </data>
+  <data name="RemoteStorageBrowser_EmptyFolder" xml:space="preserve">
+    <value>Ez a mappa üres.</value>
+  </data>
+  <data name="RemoteStorageBrowser_ItemCount" xml:space="preserve">
+    <value>{0} fájl, {1} mappa • összesen {2}</value>
+  </data>
+  <data name="RemoteStorageBrowser_Loading" xml:space="preserve">
+    <value>Betöltés...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Location" xml:space="preserve">
+    <value>Hely:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Modified" xml:space="preserve">
+    <value>Módosítva</value>
+  </data>
+  <data name="RemoteStorageBrowser_Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="RemoteStorageBrowser_NameAlreadyExists" xml:space="preserve">
+    <value>Már létezik „{0}” nevű elem.</value>
+  </data>
+  <data name="RemoteStorageBrowser_NewFolder" xml:space="preserve">
+    <value>Új mappa</value>
+  </data>
+  <data name="RemoteStorageBrowser_NoMatchingItems" xml:space="preserve">
+    <value>Nincs egyező elem.</value>
+  </data>
+  <data name="RemoteStorageBrowser_OpenUrl" xml:space="preserve">
+    <value>Megnyitás URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_OperationFailed" xml:space="preserve">
+    <value>A távoli tárhely művelete sikertelen.</value>
+  </data>
+  <data name="RemoteStorageBrowser_Provider" xml:space="preserve">
+    <value>Szolgáltató:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Refresh" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="RemoteStorageBrowser_Rename" xml:space="preserve">
+    <value>Átnevezés...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Renamed" xml:space="preserve">
+    <value>A(z) „{0}” átnevezve erre: „{1}”.</value>
+  </data>
+  <data name="RemoteStorageBrowser_SaveDownloadedFile" xml:space="preserve">
+    <value>Letöltött fájl mentése</value>
+  </data>
+  <data name="RemoteStorageBrowser_SearchCurrentFolder" xml:space="preserve">
+    <value>Keresés az aktuális mappában...</value>
+  </data>
+  <data name="RemoteStorageBrowser_SelectFilesToUpload" xml:space="preserve">
+    <value>Feltöltendő fájlok kiválasztása</value>
+  </data>
+  <data name="RemoteStorageBrowser_Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="RemoteStorageBrowser_Title" xml:space="preserve">
+    <value>Távoli tárhely böngésző</value>
+  </data>
+  <data name="RemoteStorageBrowser_Up" xml:space="preserve">
+    <value>Fel</value>
+  </data>
+  <data name="RemoteStorageBrowser_Upload" xml:space="preserve">
+    <value>Feltöltés...</value>
+  </data>
+  <data name="RemoteStorageBrowser_UploadedFiles" xml:space="preserve">
+    <value>{0} fájl feltöltve.</value>
+  </data>
+  <data name="RemoteStorageBrowser_View" xml:space="preserve">
+    <value>Megtekintés</value>
+  </data>
   <data name="RulerOverlayControl_Tolerance" xml:space="preserve">
     <value>Tűrés: {0}%</value>
   </data>
   <data name="RulerWindow_ShareX_Ruler" xml:space="preserve">
-    <value>ShareX – Vonalzó</value>
+    <value>ShareX – Mérés</value>
   </data>
   <data name="VideoConverterViewModel_Choose_video" xml:space="preserve">
     <value>A kezdéshez válasszon videót.</value>
@@ -1648,6 +2092,9 @@
   <data name="VideoConverterViewModel_Stopping" xml:space="preserve">
     <value>Átalakítás leállítása...</value>
   </data>
+  <data name="VideoConverterWindow_Average_bitrate" xml:space="preserve">
+    <value>Átlagos bitráta</value>
+  </data>
   <data name="VideoConverterWindow_Browse" xml:space="preserve">
     <value>Tallózás...</value>
   </data>
@@ -1666,6 +2113,9 @@
   <data name="VideoConverterWindow_File_name" xml:space="preserve">
     <value>Fájlnév</value>
   </data>
+  <data name="VideoConverterWindow_File_size" xml:space="preserve">
+    <value>Fájlméret</value>
+  </data>
   <data name="VideoConverterWindow_Folder" xml:space="preserve">
     <value>Mappa</value>
   </data>
@@ -1683,6 +2133,12 @@
   </data>
   <data name="VideoConverterWindow_Quality" xml:space="preserve">
     <value>Minőség</value>
+  </data>
+  <data name="VideoConverterWindow_Resolution" xml:space="preserve">
+    <value>Felbontás</value>
+  </data>
+  <data name="VideoConverterWindow_Result" xml:space="preserve">
+    <value>Eredmény</value>
   </data>
   <data name="VideoConverterWindow_ShareX_Video_Converter" xml:space="preserve">
     <value>ShareX – Videóátalakító</value>
@@ -1713,6 +2169,30 @@
   </data>
   <data name="VideoConverterWindow_video_output" xml:space="preserve">
     <value>video-output</value>
+  </data>
+  <data name="VideoPlayer_ExitFullscreen" xml:space="preserve">
+    <value>Kilépés a teljes képernyőből</value>
+  </data>
+  <data name="VideoPlayer_Fullscreen" xml:space="preserve">
+    <value>Teljes képernyő</value>
+  </data>
+  <data name="VideoPlayer_Loading" xml:space="preserve">
+    <value>Videó betöltése...</value>
+  </data>
+  <data name="VideoPlayer_Mute" xml:space="preserve">
+    <value>Némítás</value>
+  </data>
+  <data name="VideoPlayer_Seek" xml:space="preserve">
+    <value>Lejátszási pozíció</value>
+  </data>
+  <data name="VideoPlayer_Title" xml:space="preserve">
+    <value>ShareX - Videolejátszó</value>
+  </data>
+  <data name="VideoPlayer_Unmute" xml:space="preserve">
+    <value>Hang visszakapcsolása</value>
+  </data>
+  <data name="VideoPlayer_Volume" xml:space="preserve">
+    <value>Lejátszási hangerő</value>
   </data>
   <data name="VideoThumbnailerViewModel_Custom_folder" xml:space="preserve">
     <value>Egyéni mappa</value>
@@ -1810,8 +2290,8 @@
   <data name="VideoThumbnailerWindow_Video_files" xml:space="preserve">
     <value>Videófájlok</value>
   </data>
-  <data name="VideoTrimmer_CachedPreview" xml:space="preserve">
-    <value>Hozzávetőleges gyorsítótárazott előnézet • megálláskor pontosodik</value>
+  <data name="VideoTrimmer_AllFiles" xml:space="preserve">
+    <value>Minden fájl (*.*)</value>
   </data>
   <data name="VideoTrimmer_Cancel" xml:space="preserve">
     <value>Mégse</value>
@@ -1840,23 +2320,14 @@
   <data name="VideoTrimmer_Exporting" xml:space="preserve">
     <value>Vágott videó mentése…</value>
   </data>
-  <data name="VideoTrimmer_FrameAt" xml:space="preserve">
-    <value>Előnézet {0} közelében • nincs hanglejátszás</value>
-  </data>
   <data name="VideoTrimmer_InvalidVideo" xml:space="preserve">
     <value>Válasszon ismert, véges hosszúságú videót.</value>
-  </data>
-  <data name="VideoTrimmer_KeyboardHint" xml:space="preserve">
-    <value>Vágáshoz húzza a fogantyúkat, kereséshez kattintson. Bal/Jobb: keresés. Shift: 1 másodperc. I/O: kezdet/vég beállítása. Home/End: ugrás a kijelölés határaira.</value>
   </data>
   <data name="VideoTrimmer_Loading" xml:space="preserve">
     <value>Idővonal-előnézetek előkészítése…</value>
   </data>
   <data name="VideoTrimmer_Lossless" xml:space="preserve">
-    <value>Veszteségmentes (gyors)</value>
-  </data>
-  <data name="VideoTrimmer_NoFrame" xml:space="preserve">
-    <value>Ezen a helyen nem érhető el előnézeti képkocka.</value>
+    <value>Veszteségmentes</value>
   </data>
   <data name="VideoTrimmer_Open" xml:space="preserve">
     <value>Videó megnyitása…</value>
@@ -1864,29 +2335,20 @@
   <data name="VideoTrimmer_OutputExtension" xml:space="preserve">
     <value>Ehhez az exportálási módhoz a(z) {0} kiterjesztést használja.</value>
   </data>
-  <data name="VideoTrimmer_Position" xml:space="preserve">
-    <value>Pozíció (másodperc)</value>
+  <data name="VideoTrimmer_PlaybackError" xml:space="preserve">
+    <value>A Windows nem tudta lejátszani ezt a videót. Ellenőrizze, hogy a Windows támogatja-e a formátumát, és telepítve vannak-e a Windows médiakomponensei. {0}</value>
   </data>
   <data name="VideoTrimmer_Precise" xml:space="preserve">
-    <value>Pontos (újrakódolás)</value>
+    <value>Újrakódolás</value>
   </data>
   <data name="VideoTrimmer_PreciseHint" xml:space="preserve">
     <value>H.264 / AAC MP4 formátumba kódol újra a pontos vágási pontokért.</value>
-  </data>
-  <data name="VideoTrimmer_PreviewHint" xml:space="preserve">
-    <value>Állóképes előnézet • nincs hanglejátszás</value>
-  </data>
-  <data name="VideoTrimmer_Ready" xml:space="preserve">
-    <value>A fogantyúk húzásával válassza ki a megtartandó részt.</value>
   </data>
   <data name="VideoTrimmer_Reset" xml:space="preserve">
     <value>Kijelölés visszaállítása</value>
   </data>
   <data name="VideoTrimmer_Saved" xml:space="preserve">
     <value>Mentve: {0}</value>
-  </data>
-  <data name="VideoTrimmer_SeekHint" xml:space="preserve">
-    <value>Nyílbillentyűk: 0,1 mp • Shift: 1 mp</value>
   </data>
   <data name="VideoTrimmer_Selection" xml:space="preserve">
     <value>{0} megtartása</value>
@@ -1901,7 +2363,7 @@
     <value>Kimeneti mappa megjelenítése...</value>
   </data>
   <data name="VideoTrimmer_SourceOverwrite" xml:space="preserve">
-    <value>Válasszon másik kimeneti fájlt. A forrásvideó nem írható felül.</value>
+    <value>A vágott videó nem írhatja felül az eredeti videót. Mentse más fájlnévvel vagy másik mappába.</value>
   </data>
   <data name="VideoTrimmer_Start" xml:space="preserve">
     <value>Kezdet:</value>

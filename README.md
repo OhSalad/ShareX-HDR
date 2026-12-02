@@ -3,8 +3,8 @@
 <br>
 <div align="center">
   <a href="./LICENSE.txt"><img src="https://img.shields.io/badge/License-GPL%20v3-brightgreen" alt="License"/></a>
-  <a href="https://github.com/egoulya/ShareX-HDR/releases/latest"><img src="https://img.shields.io/github/v/release/egoulya/ShareX-HDR?label=Download" alt="Download"/></a>
-  <a href="https://github.com/egoulya/ShareX-HDR/actions"><img src="https://img.shields.io/github/actions/workflow/status/egoulya/ShareX-HDR/build.yml?branch=hdr-dev" alt="Build"/></a>
+  <a href="https://github.com/OhSalad/ShareX-HDR/releases/latest"><img src="https://img.shields.io/github/v/release/OhSalad/ShareX-HDR?label=Download" alt="Download"/></a>
+  <a href="https://github.com/OhSalad/ShareX-HDR/actions"><img src="https://img.shields.io/github/actions/workflow/status/OhSalad/ShareX-HDR/build.yml?branch=hdr-dev" alt="Build"/></a>
   <a href="https://github.com/ShareX/ShareX"><img src="https://img.shields.io/badge/Upstream-ShareX%2FShareX-blue" alt="Upstream"/></a>
 </div>
 
@@ -12,7 +12,7 @@
 
 Screenshots taken on a Windows HDR display come out washed out, grey and low-contrast. This is a **modified fork of [ShareX](https://github.com/ShareX/ShareX)** that fixes it properly — screenshots, screen recording and GIFs all come out looking like what is actually on your screen.
 
-Everything else about ShareX is unchanged: region capture, the annotation editor, workflows, hotkeys, and every upload destination work exactly as they always have.
+This branch integrates the HDR fork with ShareX 22.5.0.
 
 <!-- TODO: before/after comparison image. Left: vanilla ShareX on an HDR display. Right: ShareX-HDR. Same scene, same monitor. -->
 
@@ -20,13 +20,13 @@ Everything else about ShareX is unchanged: region capture, the annotation editor
 
 ## Download
 
-Grab the latest build from [**Releases**](https://github.com/egoulya/ShareX-HDR/releases/latest).
+Grab the latest build from [**Releases**](https://github.com/OhSalad/ShareX-HDR/releases/latest).
 
 **Requirements**
 
-- Windows 10 1903 or later (Windows 11 recommended)
+- Windows 11, version 22H2 or later
 - An HDR-capable display with HDR enabled in Windows
-- .NET 10 Desktop Runtime
+- The self-contained portable build includes .NET 11.
 
 ## Enable it
 
@@ -152,7 +152,7 @@ This is not decoration — it found real bugs in the shipping capture path: a lo
 
 ## Build
 
-Requires the **.NET 10 SDK** (upstream ShareX targets `net10.0-windows`).
+Requires the **.NET 11 SDK** (upstream ShareX targets `net11.0-windows`).
 
 ```bash
 dotnet build ShareX/ShareX.csproj -c Release
@@ -178,9 +178,9 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ValidateTranslations.ps1
 
 ## Bugs and feedback
 
-Please use [this fork's issue tracker](https://github.com/egoulya/ShareX-HDR/issues) — **not** the upstream ShareX repository or Discord. They don't maintain this build and can't help with it.
+Please use [this fork's issue tracker](https://github.com/OhSalad/ShareX-HDR/issues) — **not** the upstream ShareX repository or Discord. They don't maintain this build and can't help with it.
 
-A debug log with the resolved SDR white level per output is very useful in reports.
+For capture issues, include the display setup and HDR mode. The debug log includes the resolved SDR white level for each output.
 
 ## License (GPL v3)
 
@@ -195,12 +195,13 @@ If you distribute binaries built from this fork, you must:
 ## Credits
 
 - [ShareX Team](https://github.com/ShareX/ShareX) — the original application
+- [egoulya / ShareX-HDR](https://github.com/egoulya/ShareX-HDR) — HDR capture, tone mapping, companion formats, and evaluation tooling
 - [Psyda / ShareX-scRGB-Proper-HDR-Fix](https://github.com/Psyda/ShareX-scRGB-Proper-HDR-Fix) — the DXGI HDR capture approach this fork originally built on
 - This fork — per-output white level handling, merged multi-monitor tonemapping, HDR10 correction, duplication caching, Ultra HDR gain-map output, the measurement harness, the tested colour pipeline, and HDR recording/GIF
 
 ## Links
 
-- This fork: https://github.com/egoulya/ShareX-HDR
+- This fork: https://github.com/OhSalad/ShareX-HDR
 - Upstream ShareX: https://github.com/ShareX/ShareX
 - Official website: https://getsharex.com
 - Psyda's HDR fork: https://github.com/Psyda/ShareX-scRGB-Proper-HDR-Fix

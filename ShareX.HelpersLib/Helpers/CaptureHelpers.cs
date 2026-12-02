@@ -1,4 +1,4 @@
-#region License Information (GPL v3)
+﻿#region License Information (GPL v3)
 
 /*
     ShareX - A program that allows you to take screenshots and share any file type
@@ -26,7 +26,6 @@
 using System;
 using System.Drawing;
 using System.Linq;
-using System.Windows.Forms;
 
 namespace ShareX.HelpersLib
 {
@@ -34,76 +33,40 @@ namespace ShareX.HelpersLib
     {
         public static Rectangle GetScreenBounds()
         {
-            return SystemInformation.VirtualScreen;
+            return DesktopScreen.AllScreens.Select(x => x.Bounds).Combine();
         }
 
         public static Rectangle GetScreenWorkingArea()
         {
-            return Screen.AllScreens.Select(x => x.WorkingArea).Combine();
+            return DesktopScreen.AllScreens.Select(x => x.WorkingArea).Combine();
         }
 
         public static Rectangle GetScreenBounds(IntPtr handle, bool workingArea)
         {
-            Screen screen = Screen.FromHandle(handle);
+            DesktopScreen screen = DesktopScreen.FromHandle(handle);
             return workingArea ? screen.WorkingArea : screen.Bounds;
-        }
-
-        private static Rectangle GetScreenBounds2()
-        {
-            Point topLeft = Point.Empty;
-            Point bottomRight = Point.Empty;
-
-            foreach (Screen screen in Screen.AllScreens)
-            {
-                if (screen.Bounds.X < topLeft.X) topLeft.X = screen.Bounds.X;
-                if (screen.Bounds.Y < topLeft.Y) topLeft.Y = screen.Bounds.Y;
-                if ((screen.Bounds.X + screen.Bounds.Width) > bottomRight.X) bottomRight.X = screen.Bounds.X + screen.Bounds.Width;
-                if ((screen.Bounds.Y + screen.Bounds.Height) > bottomRight.Y) bottomRight.Y = screen.Bounds.Y + screen.Bounds.Height;
-            }
-
-            return new Rectangle(topLeft.X, topLeft.Y, bottomRight.X + Math.Abs(topLeft.X), bottomRight.Y + Math.Abs(topLeft.Y));
-        }
-
-        private static Rectangle GetScreenBounds3()
-        {
-            Point topLeft = Point.Empty;
-            Point bottomRight = Point.Empty;
-
-            foreach (Screen screen in Screen.AllScreens)
-            {
-                topLeft.X = Math.Min(topLeft.X, screen.Bounds.X);
-                topLeft.Y = Math.Min(topLeft.Y, screen.Bounds.Y);
-                bottomRight.X = Math.Max(bottomRight.X, screen.Bounds.Right);
-                bottomRight.Y = Math.Max(bottomRight.Y, screen.Bounds.Bottom);
-            }
-
-            return new Rectangle(topLeft.X, topLeft.Y, bottomRight.X + Math.Abs(topLeft.X), bottomRight.Y + Math.Abs(topLeft.Y));
-        }
-
-        private static Rectangle GetScreenBounds4()
-        {
-            return Screen.AllScreens.Select(x => x.Bounds).Combine();
         }
 
         public static Rectangle GetActiveScreenBounds()
         {
-            return Screen.FromPoint(GetCursorPosition()).Bounds;
+            return DesktopScreen.FromPoint(GetCursorPosition()).Bounds;
         }
 
         public static Rectangle GetActiveScreenWorkingArea()
         {
-            return Screen.FromPoint(GetCursorPosition()).WorkingArea;
+            return DesktopScreen.FromPoint(GetCursorPosition()).WorkingArea;
         }
 
         public static Rectangle GetPrimaryScreenBounds()
         {
-            return Screen.PrimaryScreen.Bounds;
+            return DesktopScreen.PrimaryScreen.Bounds;
         }
 
         public static Point ScreenToClient(Point p)
         {
-            int screenX = NativeMethods.GetSystemMetrics(SystemMetric.SM_XVIRTUALSCREEN);
-            int screenY = NativeMethods.GetSystemMetrics(SystemMetric.SM_YVIRTUALSCREEN);
+            Rectangle bounds = GetScreenBounds();
+            int screenX = bounds.X;
+            int screenY = bounds.Y;
             return new Point(p.X - screenX, p.Y - screenY);
         }
 
@@ -114,8 +77,9 @@ namespace ShareX.HelpersLib
 
         public static Point ClientToScreen(Point p)
         {
-            int screenX = NativeMethods.GetSystemMetrics(SystemMetric.SM_XVIRTUALSCREEN);
-            int screenY = NativeMethods.GetSystemMetrics(SystemMetric.SM_YVIRTUALSCREEN);
+            Rectangle bounds = GetScreenBounds();
+            int screenX = bounds.X;
+            int screenY = bounds.Y;
             return new Point(p.X + screenX, p.Y + screenY);
         }
 
@@ -370,7 +334,7 @@ namespace ShareX.HelpersLib
                 if (ignoreList.All(ignore => !className.Equals(ignore, StringComparison.OrdinalIgnoreCase)))
                 {
                     Rectangle windowRectangle = windowInfo.Rectangle;
-                    Rectangle monitorRectangle = Screen.FromRectangle(windowRectangle).Bounds;
+                    Rectangle monitorRectangle = DesktopScreen.FromRectangle(windowRectangle).Bounds;
                     return windowRectangle.Contains(monitorRectangle);
                 }
             }
@@ -383,62 +347,6 @@ namespace ShareX.HelpersLib
             rect.Width -= rect.Width & 1;
             rect.Height -= rect.Height & 1;
             return rect;
-        }
-
-        public static int GetMonitorRefreshRate(Screen screen)
-        {
-            const int fallbackHz = 60;
-
-            if (screen == null || string.IsNullOrEmpty(screen.DeviceName))
-            {
-                return fallbackHz;
-            }
-
-            DEVMODE devMode = DEVMODE.Create();
-
-            if (NativeMethods.EnumDisplaySettings(screen.DeviceName, NativeConstants.ENUM_CURRENT_SETTINGS, ref devMode))
-            {
-                int hz = devMode.dmDisplayFrequency;
-
-                if (hz >= 1)
-                {
-                    return hz;
-                }
-            }
-
-            return fallbackHz;
-        }
-
-        public static int GetMaximumMonitorRefreshRate()
-        {
-            int maxHz = 0;
-
-            foreach (Screen screen in Screen.AllScreens)
-            {
-                maxHz = Math.Max(maxHz, GetMonitorRefreshRate(screen));
-            }
-
-            return maxHz >= 1 ? maxHz : 60;
-        }
-
-        public static int ClampRecordingFPS(int fps)
-        {
-            return Math.Clamp(fps, 1, GetMaximumMonitorRefreshRate());
-        }
-
-        public static int ClampRecordingFPSForMode(int fps, bool gifMode)
-        {
-            return gifMode ? ClampGIFFPS(fps) : ClampRecordingFPS(fps);
-        }
-
-        public static int GetMaximumGIFFPS()
-        {
-            return Math.Min(60, GetMaximumMonitorRefreshRate());
-        }
-
-        public static int ClampGIFFPS(int fps)
-        {
-            return Math.Clamp(fps, 1, GetMaximumGIFFPS());
         }
     }
 }

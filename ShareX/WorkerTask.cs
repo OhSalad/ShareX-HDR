@@ -30,13 +30,13 @@ using ShareX.UploadersLib;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using System.Windows.Forms;
+using Bitmap = SkiaSharp.SKBitmap;
+using Image = SkiaSharp.SKBitmap;
 using MessageBox = ShareX.AvaloniaUI.MessageBox;
 using MessageBoxButtons = ShareX.AvaloniaUI.MessageBoxButtons;
 using MessageBoxIcon = ShareX.AvaloniaUI.MessageBoxIcon;
@@ -117,7 +117,7 @@ namespace ShareX
             if (task.Info.TaskSettings.AdvancedSettings.ProcessImagesDuringFileUpload && task.Info.DataType == EDataType.Image)
             {
                 task.Info.Job = TaskJob.Job;
-                task.Image = ImageHelpers.LoadImage(task.Info.FilePath);
+                task.Image = SkiaImageHelpers.LoadImage(task.Info.FilePath);
             }
             else
             {
@@ -298,7 +298,7 @@ namespace ShareX
                 if (!string.IsNullOrEmpty(errors))
                 {
                     ErrorWindowIntegration.Show(Strings.UploadInfoManager_ShowErrors_Upload_errors, errors,
-                        Program.LogsFilePath, Links.GitHubIssues, false);
+                        AppPaths.LogsFilePath, Links.GitHubIssues, false);
                 }
             }
         }
@@ -371,13 +371,13 @@ namespace ShareX
 
         private void DoUploadJob()
         {
-            if (Program.Settings.ShowLargeFileSizeWarning > 0)
+            if (ApplicationState.Settings.ShowLargeFileSizeWarning > 0)
             {
-                long dataSize = Program.Settings.BinaryUnits ? Program.Settings.ShowLargeFileSizeWarning * 1024 * 1024 : Program.Settings.ShowLargeFileSizeWarning * 1000 * 1000;
+                long dataSize = ApplicationState.Settings.BinaryUnits ? ApplicationState.Settings.ShowLargeFileSizeWarning * 1024 * 1024 : ApplicationState.Settings.ShowLargeFileSizeWarning * 1000 * 1000;
                 if (Data != null && Data.Length > dataSize)
                 {
                     LargeFileUploadWarningResult result = LargeFileUploadWarningWindowIntegration.Show();
-                    if (result.DontShowAgain) Program.Settings.ShowLargeFileSizeWarning = 0;
+                    if (result.DontShowAgain) ApplicationState.Settings.ShowLargeFileSizeWarning = 0;
                     if (!result.ShouldContinue) Stop();
                 }
             }
@@ -404,9 +404,9 @@ namespace ShareX
 
                     bool isError = DoUpload(Data, Info.FileName);
 
-                    if (isError && Program.Settings.MaxUploadFailRetry > 0)
+                    if (isError && ApplicationState.Settings.MaxUploadFailRetry > 0)
                     {
-                        for (int retry = 1; !StopRequested && isError && retry <= Program.Settings.MaxUploadFailRetry; retry++)
+                        for (int retry = 1; !StopRequested && isError && retry <= ApplicationState.Settings.MaxUploadFailRetry; retry++)
                         {
                             DebugHelper.WriteLine("Upload failed. Retrying upload.");
                             isError = DoUpload(Data, Info.FileName, retry);
@@ -529,6 +529,8 @@ namespace ShareX
                     return false;
                 }
 
+                StartHistoryOCR();
+
                 if (!DoFileJobs())
                 {
                     return false;
@@ -566,6 +568,14 @@ namespace ShareX
                 return true;
             }
 
+            if (Info.Metadata.HdrMaster != null &&
+                Info.TaskSettings.AfterCaptureJob.HasFlagAny(AfterCaptureTasks.BeautifyImage,
+                    AfterCaptureTasks.AddImageEffects, AfterCaptureTasks.AnnotateImage, AfterCaptureTasks.OpenInPhotoEditor))
+            {
+                Info.Metadata.HdrMaster = null;
+                DebugHelper.WriteLine("HDR companion skipped because an after-capture task can change the image.");
+            }
+
             if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.BeautifyImage))
             {
                 Image = TaskHelpers.BeautifyImage(Image, Info.TaskSettings);
@@ -597,6 +607,17 @@ namespace ShareX
                 }
             }
 
+            if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.OpenInPhotoEditor))
+            {
+                Bitmap editedImage = TaskHelpers.OpenPhotoEditorTask(Image, Info.TaskSettings);
+
+                if (editedImage != null)
+                {
+                    Image.Dispose();
+                    Image = editedImage;
+                }
+            }
+
             if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.CopyImageToClipboard))
             {
                 ClipboardHelpers.CopyImage(Image, Info.FileName);
@@ -605,7 +626,7 @@ namespace ShareX
 
             if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.PinToScreen))
             {
-                Image imageCopy = Image.CloneSafe();
+                Image imageCopy = Image?.Copy();
                 TaskHelpers.PinToScreen(imageCopy, Info.TaskSettings);
             }
 
@@ -621,7 +642,7 @@ namespace ShareX
             {
                 ImageData imageData = TaskHelpers.PrepareImage(Image, Info.TaskSettings);
                 Data = imageData.ImageStream;
-                Info.FileName = Path.ChangeExtension(Info.FileName, imageData.ImageFormat.GetDescription());
+                Info.FileName = Path.ChangeExtension(Info.FileName, imageData.ImageFormat.GetFileExtension());
 
                 if (Info.TaskSettings.AfterCaptureJob.HasFlagAny(AfterCaptureTasks.SaveImageToFile, AfterCaptureTasks.AnalyzeImage))
                 {
@@ -638,46 +659,34 @@ namespace ShareX
 
                 if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.SaveImageToFileWithDialog))
                 {
-                    using (SaveFileDialog sfd = new SaveFileDialog())
+                    string initialDirectory = Directory.Exists(HelpersOptions.LastSaveDirectory)
+                        ? HelpersOptions.LastSaveDirectory : TaskHelpers.GetScreenshotsFolder(Info.TaskSettings, Info.Metadata);
+                    bool imageSaved;
+                    do
                     {
-                        string initialDirectory = null;
+                        // List every image format, with the one from the task settings selected.
+                        string selectedPath = FileDialogHelpers.SaveFile(
+                            Strings.UploadTask_DoAfterCaptureJobs_Choose_a_folder_to_save + " " + Path.GetFileName(Info.FileName),
+                            SkiaImageHelpers.SaveImageFilter + "|" + Strings.WorkerTask_AllFilesFilter + "|*.*",
+                            Info.FileName, initialDirectory, Path.GetExtension(Info.FileName).TrimStart('.'),
+                            SkiaImageHelpers.GetSaveImageFilterIndex(imageData.ImageFormat));
+                        if (string.IsNullOrEmpty(selectedPath)) break;
 
-                        if (!string.IsNullOrEmpty(HelpersOptions.LastSaveDirectory) && Directory.Exists(HelpersOptions.LastSaveDirectory))
+                        // If another format was picked, encode the image in that format. Later steps, such as
+                        // uploading, then use the same data as the saved file.
+                        if (SkiaImageHelpers.TryGetImageFormat(selectedPath, out EImageFormat selectedFormat) && selectedFormat != imageData.ImageFormat)
                         {
-                            initialDirectory = HelpersOptions.LastSaveDirectory;
+                            imageData.ImageStream.Dispose();
+                            imageData.ImageStream = TaskHelpers.SaveImageAsStream(Image, selectedFormat, Info.TaskSettings);
+                            imageData.ImageFormat = selectedFormat;
+                            Data = imageData.ImageStream;
                         }
-                        else
-                        {
-                            initialDirectory = TaskHelpers.GetScreenshotsFolder(Info.TaskSettings, Info.Metadata);
-                        }
 
-                        bool imageSaved;
-
-                        do
-                        {
-                            sfd.InitialDirectory = initialDirectory;
-                            sfd.FileName = Info.FileName;
-                            sfd.DefaultExt = Path.GetExtension(Info.FileName).Substring(1);
-                            sfd.Filter = string.Format("*{0}|*{0}|{1}|*.*", Path.GetExtension(Info.FileName), Strings.WorkerTask_AllFilesFilter);
-                            sfd.Title = Strings.UploadTask_DoAfterCaptureJobs_Choose_a_folder_to_save + " " + Path.GetFileName(Info.FileName);
-
-                            if (sfd.ShowDialog() == DialogResult.OK && !string.IsNullOrEmpty(sfd.FileName))
-                            {
-                                Info.FilePath = sfd.FileName;
-                                HelpersOptions.LastSaveDirectory = Path.GetDirectoryName(Info.FilePath);
-                                imageSaved = imageData.Write(Info.FilePath);
-
-                                if (imageSaved)
-                                {
-                                    DebugHelper.WriteLine("Image saved to file with dialog: " + Info.FilePath);
-                                }
-                            }
-                            else
-                            {
-                                break;
-                            }
-                        } while (!imageSaved);
-                    }
+                        Info.FilePath = selectedPath;
+                        HelpersOptions.LastSaveDirectory = Path.GetDirectoryName(Info.FilePath);
+                        imageSaved = imageData.Write(Info.FilePath);
+                        if (imageSaved) DebugHelper.WriteLine("Image saved to file with dialog: " + Info.FilePath);
+                    } while (!imageSaved);
                 }
 
                 if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.SaveThumbnailImageToFile))
@@ -722,7 +731,7 @@ namespace ShareX
         /// </summary>
         private void TrySaveUltraHdr(string primaryPath = null)
         {
-            TaskSettingsCapture capture = TaskHelpers.GetCaptureSettings(Info.TaskSettings);
+            TaskSettingsCapture capture = Info.TaskSettings.CaptureSettings;
             if (!capture.SaveUltraHdrJpeg)
             {
                 return;
@@ -768,12 +777,11 @@ namespace ShareX
             try
             {
                 float sdrWhiteNits = Screenshot.GetSdrWhiteLevelNits();
-                HdrGainMapData gainMap = HdrGainMap.ComputeFromMaster(master, sdr, sdrWhiteNits);
 
                 string path = Path.ChangeExtension(
                     FileHelpers.AppendTextToFileName(primaryPath, "_ultrahdr"), "jpg");
                 FileHelpers.CreateDirectoryFromFilePath(path);
-                UltraHdrJpegWriter.Save(path, sdr, gainMap);
+                HdrGainMapData gainMap = UltraHdrJpegWriter.SaveFromCapture(path, sdr, master, sdrWhiteNits);
 
                 DebugHelper.WriteLine($"Ultra HDR saved to file: {path} " +
                     $"(peak {gainMap.HdrPeak:0.00}x, capacity {gainMap.HdrCapacityMax:0.00} stops)");
@@ -787,7 +795,7 @@ namespace ShareX
         private void TrySaveHdrMaster(string primaryPath = null)
         {
             HdrMasterImage master = Info.Metadata?.HdrMaster;
-            TaskSettingsCapture capture = TaskHelpers.GetCaptureSettings(Info.TaskSettings);
+            TaskSettingsCapture capture = Info.TaskSettings.CaptureSettings;
             bool saveFlag = capture.SaveHdrMasterPng;
 
             if (!saveFlag)
@@ -1029,17 +1037,17 @@ namespace ShareX
 
         public UploadResult UploadData(IGenericUploaderService service, Stream stream, string fileName)
         {
-            if (!service.CheckConfig(Program.UploadersConfig))
+            if (!service.CheckConfig(ApplicationState.UploadersConfig))
             {
                 return GetInvalidConfigResult(service);
             }
 
-            uploader = service.CreateUploader(Program.UploadersConfig, taskReferenceHelper);
+            uploader = service.CreateUploader(ApplicationState.UploadersConfig, taskReferenceHelper);
 
             if (uploader != null)
             {
                 uploader.Errors.DefaultTitle = string.Format(Strings.WorkerTask_ErrorTitle, service.ServiceName);
-                uploader.BufferSize = (int)Math.Pow(2, Program.Settings.BufferSizePower) * 1024;
+                uploader.BufferSize = (int)Math.Pow(2, ApplicationState.Settings.BufferSizePower) * 1024;
                 uploader.ProgressChanged += uploader_ProgressChanged;
 
                 if (Info.TaskSettings.AfterUploadJob.HasFlag(AfterUploadTasks.CopyURLToClipboard) && Info.TaskSettings.AdvancedSettings.EarlyCopyURL)
@@ -1120,12 +1128,12 @@ namespace ShareX
         {
             URLShortenerService service = UploaderFactory.URLShortenerServices[Info.TaskSettings.URLShortenerDestination];
 
-            if (!service.CheckConfig(Program.UploadersConfig))
+            if (!service.CheckConfig(ApplicationState.UploadersConfig))
             {
                 return GetInvalidConfigResult(service);
             }
 
-            URLShortener urlShortener = service.CreateShortener(Program.UploadersConfig, taskReferenceHelper);
+            URLShortener urlShortener = service.CreateShortener(ApplicationState.UploadersConfig, taskReferenceHelper);
 
             if (urlShortener != null)
             {
@@ -1141,12 +1149,12 @@ namespace ShareX
             {
                 URLSharingService service = UploaderFactory.URLSharingServices[Info.TaskSettings.URLSharingServiceDestination];
 
-                if (!service.CheckConfig(Program.UploadersConfig))
+                if (!service.CheckConfig(ApplicationState.UploadersConfig))
                 {
                     return GetInvalidConfigResult(service);
                 }
 
-                URLSharer urlSharer = service.CreateSharer(Program.UploadersConfig, taskReferenceHelper);
+                URLSharer urlSharer = service.CreateSharer(ApplicationState.UploadersConfig, taskReferenceHelper);
 
                 if (urlSharer != null)
                 {
@@ -1230,6 +1238,16 @@ namespace ShareX
             }
         }
 
+        // Runs beside saving and uploading on a copy of the final image, since the task disposes its image when it finishes.
+        private void StartHistoryOCR()
+        {
+            if (Image != null && Info.DataType == EDataType.Image && ApplicationState.Settings.HistorySaveTasks &&
+                ApplicationState.Settings.HistorySaveOCRText)
+            {
+                Info.HistoryOCRTask = TaskHelpers.RecognizeTextForHistoryAsync(Image.Copy());
+            }
+        }
+
         private bool LoadFileStream()
         {
             try
@@ -1276,7 +1294,7 @@ namespace ShareX
 
                 if (Image != null)
                 {
-                    image = (Bitmap)Image.Clone();
+                    image = (Bitmap)Image.Copy();
                 }
 
                 threadWorker.InvokeAsync(() =>

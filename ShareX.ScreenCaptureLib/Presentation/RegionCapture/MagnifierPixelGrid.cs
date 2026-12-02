@@ -8,6 +8,17 @@
     modify it under the terms of the GNU General Public License
     as published by the Free Software Foundation; either version 2
     of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
@@ -67,6 +78,14 @@ public sealed class MagnifierPixelGrid : Control
         Point origin = topLevel != null ? this.TranslatePoint(default, topLevel) ?? default : default;
         double originPhysicalX = origin.X * scale;
         double originPhysicalY = origin.Y * scale;
+
+        // The region capture window scales the magnifier for monitors with different scaling than the window,
+        // so include that scale to keep the grid lines on physical pixels.
+        double transformScale = topLevel != null ? this.TransformToVisual(topLevel)?.M11 ?? 1 : 1;
+        if (double.IsFinite(transformScale) && transformScale > 0)
+        {
+            scale *= transformScale;
+        }
         int left = SnapPhysical(originPhysicalX);
         int top = SnapPhysical(originPhysicalY);
         int right = SnapPhysical(originPhysicalX + Bounds.Width * scale);

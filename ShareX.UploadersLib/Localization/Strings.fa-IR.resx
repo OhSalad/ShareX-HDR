@@ -802,6 +802,9 @@
   <data name="DestinationSettings_Register" xml:space="preserve">
     <value>ثبت‌نام</value>
   </data>
+  <data name="DestinationSettings_Remote_storage_browser" xml:space="preserve">
+    <value>مرورگر ذخیره سازی از راه دور...</value>
+  </data>
   <data name="DestinationSettings_Remove" xml:space="preserve">
     <value>حذف</value>
   </data>
@@ -1193,36 +1196,6 @@
   </data>
   <data name="Pushbullet_No_device_selected" xml:space="preserve">
     <value>دستگاهی برای ارسال انتخاب نشده است.</value>
-  </data>
-  <data name="PuushLoginWindow_Cancel" xml:space="preserve">
-    <value>انصراف</value>
-  </data>
-  <data name="PuushLoginWindow_Email" xml:space="preserve">
-    <value>ایمیل:</value>
-  </data>
-  <data name="PuushLoginWindow_Enter_both_your_email_and_password" xml:space="preserve">
-    <value>ایمیل و گذرواژهٔ خود را وارد کنید.</value>
-  </data>
-  <data name="PuushLoginWindow_Forgotten_password" xml:space="preserve">
-    <value>گذرواژه را فراموش کرده‌اید؟</value>
-  </data>
-  <data name="PuushLoginWindow_Logging_in" xml:space="preserve">
-    <value>در حال ورود...</value>
-  </data>
-  <data name="PuushLoginWindow_Login" xml:space="preserve">
-    <value>ورود</value>
-  </data>
-  <data name="PuushLoginWindow_Login_failed" xml:space="preserve">
-    <value>لاگین با مشکل مواجه شد.</value>
-  </data>
-  <data name="PuushLoginWindow_Password" xml:space="preserve">
-    <value>گذرواژه</value>
-  </data>
-  <data name="PuushLoginWindow_ShareX_puush_login" xml:space="preserve">
-    <value>ShareX - ورود به puush</value>
-  </data>
-  <data name="PuushLoginWindow_name_example_com" xml:space="preserve">
-    <value>name@example.com</value>
   </data>
   <data name="Puush_Authentication_failure" xml:space="preserve">
     <value>احراز هویت ناموفق بود.</value>

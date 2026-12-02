@@ -8,6 +8,17 @@
     modify it under the terms of the GNU General Public License
     as published by the Free Software Foundation; either version 2
     of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
@@ -64,7 +75,11 @@ public partial class ApplicationSettingsWindow : Window
     }
 
     private void OnThemeChanged(object? sender, Avalonia.Styling.ThemeVariant theme) =>
-        Dispatcher.UIThread.Post(() => RequestedThemeVariant = theme);
+        Dispatcher.UIThread.Post(() =>
+        {
+            RequestedThemeVariant = theme;
+            ViewModel.RefreshThemeSettings();
+        });
 
     private void OnClosed(object? sender, EventArgs e)
     {
@@ -80,6 +95,7 @@ public partial class ApplicationSettingsWindow : Window
     private void OnOpenPersonalFolderClick(object? sender, RoutedEventArgs e) => ViewModel.OpenPersonalFolder();
     private void OnOpenScreenshotsFolderClick(object? sender, RoutedEventArgs e) => ViewModel.OpenScreenshotsFolder();
     private void OnResetThumbnailSizeClick(object? sender, RoutedEventArgs e) => ViewModel.ResetThumbnailSize();
+    private void OnResetSpacingClick(object? sender, RoutedEventArgs e) => ViewModel.ResetSpacing();
     private void OnAddClipboardFormatClick(object? sender, RoutedEventArgs e) => ShowClipboardFormatEditor(null);
     private void OnEditClipboardFormatClick(object? sender, RoutedEventArgs e)
     {
@@ -166,6 +182,7 @@ public partial class ApplicationSettingsWindow : Window
             : Strings.ApplicationSettingsWindow_EditClipboardFormat;
         ClipboardFormatDescriptionBox.Text = format?.Description ?? string.Empty;
         ClipboardFormatTextBox.Text = format?.Format ?? string.Empty;
+        ClipboardFormatEditorErrorText.IsVisible = false;
         ClipboardFormatEditorOverlay.IsVisible = true;
 
         Dispatcher.UIThread.Post(() =>
@@ -186,6 +203,18 @@ public partial class ApplicationSettingsWindow : Window
         string description = ClipboardFormatDescriptionBox.Text ?? string.Empty;
         string format = ClipboardFormatTextBox.Text ?? string.Empty;
 
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            ShowClipboardFormatEditorError(Strings.ApplicationSettingsWindow_DescriptionCantBeEmpty, ClipboardFormatDescriptionBox);
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(format))
+        {
+            ShowClipboardFormatEditorError(Strings.ApplicationSettingsWindow_FormatCantBeEmpty, ClipboardFormatTextBox);
+            return;
+        }
+
         if (_editedClipboardFormat == null)
         {
             ViewModel.AddClipboardFormat(description, format);
@@ -199,13 +228,31 @@ public partial class ApplicationSettingsWindow : Window
         HideClipboardFormatEditor();
     }
 
+    private void ShowClipboardFormatEditorError(string message, TextBox field)
+    {
+        ClipboardFormatEditorErrorText.Text = message;
+        ClipboardFormatEditorErrorText.IsVisible = true;
+        field.Focus();
+        field.SelectAll();
+    }
+
     private void OnCancelClipboardFormatClick(object? sender, RoutedEventArgs e) => HideClipboardFormatEditor();
 
     private void OnWindowKeyDown(object? sender, KeyEventArgs e)
     {
-        if (e.Key == Key.Escape && ClipboardFormatEditorOverlay.IsVisible)
+        if (e.Key != Key.Escape)
+        {
+            return;
+        }
+
+        if (ClipboardFormatEditorOverlay.IsVisible)
         {
             HideClipboardFormatEditor();
+            e.Handled = true;
+        }
+        else
+        {
+            Close();
             e.Handled = true;
         }
     }

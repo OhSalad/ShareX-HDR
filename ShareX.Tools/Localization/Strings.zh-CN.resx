@@ -214,6 +214,135 @@
   <data name="AnalyzeImageWindow_ShareX_Analyze_image" xml:space="preserve">
     <value>ShareX - 分析图像</value>
   </data>
+  <data name="AnimatedGifMakerViewModel_Create_failed" xml:space="preserve">
+    <value>创建 GIF 失败：{0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Created" xml:space="preserve">
+    <value>动态 GIF 已创建。</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Creating" xml:space="preserve">
+    <value>正在创建动态 GIF...</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_failed" xml:space="preserve">
+    <value>预览失败：{0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_info" xml:space="preserve">
+    <value>{0} 帧 • {1} 毫秒</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_images_dialog" xml:space="preserve">
+    <value>添加图像</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_two_images_to_preview" xml:space="preserve">
+    <value>请至少添加两张图像以预览动画。</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animated_GIF_maker" xml:space="preserve">
+    <value>动态 GIF 制作器</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animation" xml:space="preserve">
+    <value>动画</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Create_GIF" xml:space="preserve">
+    <value>创建 GIF...</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Frame_delay" xml:space="preserve">
+    <value>帧延迟</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_GIF_images" xml:space="preserve">
+    <value>GIF 图像</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Loop_animation" xml:space="preserve">
+    <value>循环动画</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Output" xml:space="preserve">
+    <value>输出</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Preview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Repeat_count" xml:space="preserve">
+    <value>重复次数</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Save_GIF_dialog" xml:space="preserve">
+    <value>保存动态 GIF</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Zero_repeats_forever" xml:space="preserve">
+    <value>0 表示无限重复。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ChooseGif" xml:space="preserve">
+    <value>打开或拖入动态 GIF 即可开始</value>
+  </data>
+  <data name="AnimatedGifTrimmer_CropHint" xml:space="preserve">
+    <value>在预览上拖动以裁剪</value>
+  </data>
+  <data name="AnimatedGifTrimmer_DependentFrame" xml:space="preserve">
+    <value>此裁剪片段的起始帧需要之前的帧。请另选起始帧以进行无损导出。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Export" xml:space="preserve">
+    <value>保存裁剪后的 GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Exporting" xml:space="preserve">
+    <value>正在保存裁剪后的 GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Frame" xml:space="preserve">
+    <value>第 {0} 帧，共 {1} 帧</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Gif" xml:space="preserve">
+    <value>动态 GIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_GifFiles" xml:space="preserve">
+    <value>GIF 文件</value>
+  </data>
+  <data name="AnimatedGifTrimmer_InvalidGif" xml:space="preserve">
+    <value>请选择至少包含两帧的动态 GIF。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Loading" xml:space="preserve">
+    <value>正在准备 GIF 时间轴…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Lossless" xml:space="preserve">
+    <value>无损</value>
+  </data>
+  <data name="AnimatedGifTrimmer_NextFrame" xml:space="preserve">
+    <value>下一帧</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Open" xml:space="preserve">
+    <value>打开 GIF…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_OutputExtension" xml:space="preserve">
+    <value>输出文件请使用 .gif 扩展名。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Play" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="AnimatedGifTrimmer_PreviousFrame" xml:space="preserve">
+    <value>上一帧</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Reencode" xml:space="preserve">
+    <value>重新编码</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ResetCrop" xml:space="preserve">
+    <value>重置裁剪和大小</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Size" xml:space="preserve">
+    <value>输出大小</value>
+  </data>
+  <data name="AnimatedGifTrimmer_SourceOverwrite" xml:space="preserve">
+    <value>请使用其他文件名或将裁剪后的 GIF 保存到其他文件夹。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Timeline" xml:space="preserve">
+    <value>GIF 时间轴和裁剪选区</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Title" xml:space="preserve">
+    <value>ShareX - 动态 GIF 裁剪工具</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UnsupportedGif" xml:space="preserve">
+    <value>此 GIF 包含纯文本图形块，无损裁剪工具无法安全复制该块。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UseReencode" xml:space="preserve">
+    <value>此裁剪片段需要之前的帧，无法无损保存。请选择“重新编码”裁剪模式，然后再次保存。</value>
+  </data>
   <data name="BackgroundRemoverViewModel_Background_removed_ms" xml:space="preserve">
     <value>已在 {0} 毫秒内移除背景。</value>
   </data>
@@ -310,6 +439,18 @@
   </data>
   <data name="BorderlessWindowWindow_Window_title" xml:space="preserve">
     <value>窗口标题</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Distance" xml:space="preserve">
+    <value>距离: {0:0.00} px | 角度: {1:0.00}°</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Position" xml:space="preserve">
+    <value>X: {0} | Y: {1} | 右: {2} | 下: {3}</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Size" xml:space="preserve">
+    <value>宽度: {0} px | 高度: {1} px | 面积: {2} px | 周长: {3} px</value>
+  </data>
+  <data name="ClassicRulerWindow_Title" xml:space="preserve">
+    <value>ShareX - 标尺</value>
   </data>
   <data name="ClipboardViewerViewModel_Clipboard_content" xml:space="preserve">
     <value>剪贴板内容</value>
@@ -794,6 +935,102 @@
   <data name="ImageComparerWindow_Slider" xml:space="preserve">
     <value>滑块</value>
   </data>
+  <data name="ImageConverterService_Failed_to_encode_image" xml:space="preserve">
+    <value>无法将图像编码为 {0} 格式。</value>
+  </data>
+  <data name="ImageConverterWindow_BMPBitDepth" xml:space="preserve">
+    <value>BMP 位深度：</value>
+  </data>
+  <data name="ImageConverterWindow_BackgroundColor" xml:space="preserve">
+    <value>背景颜色：</value>
+  </data>
+  <data name="ImageConverterWindow_Convert_images" xml:space="preserve">
+    <value>转换图像</value>
+  </data>
+  <data name="ImageConverterWindow_FileNameTemplate" xml:space="preserve">
+    <value>文件名模板：</value>
+  </data>
+  <data name="ImageConverterWindow_Image_converter" xml:space="preserve">
+    <value>图像转换器</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling" xml:space="preserve">
+    <value>JPEG 色度抽样：</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0（文件更小）</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2（均衡）</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4（完整色彩分辨率）</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>4:4:4 能保留文字和锐利边缘周围的更多色彩细节，但通常会生成更大的文件。</value>
+  </data>
+  <data name="ImageConverterWindow_OutputFormat" xml:space="preserve">
+    <value>输出格式：</value>
+  </data>
+  <data name="ImageConverterWindow_PNGBitDepth" xml:space="preserve">
+    <value>PNG 位深度：</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = 不压缩，1 = 最快，9 = 文件最小。所有级别均为无损。</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>PNG 压缩级别：</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilter" xml:space="preserve">
+    <value>PNG 筛选器：</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>自动（所有筛选器）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAverage" xml:space="preserve">
+    <value>平均（左侧和上方）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterNone" xml:space="preserve">
+    <value>不使用筛选器</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth（预测）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub（左侧像素）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up（上方像素）</value>
+  </data>
+  <data name="ImageConverterWindow_Quality" xml:space="preserve">
+    <value>质量：</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>压缩力度：</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>较低的值可加快编码速度。较高的值可生成更小的文件。所有值都会保持图像质量。</value>
+  </data>
+  <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
+    <value>无损</value>
+  </data>
+  <data name="ImageResizerWindow_Fill" xml:space="preserve">
+    <value>填充</value>
+  </data>
+  <data name="ImageResizerWindow_Fit" xml:space="preserve">
+    <value>适应</value>
+  </data>
+  <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
+    <value>图像大小调整工具</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
+    <value>调整图像大小</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
+    <value>调整大小模式</value>
+  </data>
+  <data name="ImageResizerWindow_Stretch" xml:space="preserve">
+    <value>拉伸</value>
+  </data>
   <data name="ImageSplitterViewModel_Grid_size" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
@@ -886,6 +1123,33 @@
   </data>
   <data name="ImageThumbnailerWindow_filename_th" xml:space="preserve">
     <value>$filename_th</value>
+  </data>
+  <data name="ImageWatermarkWindow_Apply_watermark" xml:space="preserve">
+    <value>应用水印</value>
+  </data>
+  <data name="ImageWatermarkWindow_Font_size" xml:space="preserve">
+    <value>字体大小</value>
+  </data>
+  <data name="ImageWatermarkWindow_Image_watermark" xml:space="preserve">
+    <value>图像水印</value>
+  </data>
+  <data name="ImageWatermarkWindow_Margin" xml:space="preserve">
+    <value>外边距</value>
+  </data>
+  <data name="ImageWatermarkWindow_Position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="ImageWatermarkWindow_Rotation" xml:space="preserve">
+    <value>旋转</value>
+  </data>
+  <data name="ImageWatermarkWindow_Scale" xml:space="preserve">
+    <value>缩放</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark" xml:space="preserve">
+    <value>水印</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark_type" xml:space="preserve">
+    <value>水印类型</value>
   </data>
   <data name="IndexerHtml_File_count" xml:space="preserve">
     <value>{0:n0} 个文件</value>
@@ -1180,6 +1444,84 @@
   <data name="MonitorTestWindow_Speed" xml:space="preserve">
     <value>速度</value>
   </data>
+  <data name="MouseHighlighter_AlwaysColor" xml:space="preserve">
+    <value>始终突出显示颜色：</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColorHelp" xml:space="preserve">
+    <value>使用透明颜色禁用持续突出显示。</value>
+  </data>
+  <data name="MouseHighlighter_AutoActivate" xml:space="preserve">
+    <value>ShareX 启动时自动激活</value>
+  </data>
+  <data name="MouseHighlighter_Circle" xml:space="preserve">
+    <value>圆圈突出显示</value>
+  </data>
+  <data name="MouseHighlighter_FadeDelay" xml:space="preserve">
+    <value>淡入淡出延迟（毫秒）：</value>
+  </data>
+  <data name="MouseHighlighter_FadeDuration" xml:space="preserve">
+    <value>淡入淡出持续时间（毫秒）：</value>
+  </data>
+  <data name="MouseHighlighter_FollowCursor" xml:space="preserve">
+    <value>按住按钮时跟随光标</value>
+  </data>
+  <data name="MouseHighlighter_KeepAfterRecording" xml:space="preserve">
+    <value>录制后保持高亮显示</value>
+  </data>
+  <data name="MouseHighlighter_MiddleColor" xml:space="preserve">
+    <value>中间按钮颜色：</value>
+  </data>
+  <data name="MouseHighlighter_MiddleReleaseCrosshairs" xml:space="preserve">
+    <value>释放中间按钮时显示十字准线</value>
+  </data>
+  <data name="MouseHighlighter_Mode" xml:space="preserve">
+    <value>突出显示模式：</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryColor" xml:space="preserve">
+    <value>主按钮颜色：</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryReleaseCrosshairs" xml:space="preserve">
+    <value>在主按钮释放时显示十字准线</value>
+  </data>
+  <data name="MouseHighlighter_Radius" xml:space="preserve">
+    <value>半径（像素）：</value>
+  </data>
+  <data name="MouseHighlighter_RecordingHelp" xml:space="preserve">
+    <value>要突出显示录制中的点击，请在任务设置 → 捕获 → 屏幕录像机中启用鼠标突出显示选项。</value>
+  </data>
+  <data name="MouseHighlighter_ReleaseCrosshairs" xml:space="preserve">
+    <value>释放辅助按钮时显示十字准线</value>
+  </data>
+  <data name="MouseHighlighter_Ripple" xml:space="preserve">
+    <value>波纹</value>
+  </data>
+  <data name="MouseHighlighter_RippleDuration" xml:space="preserve">
+    <value>纹波持续时间（毫秒）：</value>
+  </data>
+  <data name="MouseHighlighter_RippleIntensity" xml:space="preserve">
+    <value>纹波强度：</value>
+  </data>
+  <data name="MouseHighlighter_RippleSize" xml:space="preserve">
+    <value>波纹尺寸（像素）：</value>
+  </data>
+  <data name="MouseHighlighter_SecondaryColor" xml:space="preserve">
+    <value>辅助按钮颜色：</value>
+  </data>
+  <data name="MouseHighlighter_Start" xml:space="preserve">
+    <value>开始突出显示</value>
+  </data>
+  <data name="MouseHighlighter_StartFailed" xml:space="preserve">
+    <value>无法启动鼠标突出显示。</value>
+  </data>
+  <data name="MouseHighlighter_Stop" xml:space="preserve">
+    <value>停止突出显示</value>
+  </data>
+  <data name="MouseHighlighter_StopAfterRecording" xml:space="preserve">
+    <value>录制停止时停止突出显示</value>
+  </data>
+  <data name="MouseHighlighter_Title" xml:space="preserve">
+    <value>鼠标荧光笔</value>
+  </data>
   <data name="NetworkMonitorProbe_Endpoint_failed" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
@@ -1285,12 +1627,6 @@
   <data name="NetworkMonitorWindow_Target" xml:space="preserve">
     <value>目标</value>
   </data>
-  <data name="OCRHelper_Language_unavailable" xml:space="preserve">
-    <value>此系统不提供 {0} 语言用于 OCR。</value>
-  </data>
-  <data name="OCRHelper_Requires_Windows_version" xml:space="preserve">
-    <value>光学字符识别仅适用于 Windows {0} 或更高版本。</value>
-  </data>
   <data name="OCROptions_Bing" xml:space="preserve">
     <value>Bing</value>
   </data>
@@ -1318,6 +1654,9 @@
   <data name="OCRWindow_Close_after_opening" xml:space="preserve">
     <value>打开后关闭</value>
   </data>
+  <data name="OCRWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>已复制到剪贴板</value>
+  </data>
   <data name="OCRWindow_Copy_all" xml:space="preserve">
     <value>全部复制</value>
   </data>
@@ -1327,23 +1666,17 @@
   <data name="OCRWindow_Edit_services" xml:space="preserve">
     <value>编辑服务</value>
   </data>
-  <data name="OCRWindow_Language" xml:space="preserve">
-    <value>语言</value>
-  </data>
   <data name="OCRWindow_Name" xml:space="preserve">
     <value>名称</value>
   </data>
   <data name="OCRWindow_New" xml:space="preserve">
     <value>新建</value>
   </data>
-  <data name="OCRWindow_OCR_help" xml:space="preserve">
-    <value>OCR 帮助</value>
+  <data name="OCRWindow_No_text_found" xml:space="preserve">
+    <value>未找到文本</value>
   </data>
   <data name="OCRWindow_Open_service" xml:space="preserve">
     <value>打开服务...</value>
-  </data>
-  <data name="OCRWindow_Recognition" xml:space="preserve">
-    <value>识别</value>
   </data>
   <data name="OCRWindow_Remove" xml:space="preserve">
     <value>移除</value>
@@ -1353,9 +1686,6 @@
   </data>
   <data name="OCRWindow_Result" xml:space="preserve">
     <value>结果</value>
-  </data>
-  <data name="OCRWindow_Scale_factor" xml:space="preserve">
-    <value>缩放系数</value>
   </data>
   <data name="OCRWindow_Select_a_service" xml:space="preserve">
     <value>选择服务</value>
@@ -1369,8 +1699,8 @@
   <data name="OCRWindow_Select_region" xml:space="preserve">
     <value>选择区域...</value>
   </data>
-  <data name="OCRWindow_Services" xml:space="preserve">
-    <value>服务</value>
+  <data name="OCRWindow_Separate_paragraphs" xml:space="preserve">
+    <value>分隔段落</value>
   </data>
   <data name="OCRWindow_ShareX_Optical_character_recognition" xml:space="preserve">
     <value>ShareX - 光学字符识别</value>
@@ -1606,11 +1936,119 @@
   <data name="QRCodeWindow_px" xml:space="preserve">
     <value>像素</value>
   </data>
+  <data name="RemoteStorageBrowser_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="RemoteStorageBrowser_CopyUrl" xml:space="preserve">
+    <value>复制 URL</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreateFolder" xml:space="preserve">
+    <value>新建文件夹...</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreatedFolder" xml:space="preserve">
+    <value>已创建文件夹“{0}”。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Delete" xml:space="preserve">
+    <value>删除...</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFileConfirmation" xml:space="preserve">
+    <value>要删除文件“{0}”吗？</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFolderConfirmation" xml:space="preserve">
+    <value>要删除文件夹“{0}”吗？</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation" xml:space="preserve">
+    <value>文件夹“{0}”不为空。要删除它及其中的所有内容吗？此操作无法撤销。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Deleted" xml:space="preserve">
+    <value>已删除“{0}”。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Download" xml:space="preserve">
+    <value>下载...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Downloaded" xml:space="preserve">
+    <value>已下载“{0}”。</value>
+  </data>
+  <data name="RemoteStorageBrowser_DropFilesToUpload" xml:space="preserve">
+    <value>拖放文件以上传到此文件夹</value>
+  </data>
+  <data name="RemoteStorageBrowser_EmptyFolder" xml:space="preserve">
+    <value>此文件夹为空。</value>
+  </data>
+  <data name="RemoteStorageBrowser_ItemCount" xml:space="preserve">
+    <value>{0} 个文件，{1} 个文件夹 • 共 {2}</value>
+  </data>
+  <data name="RemoteStorageBrowser_Loading" xml:space="preserve">
+    <value>正在加载...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Location" xml:space="preserve">
+    <value>位置：</value>
+  </data>
+  <data name="RemoteStorageBrowser_Modified" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="RemoteStorageBrowser_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="RemoteStorageBrowser_NameAlreadyExists" xml:space="preserve">
+    <value>已存在名为“{0}”的项目。</value>
+  </data>
+  <data name="RemoteStorageBrowser_NewFolder" xml:space="preserve">
+    <value>新文件夹</value>
+  </data>
+  <data name="RemoteStorageBrowser_NoMatchingItems" xml:space="preserve">
+    <value>没有匹配的项目。</value>
+  </data>
+  <data name="RemoteStorageBrowser_OpenUrl" xml:space="preserve">
+    <value>打开网址</value>
+  </data>
+  <data name="RemoteStorageBrowser_OperationFailed" xml:space="preserve">
+    <value>远程存储操作失败。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Provider" xml:space="preserve">
+    <value>服务提供商：</value>
+  </data>
+  <data name="RemoteStorageBrowser_Refresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="RemoteStorageBrowser_Rename" xml:space="preserve">
+    <value>重命名...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Renamed" xml:space="preserve">
+    <value>已将“{0}”重命名为“{1}”。</value>
+  </data>
+  <data name="RemoteStorageBrowser_SaveDownloadedFile" xml:space="preserve">
+    <value>保存下载的文件</value>
+  </data>
+  <data name="RemoteStorageBrowser_SearchCurrentFolder" xml:space="preserve">
+    <value>搜索当前文件夹...</value>
+  </data>
+  <data name="RemoteStorageBrowser_SelectFilesToUpload" xml:space="preserve">
+    <value>选择要上传的文件</value>
+  </data>
+  <data name="RemoteStorageBrowser_Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="RemoteStorageBrowser_Title" xml:space="preserve">
+    <value>远程存储浏览器</value>
+  </data>
+  <data name="RemoteStorageBrowser_Up" xml:space="preserve">
+    <value>上一级</value>
+  </data>
+  <data name="RemoteStorageBrowser_Upload" xml:space="preserve">
+    <value>上传...</value>
+  </data>
+  <data name="RemoteStorageBrowser_UploadedFiles" xml:space="preserve">
+    <value>已上传 {0} 个文件。</value>
+  </data>
+  <data name="RemoteStorageBrowser_View" xml:space="preserve">
+    <value>查看</value>
+  </data>
   <data name="RulerOverlayControl_Tolerance" xml:space="preserve">
     <value>容差：{0}%</value>
   </data>
   <data name="RulerWindow_ShareX_Ruler" xml:space="preserve">
-    <value>ShareX - 标尺</value>
+    <value>ShareX - 测量</value>
   </data>
   <data name="VideoConverterViewModel_Choose_video" xml:space="preserve">
     <value>选择视频以开始。</value>
@@ -1654,6 +2092,9 @@
   <data name="VideoConverterViewModel_Stopping" xml:space="preserve">
     <value>正在停止转换...</value>
   </data>
+  <data name="VideoConverterWindow_Average_bitrate" xml:space="preserve">
+    <value>平均码率</value>
+  </data>
   <data name="VideoConverterWindow_Browse" xml:space="preserve">
     <value>浏览...</value>
   </data>
@@ -1672,6 +2113,9 @@
   <data name="VideoConverterWindow_File_name" xml:space="preserve">
     <value>文件名</value>
   </data>
+  <data name="VideoConverterWindow_File_size" xml:space="preserve">
+    <value>文件大小</value>
+  </data>
   <data name="VideoConverterWindow_Folder" xml:space="preserve">
     <value>文件夹</value>
   </data>
@@ -1689,6 +2133,12 @@
   </data>
   <data name="VideoConverterWindow_Quality" xml:space="preserve">
     <value>质量</value>
+  </data>
+  <data name="VideoConverterWindow_Resolution" xml:space="preserve">
+    <value>分辨率</value>
+  </data>
+  <data name="VideoConverterWindow_Result" xml:space="preserve">
+    <value>结果</value>
   </data>
   <data name="VideoConverterWindow_ShareX_Video_Converter" xml:space="preserve">
     <value>ShareX - 视频转换器</value>
@@ -1719,6 +2169,30 @@
   </data>
   <data name="VideoConverterWindow_video_output" xml:space="preserve">
     <value>video-output</value>
+  </data>
+  <data name="VideoPlayer_ExitFullscreen" xml:space="preserve">
+    <value>退出全屏</value>
+  </data>
+  <data name="VideoPlayer_Fullscreen" xml:space="preserve">
+    <value>全屏</value>
+  </data>
+  <data name="VideoPlayer_Loading" xml:space="preserve">
+    <value>正在加载视频...</value>
+  </data>
+  <data name="VideoPlayer_Mute" xml:space="preserve">
+    <value>静音</value>
+  </data>
+  <data name="VideoPlayer_Seek" xml:space="preserve">
+    <value>播放位置</value>
+  </data>
+  <data name="VideoPlayer_Title" xml:space="preserve">
+    <value>ShareX - 视频播放器</value>
+  </data>
+  <data name="VideoPlayer_Unmute" xml:space="preserve">
+    <value>取消静音</value>
+  </data>
+  <data name="VideoPlayer_Volume" xml:space="preserve">
+    <value>播放音量</value>
   </data>
   <data name="VideoThumbnailerViewModel_Custom_folder" xml:space="preserve">
     <value>自定义文件夹</value>
@@ -1816,8 +2290,8 @@
   <data name="VideoThumbnailerWindow_Video_files" xml:space="preserve">
     <value>视频文件</value>
   </data>
-  <data name="VideoTrimmer_CachedPreview" xml:space="preserve">
-    <value>近似缓存预览 • 暂停后将精确显示</value>
+  <data name="VideoTrimmer_AllFiles" xml:space="preserve">
+    <value>所有文件 (*.*)</value>
   </data>
   <data name="VideoTrimmer_Cancel" xml:space="preserve">
     <value>取消</value>
@@ -1846,23 +2320,14 @@
   <data name="VideoTrimmer_Exporting" xml:space="preserve">
     <value>正在保存剪辑后的视频…</value>
   </data>
-  <data name="VideoTrimmer_FrameAt" xml:space="preserve">
-    <value>{0} 附近的预览 • 不播放音频</value>
-  </data>
   <data name="VideoTrimmer_InvalidVideo" xml:space="preserve">
     <value>请选择时长已知且有限的视频。</value>
-  </data>
-  <data name="VideoTrimmer_KeyboardHint" xml:space="preserve">
-    <value>拖动手柄进行剪辑，或单击进行定位。左/右：定位。Shift：1 秒。I/O：设置开始/结束。Home/End：转到选择范围边界。</value>
   </data>
   <data name="VideoTrimmer_Loading" xml:space="preserve">
     <value>正在准备时间线预览…</value>
   </data>
   <data name="VideoTrimmer_Lossless" xml:space="preserve">
-    <value>无损（快速）</value>
-  </data>
-  <data name="VideoTrimmer_NoFrame" xml:space="preserve">
-    <value>此位置没有可用的预览帧。</value>
+    <value>无损</value>
   </data>
   <data name="VideoTrimmer_Open" xml:space="preserve">
     <value>打开视频…</value>
@@ -1870,29 +2335,20 @@
   <data name="VideoTrimmer_OutputExtension" xml:space="preserve">
     <value>此导出模式请使用 {0} 扩展名。</value>
   </data>
-  <data name="VideoTrimmer_Position" xml:space="preserve">
-    <value>定位（秒）</value>
+  <data name="VideoTrimmer_PlaybackError" xml:space="preserve">
+    <value>Windows 无法播放此视频。请检查 Windows 是否支持其格式，以及是否已安装 Windows 媒体组件。{0}</value>
   </data>
   <data name="VideoTrimmer_Precise" xml:space="preserve">
-    <value>精确（重新编码）</value>
+    <value>重新编码</value>
   </data>
   <data name="VideoTrimmer_PreciseHint" xml:space="preserve">
     <value>重新编码为 H.264 / AAC MP4，以获得精确的剪切点。</value>
-  </data>
-  <data name="VideoTrimmer_PreviewHint" xml:space="preserve">
-    <value>静帧预览 • 不播放音频</value>
-  </data>
-  <data name="VideoTrimmer_Ready" xml:space="preserve">
-    <value>拖动手柄以选择要保留的部分。</value>
   </data>
   <data name="VideoTrimmer_Reset" xml:space="preserve">
     <value>重置选择范围</value>
   </data>
   <data name="VideoTrimmer_Saved" xml:space="preserve">
     <value>已保存：{0}</value>
-  </data>
-  <data name="VideoTrimmer_SeekHint" xml:space="preserve">
-    <value>方向键：0.1 秒 • Shift：1 秒</value>
   </data>
   <data name="VideoTrimmer_Selection" xml:space="preserve">
     <value>保留 {0}</value>
@@ -1907,7 +2363,7 @@
     <value>显示输出文件夹...</value>
   </data>
   <data name="VideoTrimmer_SourceOverwrite" xml:space="preserve">
-    <value>请选择其他输出文件。无法覆盖源视频。</value>
+    <value>剪辑后的视频无法替换原始视频。请使用其他文件名或保存到其他文件夹。</value>
   </data>
   <data name="VideoTrimmer_Start" xml:space="preserve">
     <value>开始：</value>

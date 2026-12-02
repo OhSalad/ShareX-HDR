@@ -304,11 +304,23 @@
   <data name="FFmpegOptionsWindow_No_devices_found" xml:space="preserve">
     <value>找不到 DirectShow 裝置。桌面擷取已就緒。</value>
   </data>
+  <data name="FFmpegOptionsWindow_None" xml:space="preserve">
+    <value>無</value>
+  </data>
   <data name="FFmpegOptionsWindow_One_device_found" xml:space="preserve">
     <value>找到 {0} 個 DirectShow 裝置。</value>
   </data>
+  <data name="FFmpegOptionsWindow_Palette_diff" xml:space="preserve">
+    <value>僅變動區域</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_full" xml:space="preserve">
+    <value>整個影格</value>
+  </data>
   <data name="FFmpegOptionsWindow_Palette_mode" xml:space="preserve">
     <value>調色盤模式</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Palette_single" xml:space="preserve">
+    <value>逐影格個別處理</value>
   </data>
   <data name="FFmpegOptionsWindow_Path_to_ffmpeg" xml:space="preserve">
     <value>ffmpeg.exe 的路徑</value>
@@ -370,6 +382,12 @@
   <data name="FFmpegOptionsWindow_Slow_presets_warning" xml:space="preserve">
     <value>較慢的預設可能導致螢幕錄製時遺失畫面格。建議使用「fast」或更快的預設。</value>
   </data>
+  <data name="FFmpegOptionsWindow_Source_DDA" xml:space="preserve">
+    <value>桌面擷取 (Desktop Duplication API)</value>
+  </data>
+  <data name="FFmpegOptionsWindow_Source_GDI" xml:space="preserve">
+    <value>桌面擷取 (GDI)</value>
+  </data>
   <data name="FFmpegOptionsWindow_Sources" xml:space="preserve">
     <value>來源</value>
   </data>
@@ -412,8 +430,17 @@
   <data name="Pause" xml:space="preserve">
     <value>暫停</value>
   </data>
-  <data name="RegionCaptureWindow_RectangleRegionTab" xml:space="preserve">
-    <value>擷取區域 (Tab)</value>
+  <data name="RegionCaptureWindow_EllipseRegion" xml:space="preserve">
+    <value>橢圓區域</value>
+  </data>
+  <data name="RegionCaptureWindow_FreehandRegion" xml:space="preserve">
+    <value>手繪區域</value>
+  </data>
+  <data name="RegionCaptureWindow_MoveToolbar" xml:space="preserve">
+    <value>拖曳以移動工具列，按兩下以重設其位置</value>
+  </data>
+  <data name="RegionCaptureWindow_RectangleRegion" xml:space="preserve">
+    <value>擷取區域</value>
   </data>
   <data name="Resume" xml:space="preserve">
     <value>繼續</value>

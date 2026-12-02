@@ -24,13 +24,13 @@
 #endregion License Information (GPL v3)
 
 using ShareX.HelpersLib;
+using SkiaSharp;
 using System;
 using System.Diagnostics;
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Drawing.Imaging;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX.ScreenCaptureLib
 {
@@ -47,10 +47,12 @@ namespace ShareX.ScreenCaptureLib
         private int bestMatchCount, bestMatchIndex, bestIgnoreBottomOffset;
         private WindowInfo selectedWindow;
         private Rectangle selectedRectangle;
+        private readonly RegionCaptureOptions regionCaptureOptions;
 
-        public ScrollingCaptureManager(ScrollingCaptureOptions options)
+        public ScrollingCaptureManager(ScrollingCaptureOptions options, RegionCaptureOptions regionCaptureOptions = null)
         {
             Options = options;
+            this.regionCaptureOptions = regionCaptureOptions;
         }
 
         public void Dispose()
@@ -212,7 +214,13 @@ namespace ShareX.ScreenCaptureLib
 
         public async Task<bool> SelectWindowAsync()
         {
-            var selection = await RegionCaptureTasks.GetRectangleRegionAsync(new RegionCaptureOptions());
+            // Window detection must stay on to select a window to scroll, so only the active monitor setting is taken from the user's region capture options.
+            RegionCaptureOptions selectionOptions = new RegionCaptureOptions()
+            {
+                ActiveMonitorMode = regionCaptureOptions != null && regionCaptureOptions.ActiveMonitorMode
+            };
+
+            var selection = await RegionCaptureTasks.GetRectangleRegionAsync(selectionOptions);
             if (selection == null)
             {
                 return false;
@@ -241,7 +249,7 @@ namespace ShareX.ScreenCaptureLib
         {
             if (lastScreenshot != null && previousScreenshot != null)
             {
-                return ImageHelpers.CompareImages(lastScreenshot, previousScreenshot);
+                return SkiaImageHelpers.CompareImages(lastScreenshot, previousScreenshot);
             }
 
             return false;
@@ -252,13 +260,26 @@ namespace ShareX.ScreenCaptureLib
             return await Task.Run(() => CombineImages(result, currentImage));
         }
 
-        private Bitmap CombineImages(Bitmap result, Bitmap currentImage)
+        private static unsafe int CompareRows(IntPtr first, IntPtr second, int count)
+            => new ReadOnlySpan<byte>(first.ToPointer(), count).SequenceEqual(new ReadOnlySpan<byte>(second.ToPointer(), count)) ? 0 : 1;
+
+        private unsafe Bitmap CombineImages(Bitmap result, Bitmap currentImage)
         {
             if (result == null)
             {
                 status = ScrollingCaptureStatus.Successful;
 
-                return (Bitmap)currentImage.Clone();
+                return currentImage.Copy();
+            }
+
+            // Rows of both images are addressed with the result's stride below. Each capture is clipped to the current screen, so
+            // a display that changes size mid-capture gives a frame that cannot be stitched on, and comparing it would read past
+            // its pixel buffer. It is treated like a frame with no match: the capture ends with what it has.
+            if (currentImage.Width != result.Width || currentImage.Height > result.Height)
+            {
+                status = ScrollingCaptureStatus.Failed;
+
+                return null;
             }
 
             int matchCount = 0;
@@ -270,12 +291,12 @@ namespace ShareX.ScreenCaptureLib
 
             Rectangle rect = new Rectangle(ignoreSideOffset, result.Height - currentImage.Height, currentImage.Width - ignoreSideOffset * 2, currentImage.Height);
 
-            BitmapData bdResult = result.LockBits(new Rectangle(0, 0, result.Width, result.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-            BitmapData bdCurrentImage = currentImage.LockBits(new Rectangle(0, 0, currentImage.Width, currentImage.Height), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
-            int stride = bdResult.Stride;
+            using SkiaPixelBuffer bdResult = new(result, true, PixelAccess.ReadOnly);
+            using SkiaPixelBuffer bdCurrentImage = new(currentImage, true, PixelAccess.ReadOnly);
+            int stride = result.Width * 4;
             int pixelSize = stride / result.Width;
-            IntPtr resultScan0 = bdResult.Scan0 + pixelSize * ignoreSideOffset;
-            IntPtr currentImageScan0 = bdCurrentImage.Scan0 + pixelSize * ignoreSideOffset;
+            IntPtr resultScan0 = (IntPtr)bdResult.Pointer + pixelSize * ignoreSideOffset;
+            IntPtr currentImageScan0 = (IntPtr)bdCurrentImage.Pointer + pixelSize * ignoreSideOffset;
             int compareLength = pixelSize * rect.Width;
 
             int ignoreBottomOffsetMax = currentImage.Height / 3;
@@ -288,7 +309,7 @@ namespace ShareX.ScreenCaptureLib
 
                 for (int i = 0; i <= ignoreBottomOffsetMax; i++)
                 {
-                    if (NativeMethods.memcmp(resultScan0Last - i * stride, currentImageScan0Last - i * stride, compareLength) != 0)
+                    if (CompareRows(resultScan0Last - i * stride, currentImageScan0Last - i * stride, compareLength) != 0)
                     {
                         ignoreBottomOffset += i;
                         break;
@@ -308,7 +329,7 @@ namespace ShareX.ScreenCaptureLib
 
                 for (int y = 0; currentImageY - y >= 0 && currentMatchCount < matchLimit; y++)
                 {
-                    if (NativeMethods.memcmp(resultScan0 + ((rectBottom - y) * stride), currentImageScan0 + ((currentImageY - y) * stride), compareLength) == 0)
+                    if (CompareRows(resultScan0 + ((rectBottom - y) * stride), currentImageScan0 + ((currentImageY - y) * stride), compareLength) == 0)
                     {
                         currentMatchCount++;
                     }
@@ -324,9 +345,6 @@ namespace ShareX.ScreenCaptureLib
                     matchIndex = currentImageY;
                 }
             }
-
-            result.UnlockBits(bdResult);
-            currentImage.UnlockBits(bdCurrentImage);
 
             bool bestGuess = false;
 
@@ -351,17 +369,15 @@ namespace ShareX.ScreenCaptureLib
                         bestIgnoreBottomOffset = ignoreBottomOffset;
                     }
 
-                    Bitmap newResult = new Bitmap(result.Width, result.Height - ignoreBottomOffset + matchHeight);
+                    Bitmap newResult = SkiaImageHelpers.CreateBitmap(result.Width, result.Height - ignoreBottomOffset + matchHeight);
 
-                    using (Graphics g = Graphics.FromImage(newResult))
+                    using (SKCanvas g = new(newResult))
+                    using (SKPaint paint = new() { BlendMode = SKBlendMode.Src })
                     {
-                        g.CompositingMode = CompositingMode.SourceCopy;
-                        g.InterpolationMode = InterpolationMode.NearestNeighbor;
-
-                        g.DrawImage(result, new Rectangle(0, 0, result.Width, result.Height - ignoreBottomOffset),
-                            new Rectangle(0, 0, result.Width, result.Height - ignoreBottomOffset), GraphicsUnit.Pixel);
-                        g.DrawImage(currentImage, new Rectangle(0, result.Height - ignoreBottomOffset, currentImage.Width, matchHeight),
-                            new Rectangle(0, matchIndex + 1, currentImage.Width, matchHeight), GraphicsUnit.Pixel);
+                        g.DrawBitmap(result, SKRect.Create(0, 0, result.Width, result.Height - ignoreBottomOffset),
+                            SKRect.Create(0, 0, result.Width, result.Height - ignoreBottomOffset), paint);
+                        g.DrawBitmap(currentImage, SKRect.Create(0, matchIndex + 1, currentImage.Width, matchHeight),
+                            SKRect.Create(0, result.Height - ignoreBottomOffset, currentImage.Width, matchHeight), paint);
                     }
 
                     if (bestGuess)

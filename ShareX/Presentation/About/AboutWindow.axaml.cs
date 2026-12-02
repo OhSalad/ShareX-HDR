@@ -8,6 +8,17 @@
     modify it under the terms of the GNU General Public License
     as published by the Free Software Foundation; either version 2
     of the License, or (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program; if not, write to the Free Software
+    Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+
+    Optionally you can also view the license at <http://www.gnu.org/licenses/>.
 */
 
 #endregion License Information (GPL v3)
@@ -15,6 +26,7 @@
 #nullable enable
 
 using Avalonia.Controls;
+using Avalonia.Input;
 using ShareX.AvaloniaUI.Theming;
 using ShareX.HelpersLib;
 using ShareX.Localization;
@@ -22,7 +34,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
-using DrawingBitmap = System.Drawing.Bitmap;
+using DrawingBitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX;
 
@@ -47,7 +59,7 @@ public partial class AboutWindow : Window
             LogoImage, ClickerOverlay, ClickerParticleOverlay, SectionsViewer, ClickerHost, AboutPanel.Background,
             [BrandText, ProductNameText, AboutDetailsPanel, CopyrightText]);
 
-        ProductNameText.Text = Program.Title;
+        ProductNameText.Text = ApplicationInfo.Title;
         CopyrightText.Text = Strings.AboutWindow_Copyright;
         SectionsControl.ItemsSource = CreateSections();
 
@@ -71,6 +83,7 @@ public partial class AboutWindow : Window
             _clicker.Dispose();
             _logoBitmap.Dispose();
         };
+        KeyDown += OnWindowKeyDown;
     }
 
     private async void OnOpened(object? sender, EventArgs e)
@@ -83,7 +96,7 @@ public partial class AboutWindow : Window
         }
 
         _updateChecked = true;
-        _updateChecker = Program.UpdateManager.CreateUpdateChecker();
+        _updateChecker = ApplicationState.UpdateManager.CreateUpdateChecker();
         await _updateChecker.CheckUpdateAsync();
 
         UpdateProgress.IsVisible = false;
@@ -119,6 +132,15 @@ public partial class AboutWindow : Window
         if (sender is HyperlinkButton { DataContext: AboutLinkItem item })
         {
             URLHelpers.OpenURL(item.Uri.AbsoluteUri);
+        }
+    }
+
+    private void OnWindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            Close();
         }
     }
 

@@ -30,7 +30,6 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Windows.Forms;
 
 namespace ShareX.ScreenCaptureLib
 {
@@ -45,7 +44,6 @@ namespace ShareX.ScreenCaptureLib
         public Rectangle CaptureArea { get; set; }
         public float Duration { get; set; }
         public bool DrawCursor { get; set; }
-        public HdrCaptureMode CaptureHDREnabled { get; set; }
         public bool UseHdrDxgiPipe { get; set; }
         public HdrTonemapMode HdrTonemapMode { get; set; } = HdrTonemapMode.Auto;
         public float HdrExposure { get; set; } = HdrTonemap.ExposureDefault;
@@ -459,7 +457,7 @@ namespace ShareX.ScreenCaptureLib
 
         private Rectangle GetDDAGrabCaptureArea(out int monitorIndex, out string deviceName)
         {
-            Screen[] screens = Screen.AllScreens.OrderBy(x => !x.Primary).ToArray();
+            DesktopScreen[] screens = DesktopScreen.AllScreens.OrderBy(x => !x.Primary).ToArray();
             monitorIndex = 0;
             Rectangle captureArea = screens[0].Bounds;
             deviceName = screens[0].DeviceName;
@@ -467,7 +465,7 @@ namespace ShareX.ScreenCaptureLib
 
             for (int i = 0; i < screens.Length; i++)
             {
-                Screen screen = screens[i];
+                DesktopScreen screen = screens[i];
                 Rectangle intersection = Rectangle.Intersect(screen.Bounds, CaptureArea);
                 int intersectionArea = intersection.Width * intersection.Height;
 

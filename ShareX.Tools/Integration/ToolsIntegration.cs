@@ -135,6 +135,12 @@ public static class ToolsIntegration
         });
     }
 
+    public static void ShowRemoteStorageBrowserWindow(IEnumerable<IRemoteStorageProvider> providers,
+        RemoteStorageBrowserServices? services = null)
+    {
+        Show(() => new RemoteStorageBrowserWindow(providers, services));
+    }
+
     public static void ShowPinToScreenWindow(PinToScreenServices services, PinToScreenOptions options)
     {
         Show(() => new PinToScreenStartupWindow(services, options));
@@ -155,19 +161,17 @@ public static class ToolsIntegration
 
     public static Task<string?> ShowOCRWindowAsync(
         byte[] imageData,
-        IReadOnlyList<OCRLanguageOption> languages,
         OCROptions options,
         OCRRecognitionHandler recognize,
         OCRRegionCaptureHandler selectRegion,
-        Action<OCROptions>? optionsChanged = null,
-        Action? openHelp = null)
+        Action<OCROptions>? optionsChanged = null)
     {
         AvaloniaBootstrapper.EnsureInitialized();
         TaskCompletionSource<string?> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         Dispatcher.UIThread.Post(() =>
         {
-            OCRWindow window = new(imageData, languages, options, recognize, selectRegion, optionsChanged, openHelp);
+            OCRWindow window = new(imageData, options, recognize, selectRegion, optionsChanged);
             window.Closed += (_, _) => completion.TrySetResult(window.Result);
             window.Show();
         });
@@ -183,6 +187,32 @@ public static class ToolsIntegration
     public static void ShowImageSplitterWindow()
     {
         Show(() => new ImageSplitterWindow());
+    }
+
+    public static void ShowAnimatedGifMakerWindow(IEnumerable<string>? imageFiles = null)
+    {
+        Show(() => new AnimatedGifMakerWindow(imageFiles));
+    }
+
+    public static void ShowAnimatedGifTrimmerWindow(string? inputFilePath = null,
+        Action? playNotificationSound = null)
+    {
+        Show(() => new AnimatedGifTrimmerWindow(inputFilePath, playNotificationSound));
+    }
+
+    public static void ShowImageResizerWindow(IEnumerable<string>? imageFiles = null)
+    {
+        Show(() => new ImageResizerWindow(imageFiles));
+    }
+
+    public static void ShowImageConverterWindow()
+    {
+        Show(() => new ImageConverterWindow());
+    }
+
+    public static void ShowImageWatermarkWindow()
+    {
+        Show(() => new ImageWatermarkWindow());
     }
 
     public static void ShowImageThumbnailerWindow()
@@ -205,15 +235,31 @@ public static class ToolsIntegration
         Show(() => new RulerWindow());
     }
 
+    public static void ShowClassicRulerWindow(ClassicRulerOptions options)
+    {
+        Show(() => new ClassicRulerWindow(options));
+    }
+
+    public static void ShowMouseHighlighterWindow(MouseHighlighterOptions options, Action? settingsChanged = null)
+    {
+        MouseHighlighterManager.ShowWindow(options, settingsChanged);
+    }
+
     public static void ShowVideoConverterWindow(VideoConverterOptions options, VideoConversionHandler handler,
         string? inputFilePath = null)
     {
         Show(() => new VideoConverterWindow(options, handler, inputFilePath));
     }
 
-    public static void ShowVideoTrimmerWindow(string ffmpegPath, string? inputFilePath = null)
+    public static void ShowVideoPlayerWindow(string? inputFilePath = null)
     {
-        Show(() => new VideoTrimmerWindow(ffmpegPath, inputFilePath));
+        Show(() => new VideoPlayerWindow(inputFilePath));
+    }
+
+    public static void ShowVideoTrimmerWindow(string ffmpegPath, string? inputFilePath = null,
+        Action? playNotificationSound = null, Func<string?>? resolveFFmpegPath = null)
+    {
+        Show(() => new VideoTrimmerWindow(ffmpegPath, inputFilePath, playNotificationSound, resolveFFmpegPath));
     }
 
     public static void ShowVideoThumbnailerWindow(string ffmpegPath, VideoThumbnailOptions options,

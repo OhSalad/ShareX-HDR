@@ -157,6 +157,9 @@
   <data name="AfterCaptureWindow_AfterUpload" xml:space="preserve">
     <value>بعد الرفع</value>
   </data>
+  <data name="AfterCaptureWindow_AlsoHeading" xml:space="preserve">
+    <value>أيضًا</value>
+  </data>
   <data name="AfterCaptureWindow_Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
@@ -178,11 +181,50 @@
   <data name="AfterCaptureWindow_FileName" xml:space="preserve">
     <value>اسم الملف</value>
   </data>
+  <data name="AfterCaptureWindow_GoalCopyFile" xml:space="preserve">
+    <value>نسخ الملف</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFileDescription" xml:space="preserve">
+    <value>يضع الملف المحفوظ في الحافظة.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFilePath" xml:space="preserve">
+    <value>نسخ مسار الملف</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFilePathDescription" xml:space="preserve">
+    <value>ينسخ مسار الملف المحفوظ.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFolderPath" xml:space="preserve">
+    <value>نسخ مسار المجلد</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyFolderPathDescription" xml:space="preserve">
+    <value>ينسخ مجلد الملف المحفوظ.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyImage" xml:space="preserve">
+    <value>نسخ الصورة</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyImageDescription" xml:space="preserve">
+    <value>يضع الصورة في الحافظة.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyUrl" xml:space="preserve">
+    <value>نسخ الرابط</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalCopyUrlDescription" xml:space="preserve">
+    <value>يرفعه ثم ينسخ الرابط.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalDescription" xml:space="preserve">
+    <value>تتحدد الخطوات المطلوبة حسب هدفك. أضف ما تريد من الخيارات الإضافية.</value>
+  </data>
+  <data name="AfterCaptureWindow_GoalHeading" xml:space="preserve">
+    <value>ما الذي تريد وضعه في الحافظة؟</value>
+  </data>
   <data name="AfterCaptureWindow_Heading" xml:space="preserve">
     <value>بعد الالتقاط</value>
   </data>
   <data name="AfterCaptureWindow_NoPreview" xml:space="preserve">
     <value>لا تتوفر معاينة للصورة</value>
+  </data>
+  <data name="AfterCaptureWindow_RequiredHeading" xml:space="preserve">
+    <value>مطلوب لهذا الهدف</value>
   </data>
   <data name="AfterCaptureWindow_Subtitle" xml:space="preserve">
     <value>راجع المحتوى الملتقط واختر ما سيحدث بعد ذلك.</value>
@@ -289,6 +331,9 @@
   <data name="ApplicationSettingsWindow_AdvancedUpload" xml:space="preserve">
     <value>الرفع</value>
   </data>
+  <data name="ApplicationSettingsWindow_AlwaysExpandScrollBars" xml:space="preserve">
+    <value>إظهار أشرطة التمرير بعرضها الكامل دائمًا</value>
+  </data>
   <data name="ApplicationSettingsWindow_Application" xml:space="preserve">
     <value>التطبيق</value>
   </data>
@@ -358,6 +403,9 @@
   <data name="ApplicationSettingsWindow_ClipboardFormats" xml:space="preserve">
     <value>صيغة الحافظة</value>
   </data>
+  <data name="ApplicationSettingsWindow_CompactMode" xml:space="preserve">
+    <value>الوضع المضغوط</value>
+  </data>
   <data name="ApplicationSettingsWindow_CustomHotkeysConfigPath" xml:space="preserve">
     <value>مسار مخصص لإعدادات اختصارات لوحة المفاتيح</value>
   </data>
@@ -381,6 +429,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Description" xml:space="preserve">
     <value>الوصف</value>
+  </data>
+  <data name="ApplicationSettingsWindow_DescriptionCantBeEmpty" xml:space="preserve">
+    <value>لايمكن أن يكون الوصف فارغًا.</value>
   </data>
   <data name="ApplicationSettingsWindow_DevMode" xml:space="preserve">
     <value>وضع المطور</value>
@@ -460,6 +511,9 @@
   <data name="ApplicationSettingsWindow_Format" xml:space="preserve">
     <value>الصيغة</value>
   </data>
+  <data name="ApplicationSettingsWindow_FormatCantBeEmpty" xml:space="preserve">
+    <value>لايمكن أن تكون الصيغة فارغة.</value>
+  </data>
   <data name="ApplicationSettingsWindow_General" xml:space="preserve">
     <value>عام</value>
   </data>
@@ -471,6 +525,24 @@
   </data>
   <data name="ApplicationSettingsWindow_HotkeyRepeatLimit" xml:space="preserve">
     <value>الفاصل الزمني لتكرار الاختصار (مللي ثانية)</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackLabel" xml:space="preserve">
+    <value>حزمة الأيقونات:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackLegacy" xml:space="preserve">
+    <value>الكلاسيكية</value>
+  </data>
+  <data name="ApplicationSettingsWindow_IconPackModern" xml:space="preserve">
+    <value>حديثة</value>
+  </data>
+  <data name="ApplicationSettingsWindow_Icons" xml:space="preserve">
+    <value>الأيقونات</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLabel" xml:space="preserve">
+    <value>ظهور معاينة الصورة:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ImagePreviewLocationLabel" xml:space="preserve">
+    <value>موقع معاينة الصورة:</value>
   </data>
   <data name="ApplicationSettingsWindow_ImagePrintSettings" xml:space="preserve">
     <value>إعدادات طباعة الصورة...</value>
@@ -504,6 +576,9 @@
   </data>
   <data name="ApplicationSettingsWindow_Light" xml:space="preserve">
     <value>فاتح</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ListView" xml:space="preserve">
+    <value>عرض كقائمة</value>
   </data>
   <data name="ApplicationSettingsWindow_MainWindow" xml:space="preserve">
     <value>النافذة الرئيسية</value>
@@ -598,6 +673,9 @@
   <data name="ApplicationSettingsWindow_Save" xml:space="preserve">
     <value>حفظ</value>
   </data>
+  <data name="ApplicationSettingsWindow_SaveOCRTextToHistory" xml:space="preserve">
+    <value>اجعل النص في اللقطات قابلاً للبحث في السجل</value>
+  </data>
   <data name="ApplicationSettingsWindow_SaveRecentTasks" xml:space="preserve">
     <value>حفظ المهام الأخيرة</value>
   </data>
@@ -625,8 +703,17 @@
   <data name="ApplicationSettingsWindow_ShowClipboardContentViewer" xml:space="preserve">
     <value>عرض عارض محتوى الحافظة</value>
   </data>
+  <data name="ApplicationSettingsWindow_ShowColumns" xml:space="preserve">
+    <value>عرض الأعمدة</value>
+  </data>
   <data name="ApplicationSettingsWindow_ShowEditWithShareXButtonInWindowsExplorerContextMenu" xml:space="preserve">
-    <value>عرض الخيار "تعديل باستخدام ShareX" على قائمة خيارات الملفات</value>
+    <value>عرض الخيار "تعديل في محرر الصور الخاص بـ ShareX" على قائمة خيارات الملفات</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ShowEditWithShareXPhotoEditorButtonInWindowsExplorerContextMenu" xml:space="preserve">
+    <value>عرض الخيار "تعديل في محرر الصور في ShareX" على قائمة خيارات الملفات</value>
+  </data>
+  <data name="ApplicationSettingsWindow_ShowFileDeleteConfirmation" xml:space="preserve">
+    <value>طلب التأكيد قبل حذف الملفات</value>
   </data>
   <data name="ApplicationSettingsWindow_ShowLargeFileSizeWarning" xml:space="preserve">
     <value>حد التحذير للملفات الكبيرة (ميغابايت)</value>
@@ -664,6 +751,39 @@
   <data name="ApplicationSettingsWindow_SimultaneousUploadLimitLabel" xml:space="preserve">
     <value>عدد المرفوعات في الوقت نفسه:</value>
   </data>
+  <data name="ApplicationSettingsWindow_Spacing" xml:space="preserve">
+    <value>التباعد</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingCompact" xml:space="preserve">
+    <value>مضغوط</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingDefault" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingMenus" xml:space="preserve">
+    <value>القوائم</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingMenusLabel" xml:space="preserve">
+    <value>القوائم:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingPreviewLabel" xml:space="preserve">
+    <value>المعاينة:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSettingsWindowsLabel" xml:space="preserve">
+    <value>نوافذ الإعدادات:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSidebar" xml:space="preserve">
+    <value>الشريط الجانبي</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingSidebarLabel" xml:space="preserve">
+    <value>الشريط الجانبي:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingToolMenus" xml:space="preserve">
+    <value>قوائم الأدوات</value>
+  </data>
+  <data name="ApplicationSettingsWindow_SpacingToolMenusLabel" xml:space="preserve">
+    <value>قوائم الأدوات:</value>
+  </data>
   <data name="ApplicationSettingsWindow_Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
@@ -672,6 +792,9 @@
   </data>
   <data name="ApplicationSettingsWindow_SubFolderPatternLabel" xml:space="preserve">
     <value>نمط المجلدات الفرعية:</value>
+  </data>
+  <data name="ApplicationSettingsWindow_TaskViewModeLabel" xml:space="preserve">
+    <value>طريقة عرض المهام:</value>
   </data>
   <data name="ApplicationSettingsWindow_Theme" xml:space="preserve">
     <value>المظهر</value>
@@ -1186,6 +1309,45 @@
   <data name="DebugLogWindow_UploadPrompt" xml:space="preserve">
     <value>هل تريد رفع سجل تصحيح الأخطاء؟</value>
   </data>
+  <data name="DisplayDiagnosticsWindow_Copied" xml:space="preserve">
+    <value>تم نسخ التقرير إلى الحافظة.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_CopyToClipboard" xml:space="preserve">
+    <value>نسخ إلى الحافظة</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Description" xml:space="preserve">
+    <value>أرفق هذا التقرير عند الإبلاغ عن مشكلة في التحجيم أو تعدد الشاشات أو الالتقاط في المكان الخطأ.</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_DisplayLayout" xml:space="preserve">
+    <value>تخطيط الشاشات</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_MouseCursor" xml:space="preserve">
+    <value>مؤشر الماوس</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_PrimaryMonitor" xml:space="preserve">
+    <value>الشاشة الرئيسية</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_ReservedArea" xml:space="preserve">
+    <value>شريط المهام أو شريط تطبيق</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveAs" xml:space="preserve">
+    <value>حفظ كملف ‎.txt...</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_SaveDialogTitle" xml:space="preserve">
+    <value>حفظ تشخيص الشاشات</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Saved0" xml:space="preserve">
+    <value>تم حفظ التقرير في {0}</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_TextFile" xml:space="preserve">
+    <value>ملف نصي</value>
+  </data>
+  <data name="DisplayDiagnosticsWindow_Title" xml:space="preserve">
+    <value>ShareX - تشخيص الشاشات</value>
+  </data>
   <data name="DragDropUploadWindow_DropHere" xml:space="preserve">
     <value>أفلت هنا</value>
   </data>
@@ -1213,6 +1375,9 @@
   <data name="FailedToSaveSettings" xml:space="preserve">
     <value>فشل حفظ الأعدادات</value>
   </data>
+  <data name="FileDeleteConfirmation_DontRemindAgain" xml:space="preserve">
+    <value>لا تذكّرني مرة أخرى</value>
+  </data>
   <data name="FileExistWindow_Cancel" xml:space="preserve">
     <value>إلغاء</value>
   </data>
@@ -1236,39 +1401,6 @@
   </data>
   <data name="FileExistWindow_UseUniqueName" xml:space="preserve">
     <value>استخدام اسم فريد</value>
-  </data>
-  <data name="FirstTimeConfigWindow_Heading" xml:space="preserve">
-    <value>إعداد ShareX لأول مرة</value>
-  </data>
-  <data name="FirstTimeConfigWindow_OK" xml:space="preserve">
-    <value>موافق</value>
-  </data>
-  <data name="FirstTimeConfigWindow_OptionsLater" xml:space="preserve">
-    <value>يمكنك تغيير هذه الخيارات لاحقًا من إعدادات التطبيق ← التكامل.</value>
-  </data>
-  <data name="FirstTimeConfigWindow_SendToMenu" xml:space="preserve">
-    <value>إظهار ShareX في قائمة «إرسال إلى»</value>
-  </data>
-  <data name="FirstTimeConfigWindow_ShellContextMenu" xml:space="preserve">
-    <value>إظهار «الرفع باستخدام ShareX» في قائمة سياق مستكشف Windows</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindows" xml:space="preserve">
-    <value>تشغيل ShareX عند بدء Windows</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsDisabledByPolicy" xml:space="preserve">
-    <value>تم تعطيل بدء التشغيل بواسطة مؤسستك</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsDisabledByUser" xml:space="preserve">
-    <value>تم تعطيل بدء التشغيل في إدارة المهام</value>
-  </data>
-  <data name="FirstTimeConfigWindow_StartWithWindowsEnabledByPolicy" xml:space="preserve">
-    <value>تم تمكين بدء التشغيل بواسطة مؤسستك</value>
-  </data>
-  <data name="FirstTimeConfigWindow_SteamInApp" xml:space="preserve">
-    <value>أثناء فتح ShareX، إظهار «داخل التطبيق» في Steam</value>
-  </data>
-  <data name="FirstTimeConfigWindow_Subtitle" xml:space="preserve">
-    <value>اختر كيفية تكامل ShareX مع Windows.</value>
   </data>
   <data name="HotkeyManager_ShowFailedHotkeys_Hotkey_registration_failed" xml:space="preserve">
     <value>خطأ في إعداد الاختصارات</value>
@@ -1355,11 +1487,29 @@
   <data name="HotkeySettingsWindow_WindowTitle" xml:space="preserve">
     <value>ShareX - إعدادات اختصارات لوحة المفاتيح</value>
   </data>
+  <data name="IconPackPrompt_ChangeLater" xml:space="preserve">
+    <value>يمكنك تغيير هذا في أي وقت من إعدادات التطبيق.</value>
+  </data>
+  <data name="IconPackPrompt_LegacyDescription" xml:space="preserve">
+    <value>أيقونات ملونة ومفصّلة بأسلوب كلاسيكي.</value>
+  </data>
+  <data name="IconPackPrompt_ModernDescription" xml:space="preserve">
+    <value>أيقونات خطية بسيطة تتبع ألوان السمة.</value>
+  </data>
+  <data name="IconPackPrompt_Subtitle" xml:space="preserve">
+    <value>يحتوي ShareX على أيقونات جديدة. اختر المظهر الذي تفضله.</value>
+  </data>
+  <data name="IconPackPrompt_Title" xml:space="preserve">
+    <value>اختر أيقوناتك</value>
+  </data>
   <data name="ImageData_Write_Error_Message" xml:space="preserve">
     <value>فشل إنشاء الصورة إلى:</value>
   </data>
   <data name="IntegrationHelpers_EditWithShareX" xml:space="preserve">
-    <value>تعديل باستخدام ShareX</value>
+    <value>تعديل في محرر الصور الخاص بـ ShareX</value>
+  </data>
+  <data name="IntegrationHelpers_EditWithShareXPhotoEditor" xml:space="preserve">
+    <value>تعديل في محرر الصور في ShareX</value>
   </data>
   <data name="IntegrationHelpers_UploadWithShareX" xml:space="preserve">
     <value>رفع باستخدام ShareX</value>
@@ -1409,6 +1559,12 @@
   <data name="MainMenuBuilder_AnalyzeImage" xml:space="preserve">
     <value>تحليل الصورة</value>
   </data>
+  <data name="MainMenuBuilder_AnimatedGifMaker" xml:space="preserve">
+    <value>صانع GIF متحرك...</value>
+  </data>
+  <data name="MainMenuBuilder_AnimatedGifTrimmer" xml:space="preserve">
+    <value>أداة قص صور GIF المتحركة...</value>
+  </data>
   <data name="MainMenuBuilder_ApplicationSettings" xml:space="preserve">
     <value>إعدادات التطبيق...</value>
   </data>
@@ -1423,6 +1579,9 @@
   </data>
   <data name="MainMenuBuilder_Capture" xml:space="preserve">
     <value>لقطة شاشة</value>
+  </data>
+  <data name="MainMenuBuilder_ClassicRuler" xml:space="preserve">
+    <value>المسطرة</value>
   </data>
   <data name="MainMenuBuilder_ClipboardViewer" xml:space="preserve">
     <value>عارض الحافظة</value>
@@ -1451,17 +1610,26 @@
   <data name="MainMenuBuilder_Discord" xml:space="preserve">
     <value>Discord...</value>
   </data>
+  <data name="MainMenuBuilder_DisplayDiagnostics" xml:space="preserve">
+    <value>تشخيص الشاشات...</value>
+  </data>
   <data name="MainMenuBuilder_Donate" xml:space="preserve">
     <value>تبرع</value>
   </data>
   <data name="MainMenuBuilder_DragAndDropUpload" xml:space="preserve">
     <value>الرفع بالسحب والإفلات</value>
   </data>
+  <data name="MainMenuBuilder_EditTools" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
   <data name="MainMenuBuilder_EnableHotkeys" xml:space="preserve">
     <value>تفعيل مفاتيح الاختصارات</value>
   </data>
   <data name="MainMenuBuilder_Exit" xml:space="preserve">
     <value>خروج</value>
+  </data>
+  <data name="MainMenuBuilder_FinishEditingTools" xml:space="preserve">
+    <value>تـم</value>
   </data>
   <data name="MainMenuBuilder_FollowShareX" xml:space="preserve">
     <value>متابعة ShareX...</value>
@@ -1490,6 +1658,9 @@
   <data name="MainMenuBuilder_ImageComparer" xml:space="preserve">
     <value>مقارن الصور</value>
   </data>
+  <data name="MainMenuBuilder_ImageConverter" xml:space="preserve">
+    <value>محوّل الصور...</value>
+  </data>
   <data name="MainMenuBuilder_ImageEditor" xml:space="preserve">
     <value>محرّر الصور</value>
   </data>
@@ -1499,6 +1670,9 @@
   <data name="MainMenuBuilder_ImageHistory" xml:space="preserve">
     <value>سجل الصور...</value>
   </data>
+  <data name="MainMenuBuilder_ImageResizer" xml:space="preserve">
+    <value>أداة تغيير حجم الصور...</value>
+  </data>
   <data name="MainMenuBuilder_ImageSplitter" xml:space="preserve">
     <value>مجزّء الصور</value>
   </data>
@@ -1507,6 +1681,9 @@
   </data>
   <data name="MainMenuBuilder_ImageViewer" xml:space="preserve">
     <value>عارض الصور</value>
+  </data>
+  <data name="MainMenuBuilder_ImageWatermark" xml:space="preserve">
+    <value>علامة مائية للصور...</value>
   </data>
   <data name="MainMenuBuilder_IndexFolder" xml:space="preserve">
     <value>فهرسة المجلد...</value>
@@ -1526,8 +1703,14 @@
   <data name="MainMenuBuilder_MonitorTest" xml:space="preserve">
     <value>اختبار الشاشة</value>
   </data>
+  <data name="MainMenuBuilder_MouseHighlighter" xml:space="preserve">
+    <value>تسليط الضوء على الماوس...</value>
+  </data>
   <data name="MainMenuBuilder_NetworkMonitor" xml:space="preserve">
     <value>مراقب الشبكة...</value>
+  </data>
+  <data name="MainMenuBuilder_NewBadge" xml:space="preserve">
+    <value>جديد</value>
   </data>
   <data name="MainMenuBuilder_NoImageEffectPresets" xml:space="preserve">
     <value>لا توجد إعدادات مسبقة لتأثيرات الصور</value>
@@ -1541,8 +1724,14 @@
   <data name="MainMenuBuilder_Open" xml:space="preserve">
     <value>فتح</value>
   </data>
+  <data name="MainMenuBuilder_PhotoEditor" xml:space="preserve">
+    <value>محرر الصور الفوتوغرافية</value>
+  </data>
   <data name="MainMenuBuilder_PinToScreenDialog" xml:space="preserve">
     <value>تثيبت على الشاشة</value>
+  </data>
+  <data name="MainMenuBuilder_PixelEditor" xml:space="preserve">
+    <value>محرر البكسل...</value>
   </data>
   <data name="MainMenuBuilder_QRCode" xml:space="preserve">
     <value>قارئ QR</value>
@@ -1553,11 +1742,17 @@
   <data name="MainMenuBuilder_Region" xml:space="preserve">
     <value>منطقة...</value>
   </data>
+  <data name="MainMenuBuilder_RegionTransparent" xml:space="preserve">
+    <value>منطقة (شفافة)...</value>
+  </data>
+  <data name="MainMenuBuilder_RemoteStorageBrowser" xml:space="preserve">
+    <value>متصفح التخزين البعيد...</value>
+  </data>
   <data name="MainMenuBuilder_RestartAsAdministrator" xml:space="preserve">
     <value>إعادة التشغيل كمسؤول</value>
   </data>
   <data name="MainMenuBuilder_Ruler" xml:space="preserve">
-    <value>المسطرة</value>
+    <value>القياس</value>
   </data>
   <data name="MainMenuBuilder_ScreenColorPicker" xml:space="preserve">
     <value>منتقي الألوان</value>
@@ -1567,6 +1762,9 @@
   </data>
   <data name="MainMenuBuilder_ScreenRecordingGif" xml:space="preserve">
     <value>تسجيل الشاشة (GIF)...</value>
+  </data>
+  <data name="MainMenuBuilder_ScreenshotDelayJustOnce" xml:space="preserve">
+    <value>مرة واحدة فقط</value>
   </data>
   <data name="MainMenuBuilder_ScreenshotsFolder" xml:space="preserve">
     <value>مجلد لقطات الشاشة...</value>
@@ -1586,6 +1784,9 @@
   <data name="MainMenuBuilder_ShowShareX" xml:space="preserve">
     <value>إظهار ShareX</value>
   </data>
+  <data name="MainMenuBuilder_Stats" xml:space="preserve">
+    <value>الإحصاءات...</value>
+  </data>
   <data name="MainMenuBuilder_TaskSettings" xml:space="preserve">
     <value>إعدادات المهمة</value>
   </data>
@@ -1603,6 +1804,21 @@
   </data>
   <data name="MainMenuBuilder_TestUrlShortener" xml:space="preserve">
     <value>اختبار مختصر URL</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryData" xml:space="preserve">
+    <value>البيانات والنصوص</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryImages" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryScreen" xml:space="preserve">
+    <value>الشاشة والألوان</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategorySystem" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="MainMenuBuilder_ToolCategoryVideo" xml:space="preserve">
+    <value>الفيديو</value>
   </data>
   <data name="MainMenuBuilder_Tools" xml:space="preserve">
     <value>الأدوات</value>
@@ -1628,8 +1844,14 @@
   <data name="MainMenuBuilder_VideoConverter" xml:space="preserve">
     <value>محوّل صيغ الفيديو</value>
   </data>
+  <data name="MainMenuBuilder_VideoPlayer" xml:space="preserve">
+    <value>مشغل الفيديو...</value>
+  </data>
   <data name="MainMenuBuilder_VideoThumbnailer" xml:space="preserve">
     <value>صانع مصغرات الفيديو</value>
+  </data>
+  <data name="MainMenuBuilder_VideoTrimmer" xml:space="preserve">
+    <value>برنامج تقطيع الفيديو...</value>
   </data>
   <data name="MainMenuBuilder_Window" xml:space="preserve">
     <value>النافذة</value>
@@ -1640,11 +1862,17 @@
   <data name="MainWindow_AddImageEffects" xml:space="preserve">
     <value>إضافة مؤثرات للصورة...</value>
   </data>
+  <data name="MainWindow_AlwaysOnTop" xml:space="preserve">
+    <value>دائمًا في المقدمة</value>
+  </data>
   <data name="MainWindow_AnalyzeImage" xml:space="preserve">
     <value>تحليل الصورة</value>
   </data>
   <data name="MainWindow_BeautifyImage" xml:space="preserve">
     <value>تحسين صورة</value>
+  </data>
+  <data name="MainWindow_ClearTaskList" xml:space="preserve">
+    <value>مسح قائمة المهام</value>
   </data>
   <data name="MainWindow_ClearThumbnailView" xml:space="preserve">
     <value>مسح عرض الصور المصغرة</value>
@@ -1678,6 +1906,12 @@
   </data>
   <data name="MainWindow_EditImage" xml:space="preserve">
     <value>تعديل الصورة</value>
+  </data>
+  <data name="MainWindow_EditImageInPhotoEditor" xml:space="preserve">
+    <value>تعديل في محرر الصور...</value>
+  </data>
+  <data name="MainWindow_EditImageInPixelEditor" xml:space="preserve">
+    <value>تعديل في محرر البكسل...</value>
   </data>
   <data name="MainWindow_File" xml:space="preserve">
     <value>ملف</value>
@@ -1739,6 +1973,12 @@
   <data name="MainWindow_MarkdownLinkedImage" xml:space="preserve">
     <value>صورة Markdown مرتبطة</value>
   </data>
+  <data name="MainWindow_MaximizeOrRestore" xml:space="preserve">
+    <value>تعظيم أو استعادة</value>
+  </data>
+  <data name="MainWindow_Minimize" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
   <data name="MainWindow_OCRImage" xml:space="preserve">
     <value>صورة OCR...</value>
   </data>
@@ -1762,6 +2002,9 @@
   </data>
   <data name="MainWindow_RemoteDeletion" xml:space="preserve">
     <value>الحذف عن بُعد</value>
+  </data>
+  <data name="MainWindow_ResizeImage" xml:space="preserve">
+    <value>تغيير حجم الصورة...</value>
   </data>
   <data name="MainWindow_RunAction" xml:space="preserve">
     <value>تشغيل الإجراء</value>
@@ -1796,6 +2039,12 @@
   <data name="MainWindow_StopUpload" xml:space="preserve">
     <value>إيقاف الرفع</value>
   </data>
+  <data name="MainWindow_SwitchToListView" xml:space="preserve">
+    <value>تبديل إلى طريقة عرض القائمة</value>
+  </data>
+  <data name="MainWindow_SwitchToThumbnailView" xml:space="preserve">
+    <value>تبديل إلى طريقة عرض الشبكة</value>
+  </data>
   <data name="MainWindow_Text" xml:space="preserve">
     <value>النص</value>
   </data>
@@ -1811,6 +2060,12 @@
   <data name="MainWindow_ThumbnailUrl" xml:space="preserve">
     <value>عنوان URL للصورة المصغرة</value>
   </data>
+  <data name="MainWindow_TrimAnimatedGif" xml:space="preserve">
+    <value>قص صورة GIF متحركة...</value>
+  </data>
+  <data name="MainWindow_TrimVideo" xml:space="preserve">
+    <value>قص الفيديو...</value>
+  </data>
   <data name="MainWindow_UploadSelectedFile" xml:space="preserve">
     <value>رفع الملف المحدد</value>
   </data>
@@ -1822,6 +2077,9 @@
   </data>
   <data name="MainWindow_Vertically" xml:space="preserve">
     <value>عمودياً</value>
+  </data>
+  <data name="MouseHighlighter" xml:space="preserve">
+    <value>تمييز الماوس</value>
   </data>
   <data name="MultiUploadConfirmationWindow_Cancel" xml:space="preserve">
     <value>إلغاء</value>
@@ -1929,6 +2187,75 @@
   <data name="ScreenColorPicker" xml:space="preserve">
     <value>منتقي الألوان</value>
   </data>
+  <data name="ScreenRecorderBar_Bar" xml:space="preserve">
+    <value>الشريط</value>
+  </data>
+  <data name="ScreenRecorderBar_Camera" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="ScreenRecorderBar_Capture" xml:space="preserve">
+    <value>التقاط</value>
+  </data>
+  <data name="ScreenRecorderBar_Cursor" xml:space="preserve">
+    <value>المؤشر</value>
+  </data>
+  <data name="ScreenRecorderBar_LayoutPreview" xml:space="preserve">
+    <value>معاينة التخطيط</value>
+  </data>
+  <data name="ScreenRecorderBar_Microphone" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="ScreenRecorderBar_Off" xml:space="preserve">
+    <value>متوقف</value>
+  </data>
+  <data name="ScreenRecorderBar_On" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="ScreenRecorderBar_Options" xml:space="preserve">
+    <value>الخيارات</value>
+  </data>
+  <data name="ScreenRecorderBar_Overlay" xml:space="preserve">
+    <value>تراكب</value>
+  </data>
+  <data name="ScreenRecorderBar_Record" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
+  <data name="ScreenRecorderBar_RefreshDevices" xml:space="preserve">
+    <value>تحديث الأجهزة</value>
+  </data>
+  <data name="ScreenRecorderBar_ShowBeforeRecording" xml:space="preserve">
+    <value>إظهار شريط التسجيل قبل التسجيل</value>
+  </data>
+  <data name="ScreenRecorderBar_SourceOptions" xml:space="preserve">
+    <value>خيارات {0}</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay" xml:space="preserve">
+    <value>تأخير البدء</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_1Second" xml:space="preserve">
+    <value>ثانية واحدة</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_2Seconds" xml:space="preserve">
+    <value>ثانيتان</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_3Seconds" xml:space="preserve">
+    <value>3 ثوانٍ</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_4Seconds" xml:space="preserve">
+    <value>4 ثوانٍ</value>
+  </data>
+  <data name="ScreenRecorderBar_StartDelay_5Seconds" xml:space="preserve">
+    <value>5 ثوانٍ</value>
+  </data>
+  <data name="ScreenRecorderBar_SystemAudio" xml:space="preserve">
+    <value>صوت النظام</value>
+  </data>
+  <data name="ScreenRecorderBar_TargetUnavailable" xml:space="preserve">
+    <value>لم تعد النافذة المحددة للتسجيل متاحة.</value>
+  </data>
+  <data name="ScreenRecorderBar_Volume" xml:space="preserve">
+    <value>مستوى صوت التسجيل (%)</value>
+  </data>
   <data name="ScreenshotDelay0S" xml:space="preserve">
     <value>تأخير لقطة الشاشة: {0} ثوان</value>
   </data>
@@ -1975,23 +2302,20 @@
   <data name="StartScreen_GetStarted" xml:space="preserve">
     <value>ابدأ</value>
   </data>
-  <data name="StartScreen_PersonalizeSubtitle" xml:space="preserve">
-    <value>اختر الشكل والمظهر المناسبين للتطبيق.</value>
-  </data>
-  <data name="StartScreen_PersonalizeTitle" xml:space="preserve">
-    <value>اجعل ShareX مناسبًا لك</value>
-  </data>
-  <data name="StartScreen_PlatformNote" xml:space="preserve">
-    <value>مفتوح المصدر • مصمم لنظام Windows</value>
-  </data>
   <data name="StartScreen_SettingsNote" xml:space="preserve">
     <value>يمكنك تغيير هذه الخيارات في أي وقت من إعدادات التطبيق.</value>
   </data>
+  <data name="StartScreen_Spacious" xml:space="preserve">
+    <value>واسع</value>
+  </data>
+  <data name="StartScreen_ThankYou" xml:space="preserve">
+    <value>شكرًا لتنزيلك ShareX</value>
+  </data>
+  <data name="StartScreen_UseSystemSetting" xml:space="preserve">
+    <value>استخدام إعداد النظام</value>
+  </data>
   <data name="StartScreen_Welcome" xml:space="preserve">
     <value>مرحبًا بك في ShareX</value>
-  </data>
-  <data name="StartScreen_WelcomeSubtitle" xml:space="preserve">
-    <value>التقط أي شيء وحرّره وشاركه بطريقتك.</value>
   </data>
   <data name="TaskHelpers_AddCustomUploaderConfirmation" xml:space="preserve">
     <value>هل تريد إضافة أداة الرفع المخصصة «{0}»؟</value>
@@ -2006,6 +2330,9 @@
   <data name="TaskHelpers_OpenQuickScreenColorPicker_Copied_to_clipboard___0_" xml:space="preserve">
     <value>تم نسخ {0} إلى الحافظة</value>
   </data>
+  <data name="TaskHelpers_RemoteStorageNotConfigured" xml:space="preserve">
+    <value>قم بتكوين برنامج تحميل Amazon S3 أو FTP أو FTPS أو SFTP في إعدادات الوجهة قبل فتح متصفح التخزين البعيد.</value>
+  </data>
   <data name="TaskHelpers_SetActiveCustomUploaderConfirmation" xml:space="preserve">
     <value>هل تريد تعيين «{0}» كأداة الرفع المخصصة النشطة لـ {1}؟</value>
   </data>
@@ -2014,6 +2341,33 @@
   </data>
   <data name="TaskHelpers_ToggleHotkeys_Hotkeys_enabled_" xml:space="preserve">
     <value>تم تعطيل اختصارات لوحة المفاتيح.</value>
+  </data>
+  <data name="TaskListView_Elapsed" xml:space="preserve">
+    <value>المنقضي</value>
+  </data>
+  <data name="TaskListView_Filename" xml:space="preserve">
+    <value>اسم الملف</value>
+  </data>
+  <data name="TaskListView_History" xml:space="preserve">
+    <value>السجل</value>
+  </data>
+  <data name="TaskListView_InQueue" xml:space="preserve">
+    <value>إدراج في الطابور</value>
+  </data>
+  <data name="TaskListView_Progress" xml:space="preserve">
+    <value>التقدّم</value>
+  </data>
+  <data name="TaskListView_Remaining" xml:space="preserve">
+    <value>المتبقي</value>
+  </data>
+  <data name="TaskListView_Speed" xml:space="preserve">
+    <value>السرعة</value>
+  </data>
+  <data name="TaskListView_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="TaskListView_URL" xml:space="preserve">
+    <value>عنوان URL</value>
   </data>
   <data name="TaskManager_UploadCompletedURL" xml:space="preserve">
     <value>اكتمل الرفع. الرابط: {0}</value>
@@ -2090,11 +2444,17 @@
   <data name="TaskSettingsWindow_AutoCopyImageToClipboard" xml:space="preserve">
     <value>نسخ الصورة تلقائيًا إلى الحافظة</value>
   </data>
+  <data name="TaskSettingsWindow_AutoExpandCanvas" xml:space="preserve">
+    <value>توسيع اللوحة تلقائيًا عند تجاوز النص أو الأشكال للحافة</value>
+  </data>
   <data name="TaskSettingsWindow_AutoIncrementNumber" xml:space="preserve">
     <value>رقم متزايد تلقائيًا:</value>
   </data>
   <data name="TaskSettingsWindow_AutoShortenURLLength" xml:space="preserve">
     <value>طول الاختصار التلقائي لعناوين URL</value>
+  </data>
+  <data name="TaskSettingsWindow_AutoSizeWindow" xml:space="preserve">
+    <value>ضبط حجم النافذة لتناسب الصورة</value>
   </data>
   <data name="TaskSettingsWindow_AutomaticJPEG" xml:space="preserve">
     <value>JPEG تلقائي</value>
@@ -2108,6 +2468,9 @@
   <data name="TaskSettingsWindow_AutomaticallyHideOnScreenCapture" xml:space="preserve">
     <value>الإخفاء تلقائيًا أثناء التقاط الشاشة</value>
   </data>
+  <data name="TaskSettingsWindow_BMPBitDepth" xml:space="preserve">
+    <value>عمق بت BMP:</value>
+  </data>
   <data name="TaskSettingsWindow_BackgroundDimStrengthPercent" xml:space="preserve">
     <value>قوة تعتيم الخلفية (%):</value>
   </data>
@@ -2119,6 +2482,9 @@
   </data>
   <data name="TaskSettingsWindow_Cancel" xml:space="preserve">
     <value>إلغاء</value>
+  </data>
+  <data name="TaskSettingsWindow_CanvasFillColor" xml:space="preserve">
+    <value>لون تعبئة مساحة اللوحة المضافة:</value>
   </data>
   <data name="TaskSettingsWindow_Capture" xml:space="preserve">
     <value>الالتقاط</value>
@@ -2165,6 +2531,12 @@
   <data name="TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink" xml:space="preserve">
     <value>إغلاق نافذة OCR بعد فتح رابط الخدمة</value>
   </data>
+  <data name="TaskSettingsWindow_CompactImageEditorToolbar" xml:space="preserve">
+    <value>شريط أدوات مضغوط لمحرّر الصور</value>
+  </data>
+  <data name="TaskSettingsWindow_CompactRegionCaptureToolbar" xml:space="preserve">
+    <value>شريط أدوات مضغوط لالتقاط المنطقة</value>
+  </data>
   <data name="TaskSettingsWindow_ConfigureWithEllipsis" xml:space="preserve">
     <value>تكوين...</value>
   </data>
@@ -2180,9 +2552,6 @@
   <data name="TaskSettingsWindow_CustomizeToolbarWithEllipsis" xml:space="preserve">
     <value>تخصيص شريط الأدوات...</value>
   </data>
-  <data name="TaskSettingsWindow_DefaultLanguage" xml:space="preserve">
-    <value>اللغة الافتراضية:</value>
-  </data>
   <data name="TaskSettingsWindow_DeleteInputFile" xml:space="preserve">
     <value>حذف ملف الإدخال</value>
   </data>
@@ -2194,6 +2563,9 @@
   </data>
   <data name="TaskSettingsWindow_DetectWindowRegions" xml:space="preserve">
     <value>اكتشاف مناطق النوافذ</value>
+  </data>
+  <data name="TaskSettingsWindow_DimHoveredWindowsAndControls" xml:space="preserve">
+    <value>تعتيم النوافذ وعناصر التحكم عند المرور فوقها</value>
   </data>
   <data name="TaskSettingsWindow_DisableToastNotificationsOnFullscreen" xml:space="preserve">
     <value>تعطيل الإشعارات في وضع ملء الشاشة</value>
@@ -2234,6 +2606,9 @@
   <data name="TaskSettingsWindow_Extensions" xml:space="preserve">
     <value>الامتدادات:</value>
   </data>
+  <data name="TaskSettingsWindow_FFmpegRecorderOnly" xml:space="preserve">
+    <value>يُستخدم فقط مع مسجل FFmpeg. أوقف تشغيل مسجل الشاشة المدمج لتغيير هذا الإعداد.</value>
+  </data>
   <data name="TaskSettingsWindow_FTPAccount" xml:space="preserve">
     <value>حساب FTP:</value>
   </data>
@@ -2270,6 +2645,9 @@
   <data name="TaskSettingsWindow_General" xml:space="preserve">
     <value>عام</value>
   </data>
+  <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
+    <value>مصحح ألوان لقطات شاشة HDR</value>
+  </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>الارتفاع:</value>
   </data>
@@ -2278,6 +2656,9 @@
   </data>
   <data name="TaskSettingsWindow_HideTaskbarWhenItIntersectsACapturedWindow" xml:space="preserve">
     <value>إخفاء شريط المهام عندما يتقاطع مع نافذة ملتقطة</value>
+  </data>
+  <data name="TaskSettingsWindow_HighlightMouseWhileRecording" xml:space="preserve">
+    <value>بدء تشغيل أداة تمييز الماوس تلقائيًا</value>
   </data>
   <data name="TaskSettingsWindow_IfClipboardContainsAFileURLDownloadAndUploadIt" xml:space="preserve">
     <value>إذا كانت الحافظة تحتوي على URL لملف، فنزّله وارفعه</value>
@@ -2330,6 +2711,21 @@
   <data name="TaskSettingsWindow_JPEGQuality" xml:space="preserve">
     <value>جودة JPEG:</value>
   </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling" xml:space="preserve">
+    <value>تقليل عينات اللون في JPEG:</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (ملفات أصغر)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (متوازن)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (دقة لونية كاملة)</value>
+  </data>
+  <data name="TaskSettingsWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>يحافظ 4:4:4 على تفاصيل لونية أكثر حول النصوص والحواف الحادة، لكنه عادةً ينتج ملفات أكبر.</value>
+  </data>
   <data name="TaskSettingsWindow_LeftClickAction" xml:space="preserve">
     <value>إجراء النقر الأيسر:</value>
   </data>
@@ -2345,6 +2741,9 @@
   <data name="TaskSettingsWindow_MiddleClickAction" xml:space="preserve">
     <value>إجراء النقر الأوسط:</value>
   </data>
+  <data name="TaskSettingsWindow_Monitor" xml:space="preserve">
+    <value>الشاشة:</value>
+  </data>
   <data name="TaskSettingsWindow_Mouse4Click" xml:space="preserve">
     <value>نقر زر الماوس 4:</value>
   </data>
@@ -2354,6 +2753,15 @@
   <data name="TaskSettingsWindow_MouseActions" xml:space="preserve">
     <value>إجراءات الماوس</value>
   </data>
+  <data name="TaskSettingsWindow_MouseHighlighterOptions" xml:space="preserve">
+    <value>خيارات تمييز الماوس...</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheel" xml:space="preserve">
+    <value>عجلة الفأرة:</value>
+  </data>
+  <data name="TaskSettingsWindow_MouseWheelTooltip" xml:space="preserve">
+    <value>ما يفعله التمرير بالمكبر. اضغط مع الاستمرار على Ctrl أثناء التمرير لتنفيذ الإجراء الآخر.</value>
+  </data>
   <data name="TaskSettingsWindow_MoveDown" xml:space="preserve">
     <value>نقل إلى أسفل</value>
   </data>
@@ -2362,6 +2770,9 @@
   </data>
   <data name="TaskSettingsWindow_MoveUp" xml:space="preserve">
     <value>نقل إلى أعلى</value>
+  </data>
+  <data name="TaskSettingsWindow_MultiRegionMode" xml:space="preserve">
+    <value>وضع تعدد المناطق</value>
   </data>
   <data name="TaskSettingsWindow_Name" xml:space="preserve">
     <value>الاسم</value>
@@ -2377,6 +2788,84 @@
   </data>
   <data name="TaskSettingsWindow_NamePatterns" xml:space="preserve">
     <value>أنماط الأسماء</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorder" xml:space="preserve">
+    <value>مسجل الشاشة المدمج</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderBitrate" xml:space="preserve">
+    <value>معدل بت الفيديو (كيلوبت/ثانية):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera" xml:space="preserve">
+    <value>تراكب الكاميرا</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Circle" xml:space="preserve">
+    <value>دائرة</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_DefaultDevice" xml:space="preserve">
+    <value>أول كاميرا متاحة</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Device" xml:space="preserve">
+    <value>الكاميرا:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Enabled" xml:space="preserve">
+    <value>إظهار تراكب الكاميرا</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_FPS" xml:space="preserve">
+    <value>معدل إطارات الكاميرا:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Margin" xml:space="preserve">
+    <value>الهامش (بالبكسل):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_NoDevices" xml:space="preserve">
+    <value>لم يتم اكتشاف أي كاميرات</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Rectangle" xml:space="preserve">
+    <value>مستطيل</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Resolution" xml:space="preserve">
+    <value>دقة الالتقاط:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Shape" xml:space="preserve">
+    <value>الشكل:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_UnavailableDevice" xml:space="preserve">
+    <value>الكاميرا غير متاحة</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderCamera_Width" xml:space="preserve">
+    <value>العرض (% من التسجيل):</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderDefaultMicrophone" xml:space="preserve">
+    <value>الميكروفون الافتراضي</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderDefaultSystemAudioDevice" xml:space="preserve">
+    <value>جهاز الإخراج الافتراضي</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderEnabled" xml:space="preserve">
+    <value>استخدام مسجل الشاشة المدمج</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderHDRToneMapping" xml:space="preserve">
+    <value>تعيين نغمات HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderHardware" xml:space="preserve">
+    <value>اشتراط ترميز الفيديو بواسطة العتاد</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderMicrophone" xml:space="preserve">
+    <value>تسجيل الميكروفون</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderMicrophoneDevice" xml:space="preserve">
+    <value>الميكروفون:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderSystemAudio" xml:space="preserve">
+    <value>تسجيل صوت النظام</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderSystemAudioDevice" xml:space="preserve">
+    <value>جهاز صوت النظام:</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderUnavailableMicrophone" xml:space="preserve">
+    <value>ميكروفون غير متاح</value>
+  </data>
+  <data name="TaskSettingsWindow_NativeRecorderUnavailableSystemAudioDevice" xml:space="preserve">
+    <value>جهاز إخراج غير متاح</value>
   </data>
   <data name="TaskSettingsWindow_No" xml:space="preserve">
     <value>لا</value>
@@ -2398,12 +2887,6 @@
   </data>
   <data name="TaskSettingsWindow_OCR" xml:space="preserve">
     <value>OCR</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRHelp" xml:space="preserve">
-    <value>مساعدة OCR...</value>
-  </data>
-  <data name="TaskSettingsWindow_OCRLanguagesAreUnavailable" xml:space="preserve">
-    <value>لغات OCR غير متاحة</value>
   </data>
   <data name="TaskSettingsWindow_OnlyApplyEffectsToRegionCapture" xml:space="preserve">
     <value>تطبيق التأثيرات على التقاط المنطقة فقط</value>
@@ -2458,6 +2941,33 @@
   </data>
   <data name="TaskSettingsWindow_PNGBitDepth" xml:space="preserve">
     <value>عمق بت PNG:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = بدون ضغط، 1 = الأسرع، 9 = أصغر الملفات. جميع المستويات دون فقدان الجودة.</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>مستوى ضغط PNG:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilter" xml:space="preserve">
+    <value>مرشح PNG:</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>تلقائي (جميع المرشحات)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterAverage" xml:space="preserve">
+    <value>المتوسط (اليسار والأعلى)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterNone" xml:space="preserve">
+    <value>بدون ترشيح</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth (التنبؤ)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub (البكسل الأيسر)</value>
+  </data>
+  <data name="TaskSettingsWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up (البكسل العلوي)</value>
   </data>
   <data name="TaskSettingsWindow_Pattern" xml:space="preserve">
     <value>النمط:</value>
@@ -2539,6 +3049,9 @@
   </data>
   <data name="TaskSettingsWindow_RightClickAction" xml:space="preserve">
     <value>إجراء النقر الأيمن:</value>
+  </data>
+  <data name="TaskSettingsWindow_RightClickDeletesShape" xml:space="preserve">
+    <value>النقر بزر الماوس الأيمن يحذف الشكل الموجود تحت المؤشر</value>
   </data>
   <data name="TaskSettingsWindow_RightClickToInsertAnInputOrOutputFileToken" xml:space="preserve">
     <value>انقر بزر الماوس الأيمن لإدراج رمز ملف إدخال أو إخراج.</value>
@@ -2639,9 +3152,6 @@
   <data name="TaskSettingsWindow_StartDelaySeconds" xml:space="preserve">
     <value>تأخير البدء (بالثواني):</value>
   </data>
-  <data name="TaskSettingsWindow_StartRecordingAfterADelay" xml:space="preserve">
-    <value>بدء التسجيل بعد تأخير</value>
-  </data>
   <data name="TaskSettingsWindow_Task" xml:space="preserve">
     <value>المهمة</value>
   </data>
@@ -2678,8 +3188,17 @@
   <data name="TaskSettingsWindow_TimeZoneLabel" xml:space="preserve">
     <value>المنطقة الزمنية:</value>
   </data>
+  <data name="TaskSettingsWindow_ToastMonitorNotConnected0" xml:space="preserve">
+    <value>الشاشة {0} (غير متصلة)</value>
+  </data>
+  <data name="TaskSettingsWindow_ToastMonitorScreen0123" xml:space="preserve">
+    <value>الشاشة {0}: {1} ({2} عند {3})</value>
+  </data>
   <data name="TaskSettingsWindow_ToastNotification" xml:space="preserve">
     <value>الإشعار</value>
+  </data>
+  <data name="TaskSettingsWindow_ToolbarButtonSizePixels" xml:space="preserve">
+    <value>حجم أزرار شريط الأدوات (بكسل):</value>
   </data>
   <data name="TaskSettingsWindow_Tools" xml:space="preserve">
     <value>الأدوات</value>
@@ -2729,6 +3248,9 @@
   <data name="TaskSettingsWindow_UseCustomTimeZone" xml:space="preserve">
     <value>استخدام منطقة زمنية مخصصة</value>
   </data>
+  <data name="TaskSettingsWindow_UseCustomToolbarButtonSize" xml:space="preserve">
+    <value>استخدام حجم مخصص لأزرار شريط الأدوات</value>
+  </data>
   <data name="TaskSettingsWindow_UseFixedDuration" xml:space="preserve">
     <value>استخدام مدة ثابتة</value>
   </data>
@@ -2744,6 +3266,9 @@
   <data name="TaskSettingsWindow_UseSquareMagnifier" xml:space="preserve">
     <value>استخدام مكبر مربع</value>
   </data>
+  <data name="TaskSettingsWindow_UseStartDelay" xml:space="preserve">
+    <value>استخدام تأخير بدء التسجيل</value>
+  </data>
   <data name="TaskSettingsWindow_WatchFolderSummary" xml:space="preserve">
     <value>{0} — {1} — تضمين المجلدات الفرعية: {2}</value>
   </data>
@@ -2755,6 +3280,18 @@
   </data>
   <data name="TaskSettingsWindow_WaveAudio" xml:space="preserve">
     <value>صوت Wave</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>جهد ضغط WebP:</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>القيم الأقل تجعل الترميز أسرع. القيم الأعلى تنتج ملفات أصغر. جميع القيم تحافظ على جودة الصورة.</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPLossless" xml:space="preserve">
+    <value>بدون فقدان</value>
+  </data>
+  <data name="TaskSettingsWindow_WebPQuality" xml:space="preserve">
+    <value>جودة WebP:</value>
   </data>
   <data name="TaskSettingsWindow_Width" xml:space="preserve">
     <value>العرض:</value>

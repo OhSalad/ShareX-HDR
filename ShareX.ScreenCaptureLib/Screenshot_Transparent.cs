@@ -26,10 +26,10 @@
 using ShareX.HelpersLib;
 using System;
 using System.Drawing;
-using System.Drawing.Imaging;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
-using System.Windows.Forms;
+using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX.ScreenCaptureLib
 {
@@ -37,21 +37,44 @@ namespace ShareX.ScreenCaptureLib
     {
         public Bitmap CaptureWindowTransparent(IntPtr handle)
         {
-            if (handle.ToInt32() > 0)
+            return CaptureWindowTransparentCore(handle, null, Rectangle.Empty);
+        }
+
+        /// <summary>
+        /// Captures a window's rounded corners and, with <see cref="CaptureShadow"/>, its shadow from the live screen,
+        /// but keeps the opaque window pixels of <paramref name="windowImage"/>, an earlier capture of
+        /// <paramref name="windowRectangle"/> such as an annotated region capture. Returns null when the window has moved
+        /// since or its transparency can't be captured, so the caller can keep its own image.
+        /// </summary>
+        public Bitmap CaptureWindowTransparent(IntPtr handle, Bitmap windowImage, Rectangle windowRectangle)
+        {
+            ArgumentNullException.ThrowIfNull(windowImage);
+
+            return CaptureWindowTransparentCore(handle, windowImage, windowRectangle);
+        }
+
+        private Bitmap CaptureWindowTransparentCore(IntPtr handle, Bitmap windowImage, Rectangle windowRectangle)
+        {
+            if (handle != IntPtr.Zero)
             {
-                if (CaptureHDREnabled)
-                {
-                    // White/black GDI differencing cannot reconstruct alpha from DXGI HDR
-                    // surfaces and would skip tonemap. Capture the window rect through the
-                    // same HDR path used by clipboard, editor, history, and upload.
-                    return CaptureWindow(handle);
-                }
                 Rectangle rect = CaptureHelpers.GetWindowRectangle(handle);
+                if (HdrDisplayProbe.ResolveHdrPipeline(HdrCaptureMode, rect))
+                {
+                    return windowImage == null ? CaptureWindow(handle) : null;
+                }
+
+                if (windowImage != null && (rect != windowRectangle || windowImage.Width != rect.Width || windowImage.Height != rect.Height))
+                {
+                    DebugHelper.WriteLine("Transparent capture skipped. Reason: Window rectangle changed.");
+                    return null;
+                }
+
+                Rectangle windowBounds = rect;
 
                 if (CaptureShadow && !NativeMethods.IsZoomed(handle) && NativeMethods.IsDWMEnabled())
                 {
                     rect.Inflate(ShadowOffset, ShadowOffset);
-                    Rectangle intersectBounds = Screen.AllScreens.Select(x => x.Bounds).Where(x => x.IntersectsWith(rect)).Combine();
+                    Rectangle intersectBounds = DesktopScreen.AllScreens.Select(x => x.Bounds).Where(x => x.IntersectsWith(rect)).Combine();
                     rect.Intersect(intersectBounds);
                 }
 
@@ -66,7 +89,8 @@ namespace ShareX.ScreenCaptureLib
                         isTaskbarHide = NativeMethods.SetTaskbarVisibilityIfIntersect(false, rect);
                     }
 
-                    if (CaptureCursor)
+                    // A window image already shows the cursor if the region capture drew it.
+                    if (CaptureCursor && windowImage == null)
                     {
                         try
                         {
@@ -78,56 +102,49 @@ namespace ShareX.ScreenCaptureLib
                         }
                     }
 
-                    using (Form form = new Form())
+                    using (WindowsNativeWindow window = new("ShareX - Transparent capture background", rect,
+                        WindowStyles.WS_EX_LAYERED | WindowStyles.WS_EX_TOOLWINDOW | WindowStyles.WS_EX_NOACTIVATE))
                     {
-                        form.BackColor = Color.White;
-                        form.FormBorderStyle = FormBorderStyle.None;
-                        form.ShowInTaskbar = false;
-                        form.StartPosition = FormStartPosition.Manual;
-                        form.Location = new Point(rect.X, rect.Y);
-                        form.Size = new Size(rect.Width, rect.Height);
-
-                        NativeMethods.ShowWindow(form.Handle, (int)WindowShowStyle.ShowNoActivate);
-
-                        if (!NativeMethods.SetWindowPos(form.Handle, handle, 0, 0, 0, 0,
+                        window.SetBackground(Color.White, rect);
+                        NativeMethods.ShowWindow(window.Handle, (int)WindowShowStyle.ShowNoActivate);
+                        if (!NativeMethods.SetWindowPos(window.Handle, handle, 0, 0, 0, 0,
                             SetWindowPosFlags.SWP_NOMOVE | SetWindowPosFlags.SWP_NOSIZE | SetWindowPosFlags.SWP_NOACTIVATE))
                         {
-                            form.Close();
                             DebugHelper.WriteLine("Transparent capture failed. Reason: SetWindowPos fail.");
-                            return CaptureWindow(handle);
+                            return windowImage == null ? CaptureWindow(handle) : null;
                         }
-
-                        Application.DoEvents();
-                        Thread.Sleep(10);
-
+                        FlushCaptureBackground();
                         whiteBackground = CaptureRectangleNative(rect);
-
-                        form.BackColor = Color.Black;
-                        Application.DoEvents();
-                        Thread.Sleep(10);
-
+                        window.SetBackground(Color.Black, rect);
+                        FlushCaptureBackground();
                         blackBackground = CaptureRectangleNative(rect);
-
-                        form.BackColor = Color.White;
-                        Application.DoEvents();
-                        Thread.Sleep(10);
-
+                        window.SetBackground(Color.White, rect);
+                        FlushCaptureBackground();
                         whiteBackground2 = CaptureRectangleNative(rect);
-
-                        form.Close();
                     }
 
                     Bitmap transparentImage;
 
-                    if (ImageHelpers.CompareImages(whiteBackground, whiteBackground2))
+                    if (SkiaImageHelpers.CompareImages(whiteBackground, whiteBackground2))
                     {
                         transparentImage = CreateTransparentImage(whiteBackground, blackBackground);
                         isTransparent = true;
+                    }
+                    else if (windowImage != null)
+                    {
+                        DebugHelper.WriteLine("Transparent capture skipped. Reason: Images not equal.");
+                        whiteBackground2.Dispose();
+                        return null;
                     }
                     else
                     {
                         DebugHelper.WriteLine("Transparent capture failed. Reason: Images not equal.");
                         transparentImage = whiteBackground2;
+                    }
+
+                    if (windowImage != null)
+                    {
+                        CopyOpaquePixels(windowImage, transparentImage, new Point(windowBounds.X - rect.X, windowBounds.Y - rect.Y));
                     }
 
                     if (cursorData != null)
@@ -137,7 +154,7 @@ namespace ShareX.ScreenCaptureLib
 
                     if (isTransparent)
                     {
-                        transparentImage = ImageHelpers.AutoCropImage(transparentImage);
+                        transparentImage = SkiaImageHelpers.AutoCropImage(transparentImage);
 
                         if (!CaptureShadow)
                         {
@@ -163,6 +180,63 @@ namespace ShareX.ScreenCaptureLib
             return null;
         }
 
+        /// <summary>
+        /// Copies <paramref name="source"/> onto <paramref name="destination"/> at <paramref name="offset"/> as opaque
+        /// pixels, except where a pixel in the source's corner squares or outer edge is not opaque in the destination, so
+        /// the rounded corners and the translucent Windows 11 border keep their transparency instead of the desktop
+        /// behind them. Translucent window content such as acrylic is taken from the source, because annotations may
+        /// cover it.
+        /// </summary>
+        internal static void CopyOpaquePixels(Bitmap source, Bitmap destination, Point offset)
+        {
+            // Covers the 8 px Windows 11 corner radius up to 400% scaling.
+            const int maxCornerSize = 32;
+            const int edgeSize = 2;
+            int cornerSize = Math.Min(maxCornerSize, Math.Min(source.Width, source.Height) / 2);
+
+            Rectangle area = Rectangle.Intersect(new Rectangle(offset, new Size(source.Width, source.Height)),
+                new Rectangle(0, 0, destination.Width, destination.Height));
+
+            if (area.IsEmpty)
+            {
+                return;
+            }
+
+            using (SkiaPixelBuffer sourceBuffer = new SkiaPixelBuffer(source, true, PixelAccess.ReadOnly))
+            using (SkiaPixelBuffer destinationBuffer = new SkiaPixelBuffer(destination, true))
+            {
+                for (int y = area.Top; y < area.Bottom; y++)
+                {
+                    int sourceY = y - offset.Y;
+                    bool cornerRow = sourceY < cornerSize || sourceY >= source.Height - cornerSize;
+                    bool edgeRow = sourceY < edgeSize || sourceY >= source.Height - edgeSize;
+
+                    for (int x = area.Left; x < area.Right; x++)
+                    {
+                        int sourceX = x - offset.X;
+                        bool keepTransparency = edgeRow || sourceX < edgeSize || sourceX >= source.Width - edgeSize ||
+                            (cornerRow && (sourceX < cornerSize || sourceX >= source.Width - cornerSize));
+
+                        if (!keepTransparency || destinationBuffer.GetPixel(x, y).Alpha == 255)
+                        {
+                            ColorBgra color = sourceBuffer.GetPixel(sourceX, sourceY);
+                            color.Alpha = 255;
+                            destinationBuffer.SetPixel(x, y, color);
+                        }
+                    }
+                }
+            }
+        }
+
+        private static void FlushCaptureBackground()
+        {
+            if (NativeMethods.IsDWMEnabled()) DwmFlush();
+            Thread.Sleep(10);
+        }
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmFlush();
+
         public Bitmap CaptureActiveWindowTransparent()
         {
             IntPtr handle = NativeMethods.GetForegroundWindow();
@@ -172,13 +246,13 @@ namespace ShareX.ScreenCaptureLib
 
         private Bitmap CreateTransparentImage(Bitmap whiteBackground, Bitmap blackBackground)
         {
-            if (whiteBackground != null && blackBackground != null && whiteBackground.Size == blackBackground.Size)
+            if (whiteBackground != null && blackBackground != null && whiteBackground.GetSize() == blackBackground.GetSize())
             {
-                Bitmap result = new Bitmap(whiteBackground.Width, whiteBackground.Height, PixelFormat.Format32bppArgb);
+                Bitmap result = SkiaImageHelpers.CreateBitmap(whiteBackground.Width, whiteBackground.Height);
 
-                using (UnsafeBitmap whiteBitmap = new UnsafeBitmap(whiteBackground, true, ImageLockMode.ReadOnly))
-                using (UnsafeBitmap blackBitmap = new UnsafeBitmap(blackBackground, true, ImageLockMode.ReadOnly))
-                using (UnsafeBitmap resultBitmap = new UnsafeBitmap(result, true, ImageLockMode.WriteOnly))
+                using (SkiaPixelBuffer whiteBitmap = new SkiaPixelBuffer(whiteBackground, true, PixelAccess.ReadOnly))
+                using (SkiaPixelBuffer blackBitmap = new SkiaPixelBuffer(blackBackground, true, PixelAccess.ReadOnly))
+                using (SkiaPixelBuffer resultBitmap = new SkiaPixelBuffer(result, true, PixelAccess.WriteOnly))
                 {
                     int pixelCount = blackBitmap.PixelCount;
 
@@ -213,10 +287,16 @@ namespace ShareX.ScreenCaptureLib
 
         private void TrimShadow(Bitmap bitmap)
         {
-            int cornerSize = 10;
+            // The auto-cropped image has no minimum size, and SkiaPixelBuffer does not check bounds, so the corners must fit in it.
+            int cornerSize = Math.Min(10, Math.Min(bitmap.Width, bitmap.Height));
             int alphaOffset = 200;
 
-            using (UnsafeBitmap unsafeBitmap = new UnsafeBitmap(bitmap, true))
+            if (cornerSize <= 0)
+            {
+                return;
+            }
+
+            using (SkiaPixelBuffer unsafeBitmap = new SkiaPixelBuffer(bitmap, true))
             {
                 for (int i = 0; i < cornerSize; i++)
                 {

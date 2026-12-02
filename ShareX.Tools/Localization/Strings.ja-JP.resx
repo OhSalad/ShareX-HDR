@@ -214,11 +214,141 @@
   <data name="AnalyzeImageWindow_ShareX_Analyze_image" xml:space="preserve">
     <value>ShareX - 画像を分析</value>
   </data>
+  <data name="AnimatedGifMakerViewModel_Create_failed" xml:space="preserve">
+    <value>GIF を作成できませんでした: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Created" xml:space="preserve">
+    <value>アニメーション GIF を作成しました。</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Creating" xml:space="preserve">
+    <value>アニメーション GIF を作成しています...</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_failed" xml:space="preserve">
+    <value>プレビューに失敗しました: {0}</value>
+  </data>
+  <data name="AnimatedGifMakerViewModel_Preview_info" xml:space="preserve">
+    <value>{0} フレーム • {1} ms</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_images_dialog" xml:space="preserve">
+    <value>画像を追加</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Add_two_images_to_preview" xml:space="preserve">
+    <value>アニメーションをプレビューするには、2 枚以上の画像を追加してください。</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animated_GIF_maker" xml:space="preserve">
+    <value>アニメーション GIF メーカー</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Animation" xml:space="preserve">
+    <value>アニメーション</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Create_GIF" xml:space="preserve">
+    <value>GIF を作成...</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Frame_delay" xml:space="preserve">
+    <value>フレーム遅延</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_GIF_images" xml:space="preserve">
+    <value>GIF 画像</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Loop_animation" xml:space="preserve">
+    <value>アニメーションをループ</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Output" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Preview" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Repeat_count" xml:space="preserve">
+    <value>繰り返し回数</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Save_GIF_dialog" xml:space="preserve">
+    <value>アニメーション GIF を保存</value>
+  </data>
+  <data name="AnimatedGifMakerWindow_Zero_repeats_forever" xml:space="preserve">
+    <value>0 は無限に繰り返します。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ChooseGif" xml:space="preserve">
+    <value>アニメーションGIFを開くかドロップして開始します</value>
+  </data>
+  <data name="AnimatedGifTrimmer_CropHint" xml:space="preserve">
+    <value>プレビュー上をドラッグしてトリミング</value>
+  </data>
+  <data name="AnimatedGifTrimmer_DependentFrame" xml:space="preserve">
+    <value>この範囲の先頭フレームには前のフレームが必要です。ロスレスで出力するには別の開始フレームを選択してください。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Export" xml:space="preserve">
+    <value>トリミングしたGIFを保存…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Exporting" xml:space="preserve">
+    <value>トリミングしたGIFを保存中…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Frame" xml:space="preserve">
+    <value>フレーム {0} / {1}</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Gif" xml:space="preserve">
+    <value>アニメーションGIF</value>
+  </data>
+  <data name="AnimatedGifTrimmer_GifFiles" xml:space="preserve">
+    <value>GIFファイル</value>
+  </data>
+  <data name="AnimatedGifTrimmer_InvalidGif" xml:space="preserve">
+    <value>2フレーム以上のアニメーションGIFを選択してください。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Loading" xml:space="preserve">
+    <value>GIFのタイムラインを準備中…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Lossless" xml:space="preserve">
+    <value>ロスレス</value>
+  </data>
+  <data name="AnimatedGifTrimmer_NextFrame" xml:space="preserve">
+    <value>次のフレーム</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Open" xml:space="preserve">
+    <value>GIFを開く…</value>
+  </data>
+  <data name="AnimatedGifTrimmer_OutputExtension" xml:space="preserve">
+    <value>出力ファイルの拡張子には .gif を使用してください。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Play" xml:space="preserve">
+    <value>再生</value>
+  </data>
+  <data name="AnimatedGifTrimmer_PreviousFrame" xml:space="preserve">
+    <value>前のフレーム</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Reencode" xml:space="preserve">
+    <value>再エンコード</value>
+  </data>
+  <data name="AnimatedGifTrimmer_ResetCrop" xml:space="preserve">
+    <value>トリミングとサイズをリセット</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Size" xml:space="preserve">
+    <value>出力サイズ</value>
+  </data>
+  <data name="AnimatedGifTrimmer_SourceOverwrite" xml:space="preserve">
+    <value>トリミングしたGIFは別のファイル名または別のフォルダーに保存してください。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Timeline" xml:space="preserve">
+    <value>GIFのタイムラインとトリミング範囲</value>
+  </data>
+  <data name="AnimatedGifTrimmer_Title" xml:space="preserve">
+    <value>ShareX - アニメーションGIFトリマー</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UnsupportedGif" xml:space="preserve">
+    <value>このGIFにはプレーンテキストのグラフィックブロックが含まれており、ロスレストリマーで安全にコピーできません。</value>
+  </data>
+  <data name="AnimatedGifTrimmer_UseReencode" xml:space="preserve">
+    <value>この範囲には前のフレームが必要なため、ロスレスで保存できません。トリミングモードを「再エンコード」にして、もう一度保存してください。</value>
+  </data>
   <data name="BackgroundRemoverViewModel_Background_removed_ms" xml:space="preserve">
     <value>{0} ms で背景を削除しました。</value>
   </data>
   <data name="BackgroundRemoverViewModel_Image_saved_file_path" xml:space="preserve">
-    <value>画像を保存しました。\nファイル パス: {0}</value>
+    <value>画像を保存しました。
+ファイル パス: {0}</value>
   </data>
   <data name="BackgroundRemoverViewModel_Select_image_dialog" xml:space="preserve">
     <value>画像を選択</value>
@@ -310,6 +440,18 @@
   <data name="BorderlessWindowWindow_Window_title" xml:space="preserve">
     <value>ウィンドウ タイトル</value>
   </data>
+  <data name="ClassicRulerOverlayControl_Distance" xml:space="preserve">
+    <value>距離: {0:0.00} px | 角度: {1:0.00}°</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Position" xml:space="preserve">
+    <value>X: {0} | Y: {1} | 右: {2} | 下: {3}</value>
+  </data>
+  <data name="ClassicRulerOverlayControl_Size" xml:space="preserve">
+    <value>幅: {0} px | 高さ: {1} px | 面積: {2} px | 外周: {3} px</value>
+  </data>
+  <data name="ClassicRulerWindow_Title" xml:space="preserve">
+    <value>ShareX - 定規</value>
+  </data>
   <data name="ClipboardViewerViewModel_Clipboard_content" xml:space="preserve">
     <value>クリップボードの内容</value>
   </data>
@@ -329,7 +471,9 @@
     <value>1 個の形式</value>
   </data>
   <data name="ClipboardViewerViewModel_Preview_failed" xml:space="preserve">
-    <value>このクリップボード形式をプレビューできませんでした。\n\n{0}</value>
+    <value>このクリップボード形式をプレビューできませんでした。
+
+{0}</value>
   </data>
   <data name="ClipboardViewerViewModel_Preview_unavailable" xml:space="preserve">
     <value>プレビューできません</value>
@@ -341,7 +485,8 @@
     <value>テキスト  |  {0:N0} 文字</value>
   </data>
   <data name="ClipboardViewerViewModel_Unable_read_clipboard" xml:space="preserve">
-    <value>クリップボードを読み取れません\n{0}</value>
+    <value>クリップボードを読み取れません
+{0}</value>
   </data>
   <data name="ClipboardViewerWindow_Clear" xml:space="preserve">
     <value>クリア</value>
@@ -790,6 +935,102 @@
   <data name="ImageComparerWindow_Slider" xml:space="preserve">
     <value>スライダー</value>
   </data>
+  <data name="ImageConverterService_Failed_to_encode_image" xml:space="preserve">
+    <value>画像を {0} 形式でエンコードできませんでした。</value>
+  </data>
+  <data name="ImageConverterWindow_BMPBitDepth" xml:space="preserve">
+    <value>BMP ビット深度:</value>
+  </data>
+  <data name="ImageConverterWindow_BackgroundColor" xml:space="preserve">
+    <value>背景色:</value>
+  </data>
+  <data name="ImageConverterWindow_Convert_images" xml:space="preserve">
+    <value>画像を変換</value>
+  </data>
+  <data name="ImageConverterWindow_FileNameTemplate" xml:space="preserve">
+    <value>ファイル名テンプレート:</value>
+  </data>
+  <data name="ImageConverterWindow_Image_converter" xml:space="preserve">
+    <value>画像変換</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling" xml:space="preserve">
+    <value>JPEG クロマサブサンプリング:</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling420" xml:space="preserve">
+    <value>4:2:0 (ファイルサイズ優先)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling422" xml:space="preserve">
+    <value>4:2:2 (バランス)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsampling444" xml:space="preserve">
+    <value>4:4:4 (色の解像度を維持)</value>
+  </data>
+  <data name="ImageConverterWindow_JPEGSubsamplingHint" xml:space="preserve">
+    <value>4:4:4 は文字や鮮明な輪郭の周囲の色の詳細をより多く保持しますが、通常はファイルサイズが大きくなります。</value>
+  </data>
+  <data name="ImageConverterWindow_OutputFormat" xml:space="preserve">
+    <value>出力形式:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGBitDepth" xml:space="preserve">
+    <value>PNG ビット深度:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionHint" xml:space="preserve">
+    <value>0 = 圧縮なし、1 = 最速、9 = 最小ファイルサイズ。すべてのレベルで画質は劣化しません。</value>
+  </data>
+  <data name="ImageConverterWindow_PNGCompressionLevel" xml:space="preserve">
+    <value>PNG 圧縮レベル:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilter" xml:space="preserve">
+    <value>PNG フィルター:</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAutomatic" xml:space="preserve">
+    <value>自動（すべてのフィルター）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterAverage" xml:space="preserve">
+    <value>平均（左と上）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterNone" xml:space="preserve">
+    <value>フィルターなし</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterPaeth" xml:space="preserve">
+    <value>Paeth（予測）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterSub" xml:space="preserve">
+    <value>Sub（左のピクセル）</value>
+  </data>
+  <data name="ImageConverterWindow_PNGFilterUp" xml:space="preserve">
+    <value>Up（上のピクセル）</value>
+  </data>
+  <data name="ImageConverterWindow_Quality" xml:space="preserve">
+    <value>品質:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffort" xml:space="preserve">
+    <value>圧縮にかける処理量:</value>
+  </data>
+  <data name="ImageConverterWindow_WebPCompressionEffortHint" xml:space="preserve">
+    <value>値を低くするとエンコードが速くなります。値を高くするとファイルサイズが小さくなります。どの値でも画質は維持されます。</value>
+  </data>
+  <data name="ImageConverterWindow_WebPLossless" xml:space="preserve">
+    <value>ロスレス</value>
+  </data>
+  <data name="ImageResizerWindow_Fill" xml:space="preserve">
+    <value>塗りつぶし</value>
+  </data>
+  <data name="ImageResizerWindow_Fit" xml:space="preserve">
+    <value>全体を表示</value>
+  </data>
+  <data name="ImageResizerWindow_Image_resizer" xml:space="preserve">
+    <value>画像リサイザー</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_image" xml:space="preserve">
+    <value>画像のサイズ変更</value>
+  </data>
+  <data name="ImageResizerWindow_Resize_mode" xml:space="preserve">
+    <value>リサイズモード</value>
+  </data>
+  <data name="ImageResizerWindow_Stretch" xml:space="preserve">
+    <value>引き伸ばし</value>
+  </data>
   <data name="ImageSplitterViewModel_Grid_size" xml:space="preserve">
     <value>{0} × {1}</value>
   </data>
@@ -882,6 +1123,33 @@
   </data>
   <data name="ImageThumbnailerWindow_filename_th" xml:space="preserve">
     <value>$filename_th</value>
+  </data>
+  <data name="ImageWatermarkWindow_Apply_watermark" xml:space="preserve">
+    <value>透かしを適用</value>
+  </data>
+  <data name="ImageWatermarkWindow_Font_size" xml:space="preserve">
+    <value>フォントサイズ</value>
+  </data>
+  <data name="ImageWatermarkWindow_Image_watermark" xml:space="preserve">
+    <value>画像透かし</value>
+  </data>
+  <data name="ImageWatermarkWindow_Margin" xml:space="preserve">
+    <value>余白</value>
+  </data>
+  <data name="ImageWatermarkWindow_Position" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="ImageWatermarkWindow_Rotation" xml:space="preserve">
+    <value>回転</value>
+  </data>
+  <data name="ImageWatermarkWindow_Scale" xml:space="preserve">
+    <value>拡大縮小</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark" xml:space="preserve">
+    <value>透かし</value>
+  </data>
+  <data name="ImageWatermarkWindow_Watermark_type" xml:space="preserve">
+    <value>透かしの種類</value>
   </data>
   <data name="IndexerHtml_File_count" xml:space="preserve">
     <value>{0:n0} 個のファイル</value>
@@ -1079,10 +1347,12 @@
     <value>{0:N0} 個のタグ</value>
   </data>
   <data name="MetadataViewModel_Unable_read" xml:space="preserve">
-    <value>メタデータを読み取れません\n{0}</value>
+    <value>メタデータを読み取れません
+{0}</value>
   </data>
   <data name="MetadataViewModel_Unable_strip" xml:space="preserve">
-    <value>メタデータを削除できません\n{0}</value>
+    <value>メタデータを削除できません
+{0}</value>
   </data>
   <data name="MetadataViewModel_Window_title" xml:space="preserve">
     <value>ShareX - メタデータ</value>
@@ -1173,6 +1443,84 @@
   </data>
   <data name="MonitorTestWindow_Speed" xml:space="preserve">
     <value>速度</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColor" xml:space="preserve">
+    <value>常にハイライトカラー:</value>
+  </data>
+  <data name="MouseHighlighter_AlwaysColorHelp" xml:space="preserve">
+    <value>永続的なハイライトを無効にするには、透明色を使用します。</value>
+  </data>
+  <data name="MouseHighlighter_AutoActivate" xml:space="preserve">
+    <value>ShareX の起動時に自動的にアクティブ化する</value>
+  </data>
+  <data name="MouseHighlighter_Circle" xml:space="preserve">
+    <value>サークルハイライト</value>
+  </data>
+  <data name="MouseHighlighter_FadeDelay" xml:space="preserve">
+    <value>フェード遅延 (ミリ秒):</value>
+  </data>
+  <data name="MouseHighlighter_FadeDuration" xml:space="preserve">
+    <value>フェード持続時間 (ミリ秒):</value>
+  </data>
+  <data name="MouseHighlighter_FollowCursor" xml:space="preserve">
+    <value>ボタンを押したままカーソルを追う</value>
+  </data>
+  <data name="MouseHighlighter_KeepAfterRecording" xml:space="preserve">
+    <value>録画後もハイライトを維持する</value>
+  </data>
+  <data name="MouseHighlighter_MiddleColor" xml:space="preserve">
+    <value>中央のボタンの色:</value>
+  </data>
+  <data name="MouseHighlighter_MiddleReleaseCrosshairs" xml:space="preserve">
+    <value>中ボタンを離したときに十字線を表示する</value>
+  </data>
+  <data name="MouseHighlighter_Mode" xml:space="preserve">
+    <value>ハイライトモード:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryColor" xml:space="preserve">
+    <value>主なボタンの色:</value>
+  </data>
+  <data name="MouseHighlighter_PrimaryReleaseCrosshairs" xml:space="preserve">
+    <value>主ボタンを放したときに十字線を表示する</value>
+  </data>
+  <data name="MouseHighlighter_Radius" xml:space="preserve">
+    <value>半径 (ピクセル):</value>
+  </data>
+  <data name="MouseHighlighter_RecordingHelp" xml:space="preserve">
+    <value>録画内のクリックを強調表示するには、[タスク設定] → [キャプチャ] → [スクリーン レコーダー] でマウス ハイライト オプションを有効にします。</value>
+  </data>
+  <data name="MouseHighlighter_ReleaseCrosshairs" xml:space="preserve">
+    <value>二次ボタンを離したときに十字線を表示する</value>
+  </data>
+  <data name="MouseHighlighter_Ripple" xml:space="preserve">
+    <value>リップル</value>
+  </data>
+  <data name="MouseHighlighter_RippleDuration" xml:space="preserve">
+    <value>リップル持続時間 (ms):</value>
+  </data>
+  <data name="MouseHighlighter_RippleIntensity" xml:space="preserve">
+    <value>リップル強度:</value>
+  </data>
+  <data name="MouseHighlighter_RippleSize" xml:space="preserve">
+    <value>リップルサイズ (px):</value>
+  </data>
+  <data name="MouseHighlighter_SecondaryColor" xml:space="preserve">
+    <value>二次ボタンの色:</value>
+  </data>
+  <data name="MouseHighlighter_Start" xml:space="preserve">
+    <value>ハイライトの開始</value>
+  </data>
+  <data name="MouseHighlighter_StartFailed" xml:space="preserve">
+    <value>マウスの強調表示を開始できませんでした。</value>
+  </data>
+  <data name="MouseHighlighter_Stop" xml:space="preserve">
+    <value>ハイライトをやめる</value>
+  </data>
+  <data name="MouseHighlighter_StopAfterRecording" xml:space="preserve">
+    <value>録画が停止したらハイライトを停止します</value>
+  </data>
+  <data name="MouseHighlighter_Title" xml:space="preserve">
+    <value>マウスハイライター</value>
   </data>
   <data name="NetworkMonitorProbe_Endpoint_failed" xml:space="preserve">
     <value>{0}: {1}</value>
@@ -1279,12 +1627,6 @@
   <data name="NetworkMonitorWindow_Target" xml:space="preserve">
     <value>ターゲット</value>
   </data>
-  <data name="OCRHelper_Language_unavailable" xml:space="preserve">
-    <value>このシステムでは OCR 用の {0} 言語を利用できません。</value>
-  </data>
-  <data name="OCRHelper_Requires_Windows_version" xml:space="preserve">
-    <value>光学文字認識は Windows バージョン {0} 以降でのみ利用できます。</value>
-  </data>
   <data name="OCROptions_Bing" xml:space="preserve">
     <value>Bing</value>
   </data>
@@ -1312,6 +1654,9 @@
   <data name="OCRWindow_Close_after_opening" xml:space="preserve">
     <value>開いた後に閉じる</value>
   </data>
+  <data name="OCRWindow_Copied_to_clipboard" xml:space="preserve">
+    <value>クリップボードにコピーしました</value>
+  </data>
   <data name="OCRWindow_Copy_all" xml:space="preserve">
     <value>すべてコピー</value>
   </data>
@@ -1321,23 +1666,17 @@
   <data name="OCRWindow_Edit_services" xml:space="preserve">
     <value>サービスを編集</value>
   </data>
-  <data name="OCRWindow_Language" xml:space="preserve">
-    <value>言語</value>
-  </data>
   <data name="OCRWindow_Name" xml:space="preserve">
     <value>名前</value>
   </data>
   <data name="OCRWindow_New" xml:space="preserve">
     <value>新規</value>
   </data>
-  <data name="OCRWindow_OCR_help" xml:space="preserve">
-    <value>OCR ヘルプ</value>
+  <data name="OCRWindow_No_text_found" xml:space="preserve">
+    <value>テキストが見つかりません</value>
   </data>
   <data name="OCRWindow_Open_service" xml:space="preserve">
     <value>サービスを開く...</value>
-  </data>
-  <data name="OCRWindow_Recognition" xml:space="preserve">
-    <value>認識</value>
   </data>
   <data name="OCRWindow_Remove" xml:space="preserve">
     <value>削除</value>
@@ -1347,9 +1686,6 @@
   </data>
   <data name="OCRWindow_Result" xml:space="preserve">
     <value>結果</value>
-  </data>
-  <data name="OCRWindow_Scale_factor" xml:space="preserve">
-    <value>倍率</value>
   </data>
   <data name="OCRWindow_Select_a_service" xml:space="preserve">
     <value>サービスを選択</value>
@@ -1363,8 +1699,8 @@
   <data name="OCRWindow_Select_region" xml:space="preserve">
     <value>領域を選択...</value>
   </data>
-  <data name="OCRWindow_Services" xml:space="preserve">
-    <value>サービス</value>
+  <data name="OCRWindow_Separate_paragraphs" xml:space="preserve">
+    <value>段落を分ける</value>
   </data>
   <data name="OCRWindow_ShareX_Optical_character_recognition" xml:space="preserve">
     <value>ShareX - 光学文字認識</value>
@@ -1600,11 +1936,119 @@
   <data name="QRCodeWindow_px" xml:space="preserve">
     <value>px</value>
   </data>
+  <data name="RemoteStorageBrowser_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="RemoteStorageBrowser_CopyUrl" xml:space="preserve">
+    <value>URL をコピー</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreateFolder" xml:space="preserve">
+    <value>フォルダーを作成...</value>
+  </data>
+  <data name="RemoteStorageBrowser_CreatedFolder" xml:space="preserve">
+    <value>フォルダー「{0}」を作成しました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Delete" xml:space="preserve">
+    <value>削除...</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFileConfirmation" xml:space="preserve">
+    <value>ファイル「{0}」を削除しますか？</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteFolderConfirmation" xml:space="preserve">
+    <value>フォルダー「{0}」を削除しますか？</value>
+  </data>
+  <data name="RemoteStorageBrowser_DeleteNonEmptyFolderConfirmation" xml:space="preserve">
+    <value>フォルダー「{0}」は空ではありません。フォルダーとそのすべての内容を削除しますか？この操作は元に戻せません。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Deleted" xml:space="preserve">
+    <value>「{0}」を削除しました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Download" xml:space="preserve">
+    <value>ダウンロード...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Downloaded" xml:space="preserve">
+    <value>「{0}」をダウンロードしました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_DropFilesToUpload" xml:space="preserve">
+    <value>このフォルダーにアップロードするファイルをドロップ</value>
+  </data>
+  <data name="RemoteStorageBrowser_EmptyFolder" xml:space="preserve">
+    <value>このフォルダーは空です。</value>
+  </data>
+  <data name="RemoteStorageBrowser_ItemCount" xml:space="preserve">
+    <value>{0} 個のファイル、{1} 個のフォルダー • 合計 {2}</value>
+  </data>
+  <data name="RemoteStorageBrowser_Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Location" xml:space="preserve">
+    <value>場所:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Modified" xml:space="preserve">
+    <value>更新日時</value>
+  </data>
+  <data name="RemoteStorageBrowser_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="RemoteStorageBrowser_NameAlreadyExists" xml:space="preserve">
+    <value>「{0}」という名前の項目は既に存在します。</value>
+  </data>
+  <data name="RemoteStorageBrowser_NewFolder" xml:space="preserve">
+    <value>新しいフォルダー</value>
+  </data>
+  <data name="RemoteStorageBrowser_NoMatchingItems" xml:space="preserve">
+    <value>一致する項目はありません。</value>
+  </data>
+  <data name="RemoteStorageBrowser_OpenUrl" xml:space="preserve">
+    <value>URLを開く</value>
+  </data>
+  <data name="RemoteStorageBrowser_OperationFailed" xml:space="preserve">
+    <value>リモートストレージ操作に失敗しました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_Provider" xml:space="preserve">
+    <value>プロバイダー:</value>
+  </data>
+  <data name="RemoteStorageBrowser_Refresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="RemoteStorageBrowser_Rename" xml:space="preserve">
+    <value>名前の変更...</value>
+  </data>
+  <data name="RemoteStorageBrowser_Renamed" xml:space="preserve">
+    <value>「{0}」の名前を「{1}」に変更しました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_SaveDownloadedFile" xml:space="preserve">
+    <value>ダウンロードしたファイルを保存</value>
+  </data>
+  <data name="RemoteStorageBrowser_SearchCurrentFolder" xml:space="preserve">
+    <value>現在のフォルダーを検索...</value>
+  </data>
+  <data name="RemoteStorageBrowser_SelectFilesToUpload" xml:space="preserve">
+    <value>アップロードするファイルを選択</value>
+  </data>
+  <data name="RemoteStorageBrowser_Size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="RemoteStorageBrowser_Title" xml:space="preserve">
+    <value>リモートストレージブラウザー</value>
+  </data>
+  <data name="RemoteStorageBrowser_Up" xml:space="preserve">
+    <value>上へ</value>
+  </data>
+  <data name="RemoteStorageBrowser_Upload" xml:space="preserve">
+    <value>アップロード...</value>
+  </data>
+  <data name="RemoteStorageBrowser_UploadedFiles" xml:space="preserve">
+    <value>{0} 個のファイルをアップロードしました。</value>
+  </data>
+  <data name="RemoteStorageBrowser_View" xml:space="preserve">
+    <value>表示</value>
+  </data>
   <data name="RulerOverlayControl_Tolerance" xml:space="preserve">
     <value>許容差: {0}%</value>
   </data>
   <data name="RulerWindow_ShareX_Ruler" xml:space="preserve">
-    <value>ShareX - 定規</value>
+    <value>ShareX - 計測</value>
   </data>
   <data name="VideoConverterViewModel_Choose_video" xml:space="preserve">
     <value>開始するには動画を選択してください。</value>
@@ -1648,6 +2092,9 @@
   <data name="VideoConverterViewModel_Stopping" xml:space="preserve">
     <value>変換を停止しています...</value>
   </data>
+  <data name="VideoConverterWindow_Average_bitrate" xml:space="preserve">
+    <value>平均ビットレート</value>
+  </data>
   <data name="VideoConverterWindow_Browse" xml:space="preserve">
     <value>参照...</value>
   </data>
@@ -1666,6 +2113,9 @@
   <data name="VideoConverterWindow_File_name" xml:space="preserve">
     <value>ファイル名</value>
   </data>
+  <data name="VideoConverterWindow_File_size" xml:space="preserve">
+    <value>ファイルサイズ</value>
+  </data>
   <data name="VideoConverterWindow_Folder" xml:space="preserve">
     <value>フォルダー</value>
   </data>
@@ -1683,6 +2133,12 @@
   </data>
   <data name="VideoConverterWindow_Quality" xml:space="preserve">
     <value>品質</value>
+  </data>
+  <data name="VideoConverterWindow_Resolution" xml:space="preserve">
+    <value>解像度</value>
+  </data>
+  <data name="VideoConverterWindow_Result" xml:space="preserve">
+    <value>結果</value>
   </data>
   <data name="VideoConverterWindow_ShareX_Video_Converter" xml:space="preserve">
     <value>ShareX - 動画コンバーター</value>
@@ -1713,6 +2169,30 @@
   </data>
   <data name="VideoConverterWindow_video_output" xml:space="preserve">
     <value>video-output</value>
+  </data>
+  <data name="VideoPlayer_ExitFullscreen" xml:space="preserve">
+    <value>全画面表示を終了</value>
+  </data>
+  <data name="VideoPlayer_Fullscreen" xml:space="preserve">
+    <value>全画面</value>
+  </data>
+  <data name="VideoPlayer_Loading" xml:space="preserve">
+    <value>動画を読み込み中...</value>
+  </data>
+  <data name="VideoPlayer_Mute" xml:space="preserve">
+    <value>ミュート</value>
+  </data>
+  <data name="VideoPlayer_Seek" xml:space="preserve">
+    <value>再生位置</value>
+  </data>
+  <data name="VideoPlayer_Title" xml:space="preserve">
+    <value>ShareX - 動画プレーヤー</value>
+  </data>
+  <data name="VideoPlayer_Unmute" xml:space="preserve">
+    <value>ミュート解除</value>
+  </data>
+  <data name="VideoPlayer_Volume" xml:space="preserve">
+    <value>再生音量</value>
   </data>
   <data name="VideoThumbnailerViewModel_Custom_folder" xml:space="preserve">
     <value>カスタム フォルダー</value>
@@ -1810,8 +2290,8 @@
   <data name="VideoThumbnailerWindow_Video_files" xml:space="preserve">
     <value>動画ファイル</value>
   </data>
-  <data name="VideoTrimmer_CachedPreview" xml:space="preserve">
-    <value>キャッシュによる概算プレビュー • 停止すると調整されます</value>
+  <data name="VideoTrimmer_AllFiles" xml:space="preserve">
+    <value>すべてのファイル (*.*)</value>
   </data>
   <data name="VideoTrimmer_Cancel" xml:space="preserve">
     <value>キャンセル</value>
@@ -1840,23 +2320,14 @@
   <data name="VideoTrimmer_Exporting" xml:space="preserve">
     <value>トリミングした動画を保存中…</value>
   </data>
-  <data name="VideoTrimmer_FrameAt" xml:space="preserve">
-    <value>{0} 付近のプレビュー • 音声再生なし</value>
-  </data>
   <data name="VideoTrimmer_InvalidVideo" xml:space="preserve">
     <value>長さが判明している有効な動画を選択してください。</value>
-  </data>
-  <data name="VideoTrimmer_KeyboardHint" xml:space="preserve">
-    <value>ハンドルをドラッグしてトリミングするか、クリックして移動します。左/右: 移動。Shift: 1 秒。I/O: 開始/終了を設定。Home/End: 選択範囲の境界へ移動。</value>
   </data>
   <data name="VideoTrimmer_Loading" xml:space="preserve">
     <value>タイムラインのプレビューを準備中…</value>
   </data>
   <data name="VideoTrimmer_Lossless" xml:space="preserve">
-    <value>ロスレス (高速)</value>
-  </data>
-  <data name="VideoTrimmer_NoFrame" xml:space="preserve">
-    <value>この位置ではプレビューフレームを取得できませんでした。</value>
+    <value>ロスレス</value>
   </data>
   <data name="VideoTrimmer_Open" xml:space="preserve">
     <value>動画を開く…</value>
@@ -1864,29 +2335,20 @@
   <data name="VideoTrimmer_OutputExtension" xml:space="preserve">
     <value>このエクスポートモードでは拡張子 {0} を使用してください。</value>
   </data>
-  <data name="VideoTrimmer_Position" xml:space="preserve">
-    <value>位置 (秒)</value>
+  <data name="VideoTrimmer_PlaybackError" xml:space="preserve">
+    <value>Windows でこの動画を再生できませんでした。Windows がこの形式をサポートしていることと、Windows のメディアコンポーネントがインストールされていることを確認してください。{0}</value>
   </data>
   <data name="VideoTrimmer_Precise" xml:space="preserve">
-    <value>高精度 (再エンコード)</value>
+    <value>再エンコード</value>
   </data>
   <data name="VideoTrimmer_PreciseHint" xml:space="preserve">
     <value>正確な切り取り位置のため H.264 / AAC MP4 に再エンコードします。</value>
-  </data>
-  <data name="VideoTrimmer_PreviewHint" xml:space="preserve">
-    <value>静止画プレビュー • 音声再生なし</value>
-  </data>
-  <data name="VideoTrimmer_Ready" xml:space="preserve">
-    <value>ハンドルをドラッグして残す範囲を選択してください。</value>
   </data>
   <data name="VideoTrimmer_Reset" xml:space="preserve">
     <value>選択範囲をリセット</value>
   </data>
   <data name="VideoTrimmer_Saved" xml:space="preserve">
     <value>保存先: {0}</value>
-  </data>
-  <data name="VideoTrimmer_SeekHint" xml:space="preserve">
-    <value>矢印キー: 0.1 秒 • Shift: 1 秒</value>
   </data>
   <data name="VideoTrimmer_Selection" xml:space="preserve">
     <value>{0} を残す</value>
@@ -1901,7 +2363,7 @@
     <value>出力フォルダーを表示...</value>
   </data>
   <data name="VideoTrimmer_SourceOverwrite" xml:space="preserve">
-    <value>別の出力ファイルを選択してください。元の動画は上書きできません。</value>
+    <value>トリミングした動画で元の動画を上書きすることはできません。別のファイル名または別のフォルダーに保存してください。</value>
   </data>
   <data name="VideoTrimmer_Start" xml:space="preserve">
     <value>開始:</value>

@@ -802,6 +802,9 @@
   <data name="DestinationSettings_Register" xml:space="preserve">
     <value>Register</value>
   </data>
+  <data name="DestinationSettings_Remote_storage_browser" xml:space="preserve">
+    <value>Remote Storage Browser...</value>
+  </data>
   <data name="DestinationSettings_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>
@@ -1106,7 +1109,9 @@
     <value>The ownCloud username or password is empty.</value>
   </data>
   <data name="OwnCloud_Error_details" xml:space="preserve">
-    <value>Status: {0}\r\nStatus code: {1}\r\nMessage: {2}</value>
+    <value>Status: {0}
+Status code: {1}
+Message: {2}</value>
   </data>
   <data name="OwnCloud_Host_is_empty" xml:space="preserve">
     <value>The ownCloud host is empty.</value>
@@ -1191,36 +1196,6 @@
   </data>
   <data name="Pushbullet_No_device_selected" xml:space="preserve">
     <value>No device is selected for the push.</value>
-  </data>
-  <data name="PuushLoginWindow_Cancel" xml:space="preserve">
-    <value>Cancel</value>
-  </data>
-  <data name="PuushLoginWindow_Email" xml:space="preserve">
-    <value>Email</value>
-  </data>
-  <data name="PuushLoginWindow_Enter_both_your_email_and_password" xml:space="preserve">
-    <value>Enter both your email and password.</value>
-  </data>
-  <data name="PuushLoginWindow_Forgotten_password" xml:space="preserve">
-    <value>Forgotten password?</value>
-  </data>
-  <data name="PuushLoginWindow_Logging_in" xml:space="preserve">
-    <value>Logging in...</value>
-  </data>
-  <data name="PuushLoginWindow_Login" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="PuushLoginWindow_Login_failed" xml:space="preserve">
-    <value>Login failed.</value>
-  </data>
-  <data name="PuushLoginWindow_Password" xml:space="preserve">
-    <value>Password</value>
-  </data>
-  <data name="PuushLoginWindow_ShareX_puush_login" xml:space="preserve">
-    <value>ShareX - puush login</value>
-  </data>
-  <data name="PuushLoginWindow_name_example_com" xml:space="preserve">
-    <value>name@example.com</value>
   </data>
   <data name="Puush_Authentication_failure" xml:space="preserve">
     <value>Authentication failed.</value>
@@ -1328,7 +1303,8 @@
     <value>The Seafile authentication token is empty.</value>
   </data>
   <data name="SendSpace_Error_details" xml:space="preserve">
-    <value>Code: {0}, Method: {1}\r\nText: {2}</value>
+    <value>Code: {0}, Method: {1}
+Text: {2}</value>
   </data>
   <data name="SendSpace_Session_key_is_missing" xml:space="preserve">
     <value>The session key is missing.</value>

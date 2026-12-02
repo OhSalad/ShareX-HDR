@@ -26,7 +26,7 @@
 using ShareX.HelpersLib;
 using ShareX.ScreenCaptureLib;
 using System;
-using System.Drawing;
+using Bitmap = SkiaSharp.SKBitmap;
 
 namespace ShareX
 {

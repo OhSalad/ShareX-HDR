@@ -305,8 +305,8 @@ namespace ShareX.ScreenCaptureLib.Localization {
         public static string BaseRegionForm_InitializeComponent_Region_capture {
             get { return ResourceManager.GetString("BaseRegionForm_InitializeComponent_Region_capture", resourceCulture); }
         }
-        public static string RegionCaptureWindow_RectangleRegionTab {
-            get { return ResourceManager.GetString("RegionCaptureWindow_RectangleRegionTab", resourceCulture); }
+        public static string RegionCaptureWindow_RectangleRegion {
+            get { return ResourceManager.GetString("RegionCaptureWindow_RectangleRegion", resourceCulture); }
         }
         public static string ScreenRecordForm_StartRecording_Click_tray_icon_to_stop_recording_ {
             get { return ResourceManager.GetString("ScreenRecordForm_StartRecording_Click_tray_icon_to_stop_recording_", resourceCulture); }
@@ -508,6 +508,33 @@ namespace ShareX.ScreenCaptureLib.Localization {
         }
         public static string FFmpegOptionsWindow_Codec_video_encoding {
             get { return ResourceManager.GetString("FFmpegOptionsWindow_Codec_video_encoding", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_Palette_full {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_Palette_full", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_Palette_diff {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_Palette_diff", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_Palette_single {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_Palette_single", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_None {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_None", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_Source_GDI {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_Source_GDI", resourceCulture); }
+        }
+        public static string FFmpegOptionsWindow_Source_DDA {
+            get { return ResourceManager.GetString("FFmpegOptionsWindow_Source_DDA", resourceCulture); }
+        }
+        public static string RegionCaptureWindow_MoveToolbar {
+            get { return ResourceManager.GetString("RegionCaptureWindow_MoveToolbar", resourceCulture); }
+        }
+        public static string RegionCaptureWindow_EllipseRegion {
+            get { return ResourceManager.GetString("RegionCaptureWindow_EllipseRegion", resourceCulture); }
+        }
+        public static string RegionCaptureWindow_FreehandRegion {
+            get { return ResourceManager.GetString("RegionCaptureWindow_FreehandRegion", resourceCulture); }
         }
     }
 }

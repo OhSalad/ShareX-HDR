@@ -11,6 +11,8 @@ namespace ShareX.HelpersLib.Localization {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     public class Strings {
+        public static string HotkeyType_MouseHighlighter => ResourceManager.GetString("HotkeyType_MouseHighlighter", resourceCulture);
+
         private static global::System.Resources.ResourceManager resourceMan;
         private static global::System.Globalization.CultureInfo resourceCulture;
 
@@ -226,6 +228,12 @@ namespace ShareX.HelpersLib.Localization {
         }
         public static string DownloaderWindow_Download {
             get { return ResourceManager.GetString("DownloaderWindow_Download", resourceCulture); }
+        }
+        public static string DownloaderWindow_InvalidSignatureTitle {
+            get { return ResourceManager.GetString("DownloaderWindow_InvalidSignatureTitle", resourceCulture); }
+        }
+        public static string DownloaderWindow_InvalidSignatureWarning {
+            get { return ResourceManager.GetString("DownloaderWindow_InvalidSignatureWarning", resourceCulture); }
         }
         public static string UpdateMessageWindow_View_changelog {
             get { return ResourceManager.GetString("UpdateMessageWindow_View_changelog", resourceCulture); }
@@ -620,27 +628,6 @@ namespace ShareX.HelpersLib.Localization {
         public static string Error {
             get { return ResourceManager.GetString("Error", resourceCulture); }
         }
-        public static string Extensions_AddContextMenu_Copy {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Copy", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_Cut {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Cut", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_Delete {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Delete", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_Paste {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Paste", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_Redo {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Redo", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_SelectAll {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_SelectAll", resourceCulture); }
-        }
-        public static string Extensions_AddContextMenu_Undo {
-            get { return ResourceManager.GetString("Extensions_AddContextMenu_Undo", resourceCulture); }
-        }
         public static string FileDestination_CustomFileUploader {
             get { return ResourceManager.GetString("FileDestination_CustomFileUploader", resourceCulture); }
         }
@@ -662,6 +649,9 @@ namespace ShareX.HelpersLib.Localization {
         public static string FileExistAction_UniqueName {
             get { return ResourceManager.GetString("FileExistAction_UniqueName", resourceCulture); }
         }
+        public static string GIFQuality_Adaptive {
+            get { return ResourceManager.GetString("GIFQuality_Adaptive", resourceCulture); }
+        }
         public static string GIFQuality_Bit4 {
             get { return ResourceManager.GetString("GIFQuality_Bit4", resourceCulture); }
         }
@@ -673,12 +663,6 @@ namespace ShareX.HelpersLib.Localization {
         }
         public static string GIFQuality_Grayscale {
             get { return ResourceManager.GetString("GIFQuality_Grayscale", resourceCulture); }
-        }
-        public static string Helpers_BrowseFile_Choose_file {
-            get { return ResourceManager.GetString("Helpers_BrowseFile_Choose_file", resourceCulture); }
-        }
-        public static string Helpers_BrowseFolder_Choose_folder {
-            get { return ResourceManager.GetString("Helpers_BrowseFolder_Choose_folder", resourceCulture); }
         }
         public static string Helpers_CreateDirectoryIfNotExist_Create_failed_ {
             get { return ResourceManager.GetString("Helpers_CreateDirectoryIfNotExist_Create_failed_", resourceCulture); }
@@ -709,6 +693,9 @@ namespace ShareX.HelpersLib.Localization {
         }
         public static string HotkeyType_AutoCapture {
             get { return ResourceManager.GetString("HotkeyType_AutoCapture", resourceCulture); }
+        }
+        public static string HotkeyType_BackgroundRemover {
+            get { return ResourceManager.GetString("HotkeyType_BackgroundRemover", resourceCulture); }
         }
         public static string HotkeyType_BorderlessWindow {
             get { return ResourceManager.GetString("HotkeyType_BorderlessWindow", resourceCulture); }
@@ -776,11 +763,23 @@ namespace ShareX.HelpersLib.Localization {
         public static string HotkeyType_ImageComparer {
             get { return ResourceManager.GetString("HotkeyType_ImageComparer", resourceCulture); }
         }
+        public static string HotkeyType_ImageConverter {
+            get { return ResourceManager.GetString("HotkeyType_ImageConverter", resourceCulture); }
+        }
+        public static string HotkeyType_ImageWatermark {
+            get { return ResourceManager.GetString("HotkeyType_ImageWatermark", resourceCulture); }
+        }
         public static string HotkeyType_ImageEditor {
             get { return ResourceManager.GetString("HotkeyType_ImageEditor", resourceCulture); }
         }
+        public static string HotkeyType_PhotoEditor {
+            get { return ResourceManager.GetString("HotkeyType_PhotoEditor", resourceCulture); }
+        }
         public static string HotkeyType_ImageEffects {
             get { return ResourceManager.GetString("HotkeyType_ImageEffects", resourceCulture); }
+        }
+        public static string HotkeyType_ImageResizer {
+            get { return ResourceManager.GetString("HotkeyType_ImageResizer", resourceCulture); }
         }
         public static string HotkeyType_ImageSplitter {
             get { return ResourceManager.GetString("HotkeyType_ImageSplitter", resourceCulture); }
@@ -862,6 +861,9 @@ namespace ShareX.HelpersLib.Localization {
         }
         public static string HotkeyType_Ruler {
             get { return ResourceManager.GetString("HotkeyType_Ruler", resourceCulture); }
+        }
+        public static string HotkeyType_ClassicRuler {
+            get { return ResourceManager.GetString("HotkeyType_ClassicRuler", resourceCulture); }
         }
         public static string HotkeyType_ScreenColorPicker {
             get { return ResourceManager.GetString("HotkeyType_ScreenColorPicker", resourceCulture); }
@@ -997,6 +999,15 @@ namespace ShareX.HelpersLib.Localization {
         }
         public static string PastebinPrivacy_Unlisted {
             get { return ResourceManager.GetString("PastebinPrivacy_Unlisted", resourceCulture); }
+        }
+        public static string BMPBitDepth_Automatic {
+            get { return ResourceManager.GetString("BMPBitDepth_Automatic", resourceCulture); }
+        }
+        public static string BMPBitDepth_Bit24 {
+            get { return ResourceManager.GetString("BMPBitDepth_Bit24", resourceCulture); }
+        }
+        public static string BMPBitDepth_Bit32 {
+            get { return ResourceManager.GetString("BMPBitDepth_Bit32", resourceCulture); }
         }
         public static string PNGBitDepth_Automatic {
             get { return ResourceManager.GetString("PNGBitDepth_Automatic", resourceCulture); }
@@ -1286,9 +1297,6 @@ namespace ShareX.HelpersLib.Localization {
         public static string ToastClickAction_Upload {
             get { return ResourceManager.GetString("ToastClickAction_Upload", resourceCulture); }
         }
-        public static string UpdateChannel_Dev {
-            get { return ResourceManager.GetString("UpdateChannel_Dev", resourceCulture); }
-        }
         public static string UpdateChannel_PreRelease {
             get { return ResourceManager.GetString("UpdateChannel_PreRelease", resourceCulture); }
         }
@@ -1343,21 +1351,43 @@ namespace ShareX.HelpersLib.Localization {
             }
         }
 
+        public static string HotkeyType_AnimatedGifTrimmer => ResourceManager.GetString("HotkeyType_AnimatedGifTrimmer", resourceCulture);
+        public static string AfterCaptureTasks_OpenInPhotoEditor => ResourceManager.GetString("AfterCaptureTasks_OpenInPhotoEditor", resourceCulture);
+        public static string HotkeyType_RectangleTransparent => ResourceManager.GetString("HotkeyType_RectangleTransparent", resourceCulture);
+        public static string TaskViewMode_ListView => ResourceManager.GetString("TaskViewMode_ListView", resourceCulture);
+        public static string TaskViewMode_ThumbnailView => ResourceManager.GetString("TaskViewMode_ThumbnailView", resourceCulture);
+        public static string ImagePreviewVisibility_Automatic => ResourceManager.GetString("ImagePreviewVisibility_Automatic", resourceCulture);
+        public static string ImagePreviewVisibility_Hide => ResourceManager.GetString("ImagePreviewVisibility_Hide", resourceCulture);
+        public static string ImagePreviewVisibility_Show => ResourceManager.GetString("ImagePreviewVisibility_Show", resourceCulture);
+        public static string RegionCaptureMagnifierScrollAction_Resize => ResourceManager.GetString("RegionCaptureMagnifierScrollAction_Resize", resourceCulture);
+        public static string RegionCaptureMagnifierScrollAction_Zoom => ResourceManager.GetString("RegionCaptureMagnifierScrollAction_Zoom", resourceCulture);
+        public static string ImagePreviewLocation_Bottom => ResourceManager.GetString("ImagePreviewLocation_Bottom", resourceCulture);
+        public static string ImagePreviewLocation_Side => ResourceManager.GetString("ImagePreviewLocation_Side", resourceCulture);
+        public static string ToastWindowMonitor_ActiveMonitor => ResourceManager.GetString("ToastWindowMonitor_ActiveMonitor", resourceCulture);
+        public static string ToastWindowMonitor_PrimaryMonitor => ResourceManager.GetString("ToastWindowMonitor_PrimaryMonitor", resourceCulture);
+        public static string HotkeyType_PixelEditor => ResourceManager.GetString("HotkeyType_PixelEditor", resourceCulture);
+        public static string RegionCaptureAction_CaptureSelection => ResourceManager.GetString("RegionCaptureAction_CaptureSelection", resourceCulture);
+
         public static string HdrCaptureMode_Off {
             get { return ResourceManager.GetString("HdrCaptureMode_Off", resourceCulture); }
         }
+
         public static string HdrCaptureMode_Dynamic {
             get { return ResourceManager.GetString("HdrCaptureMode_Dynamic", resourceCulture); }
         }
+
         public static string HdrCaptureMode_On {
             get { return ResourceManager.GetString("HdrCaptureMode_On", resourceCulture); }
         }
+
         public static string HdrTonemapMode_Auto {
             get { return ResourceManager.GetString("HdrTonemapMode_Auto", resourceCulture); }
         }
+
         public static string HdrTonemapMode_Desktop {
             get { return ResourceManager.GetString("HdrTonemapMode_Desktop", resourceCulture); }
         }
+
         public static string HdrTonemapMode_Filmic {
             get { return ResourceManager.GetString("HdrTonemapMode_Filmic", resourceCulture); }
         }
