@@ -16,6 +16,7 @@ jobs:
     env:
       SOLUTION_FILE_PATH: ShareX.sln
       ASSEMBLY_INFO_PATH: Directory.build.props
+      FFMPEG_VERSION: "9.1"
 
     steps:
       - name: Checkout
@@ -57,6 +58,21 @@ jobs:
 
       - name: Test HDR color pipeline
         run: dotnet test --no-build --configuration Release -p:Platform=x64 "ShareX.ScreenCaptureLib.Tests\ShareX.ScreenCaptureLib.Tests.csproj"
+
+      - name: Publish self-contained app
+        run: dotnet publish --configuration Release -p:Platform=x64 --runtime win-x64 --self-contained true -o "ShareX/bin/Release/win-x64" "ShareX/ShareX.csproj"
+
+      - name: Download FFmpeg
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "ffmpeg.zip"
+          $extracted = Join-Path $env:RUNNER_TEMP "ffmpeg"
+          $version = $env:FFMPEG_VERSION
+          $url = "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n${version}-latest-win64-gpl-${version}.zip"
+          Invoke-WebRequest -Uri $url -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $extracted
+          $ffmpeg = Get-ChildItem -LiteralPath $extracted -Filter "ffmpeg.exe" -Recurse -File | Select-Object -First 1
+          if (!$ffmpeg) { throw "ffmpeg.exe was not found in the archive." }
+          Copy-Item -LiteralPath $ffmpeg.FullName -Destination "ShareX/bin/Release/win-x64/ffmpeg.exe"
 
       - name: Build ShareX.Setup
         run: dotnet build --no-restore --configuration Release -p:Platform=x64 --self-contained true "ShareX.Setup\ShareX.Setup.csproj"
