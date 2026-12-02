@@ -555,6 +555,24 @@
   <data name="HSB_ToString_" xml:space="preserve">
     <value>色調: {0:0.0}°，飽和度: {1:0.0}%，亮度: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>動態</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>開啟</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>自動 (根據內容判斷)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>桌面 / 真 HDR (保持介面白色)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>膠片風格</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>無法建立目錄。</value>
   </data>
@@ -1424,23 +1442,5 @@
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>允許的最大檔案大小: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>動態</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>關閉</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>開啟</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>自動 (根據內容判斷)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>桌面 / 真 HDR (保持介面白色)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>膠片風格</value>
   </data>
 </root>

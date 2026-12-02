@@ -2426,6 +2426,12 @@ Voulez-vous annuler l'enregistrement d'écran en cours ?</value>
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Détecter également les contrôles dans les fenêtres</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>Enregistrer aussi le PNG master HDR (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Enregistrer aussi le JPEG Ultra HDR (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Arguments</value>
   </data>
@@ -2647,6 +2653,18 @@ Voulez-vous annuler l'enregistrement d'écran en cours ?</value>
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Correcteur de couleurs des captures HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>Capture HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = utiliser le niveau signalé par Windows (détecté : {0} nits).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>Blanc papier HDR (nits)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>Mode de tone mapping HDR</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Hauteur :</value>
@@ -3206,6 +3224,9 @@ Voulez-vous annuler l'enregistrement d'écran en cours ?</value>
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>Remplacement d’URL</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR conserve une image SDR ordinaire et y ajoute une gain map : les visionneuses compatibles HDR affichent toute la plage, les autres affichent l'image SDR.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Mettre à jour</value>
   </data>
@@ -3418,26 +3439,5 @@ Vous pourrez les désactiver plus tard depuis le manu "Tâches après la capture
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Votre administrateur système a désactivé la fonctionnalité de mise en ligne.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>Enregistrer aussi le PNG master HDR (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Enregistrer aussi le JPEG Ultra HDR (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>Capture HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = utiliser le niveau signalé par Windows (détecté : {0} nits).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>Blanc papier HDR (nits)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>Mode de tone mapping HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR conserve une image SDR ordinaire et y ajoute une gain map : les visionneuses compatibles HDR affichent toute la plage, les autres affichent l'image SDR.</value>
   </data>
 </root>

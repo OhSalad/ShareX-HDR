@@ -555,6 +555,24 @@ Voulez-vous quand même l’exécuter ?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Teinte : {0:0.0}° - Saturation : {1:0.0}% - Luminosité : {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Dynamique</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Activé</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Auto (détection selon le contenu)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Bureau / HDR réel (préserver le blanc de l'interface)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Filmique</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Impossible de créer le dossier. Vérifiez votre chemin d'accès.</value>
   </data>
@@ -1424,23 +1442,5 @@ Voulez-vous quand même l’exécuter ?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Taille de fichier maximale autorisée : {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Dynamique</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Désactivé</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Activé</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Auto (détection selon le contenu)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Bureau / HDR réel (préserver le blanc de l'interface)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Filmique</value>
   </data>
 </root>

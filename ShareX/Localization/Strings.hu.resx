@@ -2426,6 +2426,12 @@ Do you want to megszakítás the active képernyőfelvétel?</value>
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Ablakokon belüli vezérlők észlelése is</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>HDR master PNG mentése is (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Ultra HDR JPEG mentése is (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Argumentumok</value>
   </data>
@@ -2647,6 +2653,18 @@ Do you want to megszakítás the active képernyőfelvétel?</value>
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR-képernyőkép színkorrekciója</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>HDR rögzítés</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = a Windows által jelentett érték használata (észlelt: {0} nit).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>HDR papírfehér (nit)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>HDR tónusleképezési mód</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Magasság:</value>
@@ -3206,6 +3224,9 @@ Do you want to megszakítás the active képernyőfelvétel?</value>
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL-csere</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Az Ultra HDR megtart egy normál SDR képet, és gain mapet csatol hozzá, így a HDR-képes megjelenítők a teljes tartományt mutatják, a többi pedig az SDR képet.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Frissítés</value>
   </data>
@@ -3418,26 +3439,5 @@ You can later disable it from "Rögzítés után tasks" menü.</value>
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Your system admin letiltva the feltöltés feature.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>HDR master PNG mentése is (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Ultra HDR JPEG mentése is (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>HDR rögzítés</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = a Windows által jelentett érték használata (észlelt: {0} nit).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>HDR papírfehér (nit)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>HDR tónusleképezési mód</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Az Ultra HDR megtart egy normál SDR képet, és gain mapet csatol hozzá, így a HDR-képes megjelenítők a teljes tartományt mutatják, a többi pedig az SDR képet.</value>
   </data>
 </root>

@@ -555,6 +555,24 @@
   <data name="HSB_ToString_" xml:space="preserve">
     <value>色相(H): {0:0.0}°, 彩度(S): {1:0.0}%, 明度(B): {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>自動切り替え</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>自動 (内容から判定)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>デスクトップ / 真の HDR (UI の白を維持)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>フィルミック</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>ディレクトリを作成できません。</value>
   </data>
@@ -1424,23 +1442,5 @@
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>許可されている最大ファイルサイズ: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>自動切り替え</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>オフ</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>オン</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>自動 (内容から判定)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>デスクトップ / 真の HDR (UI の白を維持)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>フィルミック</value>
   </data>
 </root>

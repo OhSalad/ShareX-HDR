@@ -2426,6 +2426,12 @@
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>ตรวจจับตัวควบคุมภายในหน้าต่างด้วย</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>บันทึกไฟล์ HDR master PNG ด้วย (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>บันทึกไฟล์ Ultra HDR JPEG ด้วย (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>อาร์กิวเมนต์</value>
   </data>
@@ -2647,6 +2653,18 @@
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR ภาพหน้าจอ สี ตัวแก้ไข</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>การจับภาพ HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = ใช้ระดับที่ Windows รายงาน (ตรวจพบ: {0} นิต)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>เพเพอร์ไวท์ HDR (นิต)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>โหมดโทนแมป HDR</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>ความสูง:</value>
@@ -3206,6 +3224,9 @@
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL การแทนที่</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR จะเก็บภาพ SDR ปกติไว้และเพิ่ม gain map เข้าไป ดังนั้นโปรแกรมดูภาพที่รองรับ HDR จะแสดงช่วงภาพเต็ม ส่วนโปรแกรมอื่นจะแสดงภาพ SDR</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>อัปเดต</value>
   </data>
@@ -3418,26 +3439,5 @@
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>ผู้ดูแลระบบของคุณปิดใช้งานคุณลักษณะการอัปโหลด</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>บันทึกไฟล์ HDR master PNG ด้วย (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>บันทึกไฟล์ Ultra HDR JPEG ด้วย (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>การจับภาพ HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = ใช้ระดับที่ Windows รายงาน (ตรวจพบ: {0} นิต)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>เพเพอร์ไวท์ HDR (นิต)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>โหมดโทนแมป HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR จะเก็บภาพ SDR ปกติไว้และเพิ่ม gain map เข้าไป ดังนั้นโปรแกรมดูภาพที่รองรับ HDR จะแสดงช่วงภาพเต็ม ส่วนโปรแกรมอื่นจะแสดงภาพ SDR</value>
   </data>
 </root>

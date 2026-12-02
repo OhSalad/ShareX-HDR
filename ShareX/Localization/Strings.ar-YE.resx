@@ -2426,6 +2426,12 @@
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>اكتشاف عناصر التحكم داخل النوافذ أيضًا</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>حفظ ملف HDR الأصلي بصيغة PNG أيضًا (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>حفظ ملف Ultra HDR بصيغة JPEG أيضًا (خريطة كسب)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>الوسائط</value>
   </data>
@@ -2647,6 +2653,18 @@
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>مصحح ألوان لقطات شاشة HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>التقاط HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = استخدام المستوى الذي يبلّغ عنه Windows (المكتشف: {0} nits).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>أبيض الورق لـ HDR (nits)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>وضع تعيين النغمات لـ HDR</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>الارتفاع:</value>
@@ -3206,6 +3224,9 @@
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>استبدال URL</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>يحتفظ Ultra HDR بصورة SDR عادية ويضيف إليها خريطة كسب، لذا تُظهر العارضات التي تدعم HDR النطاق الكامل، وتُظهر البقية صورة SDR.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>تحديث</value>
   </data>
@@ -3418,26 +3439,5 @@
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>مسؤول النظام قام بإيقاف وظيفة الرفع.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>حفظ ملف HDR الأصلي بصيغة PNG أيضًا (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>حفظ ملف Ultra HDR بصيغة JPEG أيضًا (خريطة كسب)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>التقاط HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = استخدام المستوى الذي يبلّغ عنه Windows (المكتشف: {0} nits).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>أبيض الورق لـ HDR (nits)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>وضع تعيين النغمات لـ HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>يحتفظ Ultra HDR بصورة SDR عادية ويضيف إليها خريطة كسب، لذا تُظهر العارضات التي تدعم HDR النطاق الكامل، وتُظهر البقية صورة SDR.</value>
   </data>
 </root>

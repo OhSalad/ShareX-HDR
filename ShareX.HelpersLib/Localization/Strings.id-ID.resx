@@ -555,6 +555,24 @@ Apakah Anda tetap ingin menjalankannya?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Rona: {0:0.0}°, Kejenuhan: {1:0.0}%, Kecerahan: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Dinamis</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Nonaktif</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Aktif</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Otomatis (deteksi dari konten)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Desktop / HDR asli (pertahankan putih antarmuka)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Filmis</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Tidak dapat membuat direktori.</value>
   </data>
@@ -1424,23 +1442,5 @@ Apakah Anda tetap ingin menjalankannya?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Ukuran berkas maksimum yang diizinkan: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Dinamis</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Nonaktif</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Aktif</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Otomatis (deteksi dari konten)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Desktop / HDR asli (pertahankan putih antarmuka)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Filmis</value>
   </data>
 </root>

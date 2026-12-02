@@ -2426,6 +2426,12 @@ Aktif ekran kaydını sonlandırmak istiyor musunuz?</value>
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Pencerelerin içindeki denetimleri de algıla</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>HDR ana PNG dosyasını da kaydet (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Ultra HDR JPEG dosyasını da kaydet (kazanç haritası)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Bağımsız değişkenler</value>
   </data>
@@ -2647,6 +2653,18 @@ Aktif ekran kaydını sonlandırmak istiyor musunuz?</value>
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR ekran görüntüsü renk düzeltici</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>HDR yakalama</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = Windows'un bildirdiği düzeyi kullan (algılanan: {0} nit).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>HDR kağıt beyazı (nit)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>HDR ton eşleme modu</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Yükseklik:</value>
@@ -3206,6 +3224,9 @@ Aktif ekran kaydını sonlandırmak istiyor musunuz?</value>
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL değiştirme</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR sıradan bir SDR görüntüsünü korur ve buna bir kazanç haritası ekler; böylece HDR destekleyen görüntüleyiciler tüm aralığı, diğerleri ise SDR görüntüsünü gösterir.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Güncelle</value>
   </data>
@@ -3418,26 +3439,5 @@ Daha sonra "Yakalama sonrası" menüsünden devre dışı bırakabilirsiniz.</va
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Sistem yöneticiniz yükleme özelliğini devre dışı bıraktı.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>HDR ana PNG dosyasını da kaydet (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Ultra HDR JPEG dosyasını da kaydet (kazanç haritası)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>HDR yakalama</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = Windows'un bildirdiği düzeyi kullan (algılanan: {0} nit).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>HDR kağıt beyazı (nit)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>HDR ton eşleme modu</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR sıradan bir SDR görüntüsünü korur ve buna bir kazanç haritası ekler; böylece HDR destekleyen görüntüleyiciler tüm aralığı, diğerleri ise SDR görüntüsünü gösterir.</value>
   </data>
 </root>

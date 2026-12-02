@@ -555,6 +555,24 @@ Bạn vẫn muốn chạy tệp này chứ?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Hue: {0:0.0}°, Tương phản: {1:0.0}%, Độ sáng: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Động</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Tắt</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Bật</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Tự động (nhận biết từ nội dung)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Màn hình nền / HDR thật (giữ màu trắng của giao diện)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Kiểu phim</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Không thể tạo đường dẫn.</value>
   </data>
@@ -1424,23 +1442,5 @@ Bạn vẫn muốn chạy tệp này chứ?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Kích thước tệp tối đa được phép: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Động</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Tắt</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Bật</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Tự động (nhận biết từ nội dung)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Màn hình nền / HDR thật (giữ màu trắng của giao diện)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Kiểu phim</value>
   </data>
 </root>

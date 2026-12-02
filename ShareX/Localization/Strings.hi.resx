@@ -2426,6 +2426,12 @@
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>विंडो के अंदर नियंत्रण भी पहचानें</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>HDR मास्टर PNG भी सहेजें (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Ultra HDR JPEG भी सहेजें (गेन मैप)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>तर्क</value>
   </data>
@@ -2647,6 +2653,18 @@
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR स्क्रीनशॉट रंग सुधारक</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>HDR कैप्चर</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = Windows द्वारा बताए गए स्तर का उपयोग करें (पता चला: {0} निट्स)।</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>HDR पेपर व्हाइट (निट्स)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>HDR टोनमैप मोड</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>ऊँचाई:</value>
@@ -3206,6 +3224,9 @@
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL प्रतिस्थापन</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR एक सामान्य SDR छवि रखता है और उसमें एक गेन मैप जोड़ता है, इसलिए HDR-सक्षम व्यूअर पूरी रेंज दिखाते हैं और बाकी सभी SDR छवि दिखाते हैं।</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>अपडेट करें</value>
   </data>
@@ -3418,26 +3439,5 @@
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>आपके सिस्टम व्यवस्थापक ने अपलोड सुविधा अक्षम की है।</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>HDR मास्टर PNG भी सहेजें (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Ultra HDR JPEG भी सहेजें (गेन मैप)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>HDR कैप्चर</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = Windows द्वारा बताए गए स्तर का उपयोग करें (पता चला: {0} निट्स)।</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>HDR पेपर व्हाइट (निट्स)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>HDR टोनमैप मोड</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR एक सामान्य SDR छवि रखता है और उसमें एक गेन मैप जोड़ता है, इसलिए HDR-सक्षम व्यूअर पूरी रेंज दिखाते हैं और बाकी सभी SDR छवि दिखाते हैं।</value>
   </data>
 </root>

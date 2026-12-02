@@ -2426,6 +2426,12 @@ Bạn có muốn hủy phiên quay màn hình đang hoạt động không?</valu
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Cũng phát hiện các điều khiển bên trong cửa sổ</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>Cũng lưu PNG master HDR (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Cũng lưu JPEG Ultra HDR (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Đối số</value>
   </data>
@@ -2647,6 +2653,18 @@ Bạn có muốn hủy phiên quay màn hình đang hoạt động không?</valu
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Bộ hiệu chỉnh màu ảnh chụp HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>Chụp HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = dùng mức mà Windows báo cáo (phát hiện: {0} nit).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>Trắng giấy HDR (nit)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>Chế độ tonemap HDR</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Chiều cao:</value>
@@ -3206,6 +3224,9 @@ Bạn có muốn hủy phiên quay màn hình đang hoạt động không?</valu
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>Thay thế URL</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR giữ một ảnh SDR thông thường và thêm vào một gain map, nên các trình xem hỗ trợ HDR sẽ hiển thị toàn bộ dải sáng, còn những trình khác hiển thị ảnh SDR.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Cập nhật</value>
   </data>
@@ -3418,26 +3439,5 @@ Sau đó, bạn có thể tắt nó từ menu "Sau khi chụp tác vụ".</value
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Quản trị viên hệ thống của bạn đã tắt tính năng tải lên.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>Cũng lưu PNG master HDR (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Cũng lưu JPEG Ultra HDR (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>Chụp HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = dùng mức mà Windows báo cáo (phát hiện: {0} nit).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>Trắng giấy HDR (nit)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>Chế độ tonemap HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR giữ một ảnh SDR thông thường và thêm vào một gain map, nên các trình xem hỗ trợ HDR sẽ hiển thị toàn bộ dải sáng, còn những trình khác hiển thị ảnh SDR.</value>
   </data>
 </root>

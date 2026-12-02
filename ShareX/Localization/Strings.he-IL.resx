@@ -2426,6 +2426,12 @@
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>זיהוי גם של פקדים בתוך חלונות</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>שמור גם PNG מאסטר של HDR (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>שמור גם JPEG בתקן Ultra HDR (מפת הגבר)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>ארגומנטים</value>
   </data>
@@ -2647,6 +2653,18 @@
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>מתקן צבע לצילומי מסך HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>לכידת HDR</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = שימוש ברמה שמדווחת על ידי Windows (זוהה: {0} ניט).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>לבן נייר HDR (ניט)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>מצב מיפוי גוני HDR</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>גובה:</value>
@@ -3206,6 +3224,9 @@
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>החלפת URL</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>‏Ultra HDR שומר תמונת SDR רגילה ומוסיף לה מפת הגבר, כך שמציגים תומכי HDR מציגים את הטווח המלא וכל השאר מציגים את תמונת ה-SDR.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>עדכון</value>
   </data>
@@ -3418,26 +3439,5 @@
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>מנהל המערכת שלך השבית את תכונת ההעלאה.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>שמור גם PNG מאסטר של HDR (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>שמור גם JPEG בתקן Ultra HDR (מפת הגבר)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>לכידת HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = שימוש ברמה שמדווחת על ידי Windows (זוהה: {0} ניט).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>לבן נייר HDR (ניט)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>מצב מיפוי גוני HDR</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>‏Ultra HDR שומר תמונת SDR רגילה ומוסיף לה מפת הגבר, כך שמציגים תומכי HDR מציגים את הטווח המלא וכל השאר מציגים את תמונת ה-SDR.</value>
   </data>
 </root>

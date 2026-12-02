@@ -2426,6 +2426,12 @@ Vill du avbryta den aktiva skärminspelningen?</value>
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Identifiera även kontroller inuti fönster</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>Spara även HDR-master-PNG (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Spara även Ultra HDR-JPEG (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Argument</value>
   </data>
@@ -2647,6 +2653,18 @@ Vill du avbryta den aktiva skärminspelningen?</value>
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>Färgkorrigering för HDR-skärmbilder</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>HDR-tagning</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = använd nivån som Windows rapporterar (identifierat: {0} nits).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>HDR-papperssvitt (nits)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>HDR-tonemappningsläge</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Höjd:</value>
@@ -3206,6 +3224,9 @@ Vill du avbryta den aktiva skärminspelningen?</value>
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL-ersättning</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR behåller en vanlig SDR-bild och lägger till en gain map, så att HDR-kapabla visare visar hela omfånget och allt annat visar SDR-bilden.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Uppdatera</value>
   </data>
@@ -3418,26 +3439,5 @@ Du kan inaktivera dem senare från menyn "Uppgifter efter bildtagning".</value>
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Din systemadministratör har inaktiverat uppladdningsfunktionen.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>Spara även HDR-master-PNG (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Spara även Ultra HDR-JPEG (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>HDR-tagning</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = använd nivån som Windows rapporterar (identifierat: {0} nits).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>HDR-papperssvitt (nits)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>HDR-tonemappningsläge</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR behåller en vanlig SDR-bild och lägger till en gain map, så att HDR-kapabla visare visar hela omfånget och allt annat visar SDR-bilden.</value>
   </data>
 </root>

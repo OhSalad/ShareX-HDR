@@ -555,6 +555,24 @@ Ennek ellenére szeretné futtatni?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Színárnyalat: {0:0.0}°, Telítettség: {1:0.0}%, Fényerő: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Dinamikus</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Ki</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Be</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Automatikus (tartalom alapján)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Asztal / valódi HDR (a felület fehérének megőrzése)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Filmes</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Nem sikerült a könyvtár létrehozása, kérlek ellenőrizd az elérési út beállításaid.</value>
   </data>
@@ -1424,23 +1442,5 @@ Ennek ellenére szeretné futtatni?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Megengedett legnagyobb fájlméret: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Dinamikus</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Ki</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Be</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Automatikus (tartalom alapján)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Asztal / valódi HDR (a felület fehérének megőrzése)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Filmes</value>
   </data>
 </root>

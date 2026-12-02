@@ -555,6 +555,24 @@ Vuoi eseguirlo comunque?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Tonalità: {0:0.0}°, Saturazione: {1:0.0}%, Luminosità: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Dinamico</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Disattivato</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Attivato</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Automatico (rilevamento dal contenuto)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Desktop / HDR reale (mantieni il bianco dell'interfaccia)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Filmico</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Impossibile creare la cartella.</value>
   </data>
@@ -1424,23 +1442,5 @@ Vuoi eseguirlo comunque?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Dimensione massima consentita per i file: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Dinamico</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Disattivato</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Attivato</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Automatico (rilevamento dal contenuto)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Desktop / HDR reale (mantieni il bianco dell'interfaccia)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Filmico</value>
   </data>
 </root>

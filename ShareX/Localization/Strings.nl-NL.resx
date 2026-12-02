@@ -2426,6 +2426,12 @@ Do you want to abort the active scherm opname?</value>
   <data name="TaskSettingsWindow_AlsoDetectControlsInsideWindows" xml:space="preserve">
     <value>Ook besturingselementen in vensters detecteren</value>
   </data>
+  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
+    <value>Ook HDR-master-PNG opslaan (PQ / cICP)</value>
+  </data>
+  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
+    <value>Ook Ultra HDR-JPEG opslaan (gain map)</value>
+  </data>
   <data name="TaskSettingsWindow_Arguments" xml:space="preserve">
     <value>Argumenten</value>
   </data>
@@ -2647,6 +2653,18 @@ Do you want to abort the active scherm opname?</value>
   </data>
   <data name="TaskSettingsWindow_HDRScreenshotColorCorrector" xml:space="preserve">
     <value>HDR-kleurcorrectie voor schermafbeeldingen</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
+    <value>HDR-opname</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
+    <value>0 = het door Windows gerapporteerde niveau gebruiken (gedetecteerd: {0} nits).</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
+    <value>HDR-papierwit (nits)</value>
+  </data>
+  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
+    <value>HDR-tonemappingmodus</value>
   </data>
   <data name="TaskSettingsWindow_Height" xml:space="preserve">
     <value>Hoogte:</value>
@@ -3206,6 +3224,9 @@ Do you want to abort the active scherm opname?</value>
   <data name="TaskSettingsWindow_URLReplacement" xml:space="preserve">
     <value>URL-vervanging</value>
   </data>
+  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
+    <value>Ultra HDR behoudt een gewone SDR-afbeelding en voegt een gain map toe, zodat HDR-geschikte viewers het volledige bereik tonen en al het andere de SDR-afbeelding.</value>
+  </data>
   <data name="TaskSettingsWindow_Update" xml:space="preserve">
     <value>Bijwerken</value>
   </data>
@@ -3418,26 +3439,5 @@ You can later disable it from "After opname taken" menu.</value>
   </data>
   <data name="YourSystemAdminDisabledTheUploadFeature" xml:space="preserve">
     <value>Your system admin uitgeschakeld the uploaden feature.</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveHdrMasterPng" xml:space="preserve">
-    <value>Ook HDR-master-PNG opslaan (PQ / cICP)</value>
-  </data>
-  <data name="TaskSettingsWindow_AlsoSaveUltraHdrJpeg" xml:space="preserve">
-    <value>Ook Ultra HDR-JPEG opslaan (gain map)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrCapture" xml:space="preserve">
-    <value>HDR-opname</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteHint" xml:space="preserve">
-    <value>0 = het door Windows gerapporteerde niveau gebruiken (gedetecteerd: {0} nits).</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrPaperWhiteNits" xml:space="preserve">
-    <value>HDR-papierwit (nits)</value>
-  </data>
-  <data name="TaskSettingsWindow_HdrTonemapMode" xml:space="preserve">
-    <value>HDR-tonemappingmodus</value>
-  </data>
-  <data name="TaskSettingsWindow_UltraHdrHint" xml:space="preserve">
-    <value>Ultra HDR behoudt een gewone SDR-afbeelding en voegt een gain map toe, zodat HDR-geschikte viewers het volledige bereik tonen en al het andere de SDR-afbeelding.</value>
   </data>
 </root>

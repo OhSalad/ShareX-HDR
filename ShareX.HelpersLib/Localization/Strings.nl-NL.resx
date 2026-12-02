@@ -555,6 +555,24 @@ Wilt u het toch uitvoeren?</value>
   <data name="HSB_ToString_" xml:space="preserve">
     <value>Tint: {0:0.0}°, Verzadiging: {1:0.0}%, Helderheid: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>Dynamisch</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>Aan</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>Automatisch (op basis van inhoud)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>Bureaublad / echt HDR (UI-wit behouden)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>Filmisch</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>Kon de map niet aanmaken, kijk je padinstellingen na.</value>
   </data>
@@ -1424,23 +1442,5 @@ Wilt u het toch uitvoeren?</value>
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>Maximaal toegestane bestandsgrootte: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>Dynamisch</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>Uit</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>Aan</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>Automatisch (op basis van inhoud)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>Bureaublad / echt HDR (UI-wit behouden)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>Filmisch</value>
   </data>
 </root>

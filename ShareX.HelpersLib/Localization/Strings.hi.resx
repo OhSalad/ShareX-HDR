@@ -555,6 +555,24 @@
   <data name="HSB_ToString_" xml:space="preserve">
     <value>रंगत: {0:0.0}°, संतृप्ति: {1:0.0}%, चमक: {2:0.0}%</value>
   </data>
+  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
+    <value>डायनामिक</value>
+  </data>
+  <data name="HdrCaptureMode_Off" xml:space="preserve">
+    <value>बंद</value>
+  </data>
+  <data name="HdrCaptureMode_On" xml:space="preserve">
+    <value>चालू</value>
+  </data>
+  <data name="HdrTonemapMode_Auto" xml:space="preserve">
+    <value>स्वतः (सामग्री से पहचानें)</value>
+  </data>
+  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
+    <value>डेस्कटॉप / वास्तविक HDR (UI का सफ़ेद बनाए रखें)</value>
+  </data>
+  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
+    <value>फ़िल्मिक</value>
+  </data>
   <data name="Helpers_CreateDirectoryIfNotExist_Create_failed_" xml:space="preserve">
     <value>निर्देशिका नहीं बनाई जा सकी।</value>
   </data>
@@ -1424,23 +1442,5 @@
   </data>
   <data name="ZipManager_Maximum_allowed_file_size" xml:space="preserve">
     <value>अधिकतम अनुमत फ़ाइल आकार: {0}</value>
-  </data>
-  <data name="HdrCaptureMode_Dynamic" xml:space="preserve">
-    <value>डायनामिक</value>
-  </data>
-  <data name="HdrCaptureMode_Off" xml:space="preserve">
-    <value>बंद</value>
-  </data>
-  <data name="HdrCaptureMode_On" xml:space="preserve">
-    <value>चालू</value>
-  </data>
-  <data name="HdrTonemapMode_Auto" xml:space="preserve">
-    <value>स्वतः (सामग्री से पहचानें)</value>
-  </data>
-  <data name="HdrTonemapMode_Desktop" xml:space="preserve">
-    <value>डेस्कटॉप / वास्तविक HDR (UI का सफ़ेद बनाए रखें)</value>
-  </data>
-  <data name="HdrTonemapMode_Filmic" xml:space="preserve">
-    <value>फ़िल्मिक</value>
   </data>
 </root>
